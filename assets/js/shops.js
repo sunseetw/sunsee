@@ -70,6 +70,23 @@ window.SUNSEE_SHOPS=[
   "detailPage": "/shops/slowcafe/"
  },
  {
+  "city": "桃園市",
+  "name": "神明神明雞蛋糕｜桃園",
+  "type": "特色雞蛋糕・老宅甜點｜12/19 聖誕活動",
+  "desc": "把開漳聖王、月老、文昌帝君做成雞蛋糕圖案，藏在桃園大廟旁的新民老街老屋裡，店內還有單身扭蛋機。12/19（六）聖誕活動招募攤位店家，也歡迎大家來湊熱鬧、到店響應愛心餐。",
+  "status": "歡迎到店響應愛心餐；參與方式請直接向店家確認",
+  "address": "桃園市桃園區新民街90號",
+  "contact": "電話：0909-925-679｜週二至五 15:00–19:00、週六日 14:00–19:00，週一公休",
+  "ig": "https://www.instagram.com/fozu_loves_eggcakes/",
+  "fb": "",
+  "img": "assets/img/shop-shenming.webp",
+  "coverAlt": "神明神明雞蛋糕 印有神明圖案的雞蛋糕",
+  "embedUrl": "https://www.instagram.com/reel/DfUan6zicy9/",
+  "slug": "shenming",
+  "embed": true,
+  "detailPage": "/shops/shenming/"
+ },
+ {
   "city": "宜蘭縣",
   "name": "娘娘御食堂",
   "type": "餐食・食堂",
