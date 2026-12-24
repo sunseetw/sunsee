@@ -443,6 +443,9 @@
         <label><span>社群帳號／網站</span><input name="社群帳號或網站" placeholder="@instagram 或網站網址" type="text"></label>
         <label><span>想參與的方式 *</span><textarea name="合作內容" placeholder="例如：待用餐、愛心份量、公益商品、服務合作、課程、活動、其他合作想法" required rows="6"></textarea></label>
         <label class="form-agree"><input required type="checkbox"><span>我同意 SUNSEE 使用以上資料與我聯繫本次合作事宜。</span></label>
+        <label class="form-agree"><input name="平台公約確認" value="已閱讀並了解（V1.0 草案）" required type="checkbox"><span>我已閱讀並了解 <a href="/guidelines/" target="_blank" rel="noopener">SUNSEE 平台公約</a>與適用的合作規範</span></label>
+        <label class="form-agree"><input name="權利義務確認" value="已了解" required type="checkbox"><span>我已了解自身權利、義務及自主退出機制</span></label>
+        <p class="form-note">個資告知：SUNSEE 蒐集你在本表填寫的資料，只用於合作申請審核與聯繫。資料經第三方服務 FormSubmit 寄送至 sunseeus@gmail.com，可能涉及境外傳輸及儲存。你可以來信要求查詢、更正、停止使用或刪除。未提供必填資料，將無法受理申請。詳見<a href="/privacy/" target="_blank" rel="noopener">隱私權政策</a>。</p>
         <button class="btn primary form-submit" id="sunseeFormSubmit" type="submit">送出合作申請</button>
         <div aria-live="polite" class="sunsee-ajax-status" id="sunseeAjaxStatus" role="status"></div>
         <p class="form-note">表單會在 SUNSEE 頁面內直接送出，不會跳離網站。第一次正式啟用 FormSubmit 時，收件信箱仍需完成一次確認。</p>
@@ -458,11 +461,17 @@
       <div class="eyebrow">SUNSEE COOPERATION PRINCIPLES</div>
       <h3>一起守住善意，也守住彼此的信任。</h3>
       <p>SUNSEE 希望讓每一份善意都能被安心看見。所有合作老師、店家與參與單位，均應以誠信、尊重、善意及不傷害他人為基本原則，並對自行提供之店家資訊、商品、服務、活動、愛心餐／愛心份量及其他合作內容負責。</p>
-      <p>合作期間如發生重大消費爭議、不實資訊、違法情事、欺騙或不當募款、歧視、騷擾、傷害他人，或其他經 SUNSEE 合理判斷可能影響善行形象、公益信任、平台聲譽與合作夥伴名譽之情形，SUNSEE 得視實際狀況暫停展示、下架相關資訊、暫停合作或終止合作關係；如屬情況重大或具有急迫性，SUNSEE 得先行處理後再與合作單位聯繫說明。</p>
+      <h4 class="principles-sub">合作原則與權益保障</h4>
+      <p>SUNSEE 尊重每一位合作夥伴的自主性與獨立性，並以信任、透明、平等及責任作為合作基礎。</p>
+      <p>如合作內容涉及違反公開規範、侵害他人權益或其他合作爭議，平台原則上應先告知具體原因，並提供合理的說明與改善機會。</p>
+      <p>如有具體事證或可信資訊顯示涉及重大違法疑慮、人身安全、財產損害、個資侵害或其他具有急迫性的重大風險，平台得依必要性及比例原則，先採取暫時下架、停止刊登或暫停合作等保護措施，並於合理期間內通知當事人及提供後續說明。</p>
+      <p>除依法必須立即終止合作，或有具體事證顯示繼續合作將造成重大且無法以其他方式避免的損害外，原則上不直接採取終止合作措施。</p>
+      <p>所有管理措施均須依 SUNSEE 平台公約所訂定的處理程序辦理，並保障合作夥伴的說明、改善及申訴權利。平台不得因私人關係、不同意見、合理批評、拒絕參與或自主退出，而任意限制或終止合作。</p>
+      <p>詳細處理條件、程序及申訴方式，請參閱「SUNSEE 平台公約與行動規範」。</p>
+      <p class="principles-go"><a class="btn" href="/guidelines/#process">查看完整合作管理與權益保障規範</a></p>
       <p>SUNSEE 為公益資訊串聯、展示與導流平台，不代收店家待用餐或公益款項，亦不代替合作單位作成商品、交易、服務或公益承諾。店家與老師的最新營業資訊、價格、服務內容、實際公益方式與提供數量，仍以各合作單位官方公告及現場說明為準。</p>
-      <p>若民眾發現網站資訊有誤、實際合作情形與公告明顯不符，或遇有可能影響善行信任的狀況，歡迎向 SUNSEE 反映。我們將依可取得的資訊進行確認，並保留調整、暫停或移除平台內容的權利。</p>
+      <p>若民眾發現網站資訊有誤、實際合作情形與公告明顯不符，或遇有可能影響善行信任的狀況，歡迎向 SUNSEE 反映。我們將依可取得的資訊進行確認，並依平台公約所訂程序處理。</p>
       <p class="end">公益不只是一件好事，也是一份長期的信任。謝謝每一位願意一起維護這束微光的人。</p>
-      <p><a class="link-arrow" href="/guidelines/">SUNSEE 平台公約與行動規範 →</a></p>
     </div>
   </div>
 </section>
@@ -470,14 +479,15 @@
 
 <footer class="site">
   <div class="container">
-    <div class="footer-grid">
+    <div class="footer-grid four">
       <div class="footer-brand">
         <img src="assets/img/logo.webp" alt="SUNSEE" loading="lazy">
         <strong>善意不一定很大，但只要願意開始，就能成為一束光。</strong>
         <p>謝謝每一位願意加入 SUNSEE 的老師、店家與民眾。<br>因為有你，生活裡的小小善意，才能被看見、被延續，也真的照亮下一個人。</p>
       </div>
       <div><h4>快速連結</h4><div class="footer-links"><a href="#light-world">五大計畫</a><a href="#shops">微光店家</a><a href="#meal">待用餐</a><a href="#teachers">發光職人</a><a href="/with/">同行有光</a><a href="/meetlight/">遇光計畫</a><a href="#news">最新消息</a></div></div>
-      <div><h4>參與 SUNSEE</h4><div class="footer-links"><a href="#sunsee-contact-form">店家合作</a><a href="#sunsee-contact-form">老師合作</a><a href="#participate">一般民眾參與</a><a href="/guidelines/">平台公約與行動規範</a><a href="https://www.instagram.com/gae.card/" rel="noopener" target="_blank">Instagram｜@gae.card</a></div></div>
+      <div><h4>參與 SUNSEE</h4><div class="footer-links"><a href="#sunsee-contact-form">店家合作</a><a href="#sunsee-contact-form">老師合作</a><a href="#participate">一般民眾參與</a><a href="https://www.instagram.com/gae.card/" rel="noopener" target="_blank">Instagram｜@gae.card</a></div></div>
+      <div><h4>平台規範</h4><div class="footer-links"><a href="/#ideals">平台理念</a><a href="/guidelines/">平台公約</a><a href="/guidelines/#guide">行動指南</a><a href="/guidelines/#people">合作規範</a><a href="/guidelines/#managers">管理者自律公約</a><a href="/feedback/">意見反映</a><a href="/privacy/">隱私權政策</a><a href="/terms/">服務條款</a></div></div>
     </div>
     <div class="copy">© 2026 SUNSEE 善・行｜微光公益計畫。讓善意被看見，讓微光持續發生。合作店家、課程服務與公益資訊以各單位實際公告為準。</div>
   </div>

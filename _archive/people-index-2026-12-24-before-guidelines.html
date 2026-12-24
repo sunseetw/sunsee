@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成為發光職人｜SUNSEE 善行微光</title>
+<meta name="description" content="SUNSEE 發光職人招募：歡迎老師、創作者與不同專業工作者，用自己的服務、作品或專長加入 SUNSEE，讓專業也成為善意的一部分。">
+<meta name="theme-color" content="#faf6ef">
+<meta property="og:title" content="成為發光職人｜SUNSEE 善行微光">
+<meta property="og:description" content="讓專業成為一束光，照見更多可能。歡迎老師、創作者與專業工作者加入。">
+<meta property="og:url" content="https://sunsee.tw/people/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/sunsee2.css">
+<!-- Google Analytics（G-X5X213H07P）：只在 sunsee.tw 正式網域送出，本機預覽不計入 -->
+<script>
+(function(){
+  var h=location.hostname;
+  if(h!=='sunsee.tw'&&h!=='www.sunsee.tw')return;
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-X5X213H07P';document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
+  gtag('js',new Date());gtag('config','G-X5X213H07P');
+})();
+</script>
+<style>
+/* ===== 發光職人招募頁 ===== */
+.join-hero{position:relative;padding:84px 0 96px;overflow:hidden;background:radial-gradient(900px 520px at 80% 20%,rgba(239,226,198,.75),transparent 62%),radial-gradient(700px 500px at 0% 100%,rgba(244,237,226,.95),transparent 60%),var(--ivory)}
+.join-hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.join-hero h1{font-size:clamp(38px,5vw,64px);line-height:1.3;margin:16px 0 20px;letter-spacing:.08em}
+.join-hero h1 em{font-style:normal;color:var(--gold)}
+.join-hero .lead{font-family:var(--serif);font-size:clamp(19px,2vw,23px);color:var(--cocoa-2);margin:0 0 12px}
+.join-hero .sub{color:var(--muted);max-width:34em;margin:0 0 32px}
+.constellation{position:relative;aspect-ratio:1/1;max-width:520px;margin-left:auto;width:100%}
+.constellation svg.rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.constellation .ring{fill:none;stroke:#b89663;stroke-opacity:.32}
+.constellation .ring.dash{stroke-dasharray:2 7}
+.constellation .spin{transform-origin:50% 50%;transform-box:view-box;animation:spin 140s linear infinite}
+.constellation .spin.rev{animation-duration:90s;animation-direction:reverse}
+.constellation .core{position:absolute;left:35%;top:35%;width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 40% 35%,#fffdf9,#f3e6cc 70%,#e3cfa6);box-shadow:0 0 0 1px rgba(184,150,99,.45),0 0 60px rgba(216,193,148,.7);font-family:var(--serif);color:var(--cocoa);animation:breathe 7s ease-in-out infinite}
+.constellation .core b{display:block;font-size:clamp(16px,2vw,22px);letter-spacing:.14em;font-weight:600}
+.constellation .core small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.32em;color:var(--gold)}
+.constellation .face{position:absolute;width:21%;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--white),0 0 0 4px rgba(184,150,99,.5),0 14px 30px -14px rgba(63,44,33,.5);animation:floaty 7s ease-in-out infinite;transition:box-shadow .5s}
+.constellation .face img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.constellation .face:hover{box-shadow:0 0 0 3px var(--white),0 0 0 5px var(--gold),0 0 30px rgba(216,193,148,.9)}
+.constellation .face.open{display:grid;place-items:center;background:rgba(255,253,249,.7);border:1.5px dashed var(--gold);box-shadow:none;font-family:var(--serif);color:var(--gold);font-size:clamp(11px,1.3vw,14px);text-align:center;line-height:1.4;text-decoration:none;animation:floaty 7s ease-in-out infinite,glowpulse 3.2s ease-in-out infinite}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-8px}}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(216,193,148,.0)}50%{box-shadow:0 0 0 8px rgba(216,193,148,.25)}}
+
+.what{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.what blockquote{margin:0;font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);line-height:1.6;color:var(--cocoa);letter-spacing:.06em}
+.what blockquote::before{content:"";display:block;width:56px;height:1px;background:var(--gold);margin-bottom:22px}
+.what p{color:var(--cocoa-2);margin:0 0 14px}
+
+.who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.who{padding:30px 26px;border-radius:var(--r);background:var(--white);border:1px solid var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.who .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);font-size:19px;margin-bottom:16px}
+.who h3{font-size:19px;margin:0 0 8px}
+.who p{margin:0;font-size:14.5px;color:var(--cocoa-2)}
+.who .eg{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+.give{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.give article{position:relative;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:30px;border-radius:var(--r);background:var(--white);border:1px solid var(--line);overflow:hidden}
+.give .n{font-family:var(--serif);font-size:38px;line-height:1;color:var(--gold)}
+.give h3{font-size:20px;margin:0 0 6px}
+.give p{margin:0;font-size:14.5px;color:var(--cocoa-2)}
+.give a{color:var(--cocoa);text-underline-offset:3px}
+.give article::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(239,226,198,.55),transparent);transform:skewX(-18deg);animation:sweep 9s ease-in-out infinite;pointer-events:none}
+.give article:nth-child(2)::after{animation-delay:1.5s}.give article:nth-child(3)::after{animation-delay:3s}.give article:nth-child(4)::after{animation-delay:4.5s}
+@keyframes sweep{0%,60%{left:-60%}90%,100%{left:130%}}
+
+.flow-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.flow-steps::before{content:"";position:absolute;left:10%;right:10%;top:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),var(--gold-2),transparent)}
+.flow-steps div{position:relative;text-align:center;padding:0 12px}
+.flow-steps b{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--white);border:1px solid var(--gold-2);font-family:var(--serif);color:var(--gold);font-size:18px;box-shadow:0 0 0 6px var(--paper)}
+.flow-steps strong{display:block;font-family:var(--serif);font-size:17px;margin-bottom:6px}
+.flow-steps p{margin:0;font-size:13.5px;color:var(--cocoa-2)}
+
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.roster a{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--white);border:1px solid var(--line);text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s}
+.roster img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none}
+.roster strong{display:block;font-family:var(--serif);font-size:15px;line-height:1.4}
+.roster span{display:block;font-size:12px;color:var(--muted)}
+.roster a.you{border:1.5px dashed var(--gold);background:rgba(255,253,249,.6)}
+.roster a.you .plus{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);font-size:26px;flex:none}
+
+.principles-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.principles-mini div{padding:24px;border-top:2px solid var(--gold-2)}
+.principles-mini strong{display:block;font-family:var(--serif);font-size:17px;margin-bottom:6px}
+.principles-mini p{margin:0;font-size:14px;color:var(--cocoa-2)}
+
+@media (hover:hover){.who:hover,.roster a:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift),0 0 0 1px rgba(216,193,148,.45)}}
+@media (max-width:980px){
+  .join-hero .container,.what{grid-template-columns:1fr;gap:40px}
+  .constellation{margin:0 auto;max-width:440px}
+  .who-grid{grid-template-columns:1fr 1fr}
+  .give{grid-template-columns:1fr}
+  .flow-steps{grid-template-columns:1fr;gap:22px}
+  .flow-steps::before{left:26px;right:auto;top:10px;bottom:10px;width:1px;height:auto;background:linear-gradient(180deg,transparent,var(--gold-2),var(--gold-2),transparent)}
+  .flow-steps div{display:grid;grid-template-columns:52px 1fr;gap:4px 18px;text-align:left;padding:0}
+  .flow-steps b{grid-row:span 2;margin:0}
+  .roster{grid-template-columns:1fr 1fr}
+  .principles-mini{grid-template-columns:1fr}
+}
+@media (max-width:560px){.who-grid,.roster{grid-template-columns:1fr}.join-hero{padding:48px 0 64px}}
+@media (prefers-reduced-motion:reduce){.constellation *,.give article::after{animation:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="site" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="SUNSEE 善行微光 首頁">
+      <img src="/assets/img/logo.webp" alt="SUNSEE 善・行 微光公益計畫" width="46" height="46">
+      <span>SUNSEE<small>善行微光</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主選單">
+      <a href="#about">什麼是發光職人</a><a href="#benefits">合作方式</a><a href="#process">加入流程</a><a href="#roster">現任職人</a><a class="cta" href="#apply">申請加入</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileNav">☰</button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="手機選單">
+    <a href="#about">什麼是發光職人</a><a href="#benefits">合作方式</a><a href="#process">加入流程</a><a href="#roster">現任職人</a><a href="#apply">申請加入</a><a href="/">回到 SUNSEE 首頁</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="join-hero" aria-labelledby="joinTitle">
+  <canvas class="glow-canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <div>
+      <div class="eyebrow layer d1">SUNSEE PEOPLE · 發光職人招募</div>
+      <h1 id="joinTitle" class="layer d2">成為<em>發光職人</em></h1>
+      <p class="lead layer d3">讓專業成為一束光，照見更多可能。</p>
+      <p class="sub layer d4">歡迎老師、創作者與不同專業工作者，用自己的服務、作品或專長加入 SUNSEE，讓專業也成為善意的一部分。</p>
+      <div class="hero-actions layer d5">
+        <a class="btn primary" href="#apply">申請成為發光職人 ✦</a>
+        <a class="btn" href="#roster">認識現任發光職人</a>
+      </div>
+    </div>
+    <div class="constellation layer d3" aria-label="現任發光職人">
+      <svg class="rings" viewBox="0 0 100 100" aria-hidden="true">
+        <g class="spin"><circle class="ring" cx="50" cy="50" r="38"/><circle cx="88" cy="50" r=".9" fill="#b89663"/></g>
+        <g class="spin rev"><circle class="ring dash" cx="50" cy="50" r="26"/><circle cx="50" cy="24" r=".7" fill="#b89663"/></g>
+        <circle class="ring" cx="50" cy="50" r="47" stroke-opacity=".14"/>
+      </svg>
+      <div class="core"><div><small>SUNSEE</small><b>發光職人</b></div></div>
+      <a class="face" href="/people/mika/" style="left:50.0%;top:12.0%;animation-delay:0.0s" title="GA·E Mika"><img src="/assets/img/people-mika.webp" alt="GA·E Mika"></a>
+      <a class="face" href="/people/luting/" style="left:74.4%;top:20.9%;animation-delay:-0.8s" title="楊嵂婷・嵂野仙蹤"><img src="/assets/img/people-luting.webp" alt="楊嵂婷・嵂野仙蹤"></a>
+      <a class="face" href="/people/fifik/" style="left:87.4%;top:43.4%;animation-delay:-1.6s" title="菲菲克老師"><img src="/assets/img/people-fifik.webp" alt="菲菲克老師"></a>
+      <a class="face" href="/people/ali/" style="left:82.9%;top:69.0%;animation-delay:-2.4s" title="林佳立・阿立"><img src="/assets/img/people-ali.webp" alt="林佳立・阿立"></a>
+      <a class="face" href="/people/vica/" style="left:63.0%;top:85.7%;animation-delay:-3.2s" title="V卡塔羅晶織"><img src="/assets/img/people-vca.webp" alt="V卡塔羅晶織"></a>
+      <a class="face" href="/people/luminous/" style="left:37.0%;top:85.7%;animation-delay:-4.0s" title="思靈塔羅"><img src="/assets/img/people-soulful.webp" alt="思靈塔羅"></a>
+      <a class="face" href="https://www.instagram.com/jyunjyue_277827/" target="_blank" rel="noopener noreferrer" style="left:17.1%;top:69.0%;animation-delay:-4.8s" title="駿珏｜珏醒靈境"><img src="/assets/img/people-jyunjyue.webp" alt="駿珏｜珏醒靈境"></a>
+      <a class="face" href="https://www.instagram.com/seya_137isfsb/" target="_blank" rel="noopener noreferrer" style="left:12.6%;top:43.4%;animation-delay:-5.6s" title="宇光謙亞"><img src="/assets/img/people-seya.webp" alt="宇光謙亞"></a>
+      <a class="face open" href="#apply" style="left:25.6%;top:20.9%;animation-delay:-6.4s">你的<br>位置</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container what">
+    <blockquote class="reveal">每一位發光職人，<br>都用自己的專長，<br>讓善意被看見。</blockquote>
+    <div>
+      <div class="eyebrow reveal">WHAT IS SUNSEE PEOPLE</div>
+      <h2 class="reveal" data-d="1" style="font-size:clamp(28px,3.2vw,40px);margin:10px 0 18px">什麼是發光職人？</h2>
+      <p class="reveal" data-d="2">發光職人是 SUNSEE 五大計畫之一。我們邀請老師、創作者與專業工作者，以自身專長參與公益，讓專業也成為善意的一部分。</p>
+      <p class="reveal" data-d="2">民眾可以在 SUNSEE 認識每位職人，直接查看服務、課程與官方聯絡方式；支持職人的同時，也一起參與職人公告的公益行動。</p>
+      <p class="reveal" data-d="3">不要求一次大量投入。從你自己的能力出發，小小一份也可以開始。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="who">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow reveal">WHO WE ARE LOOKING FOR</div><h2 class="reveal" data-d="1">誰適合加入？</h2><p class="reveal" data-d="2">只要願意用自己的專長，讓善意多走一步，都歡迎你。</p></div></div>
+    <div class="who-grid">
+      <article class="who reveal" data-d="1"><div class="ic">✧</div><h3>心靈陪伴老師</h3><p>以占卜、命理、能量或身心靈陪伴，幫助人看見自己。</p><div class="eg">例：塔羅、生命靈數、元辰宮、頌缽</div></article>
+      <article class="who reveal" data-d="2"><div class="ic">✎</div><h3>課程與講座講師</h3><p>透過課程、講座或工作坊，分享你累積的知識與經驗。</p><div class="eg">例：自我覺察、職涯分享、創業課程</div></article>
+      <article class="who reveal" data-d="3"><div class="ic">◇</div><h3>手作與創作者</h3><p>用作品傳遞溫度，讓每一件創作都有自己的故事。</p><div class="eg">例：水晶手串、彩繪、設計作品</div></article>
+      <article class="who reveal" data-d="4"><div class="ic">◎</div><h3>專業工作者</h3><p>以顧問、規劃或技術專長，協助更多人往前一步。</p><div class="eg">例：商業模式規劃、AI 導入教學</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="benefits">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow reveal">HOW WE WORK TOGETHER</div><h2 class="reveal" data-d="1">合作方式</h2><p class="reveal" data-d="2">加入後，SUNSEE 可以和你一起這樣讓專業被看見。實際內容依雙方討論確認。</p></div></div>
+    <div class="give">
+      <article class="reveal" data-d="1"><div class="n">01</div><div><h3>專屬人物介紹頁</h3><p>整理你的故事、專長、服務與聯絡方式，製作一頁屬於你的介紹，例如 <a href="/people/vica/">V卡</a>、<a href="/people/luminous/">思靈</a> 的頁面。</p></div></article>
+      <article class="reveal" data-d="2"><div class="n">02</div><div><h3>首頁發光職人展示</h3><p>在 SUNSEE 首頁「發光職人」區塊展示你的照片、專長標籤與服務連結。</p></div></article>
+      <article class="reveal" data-d="3"><div class="n">03</div><div><h3>課程與活動資訊</h3><p>近期課程或活動，可以在 SUNSEE 首頁與你的人物頁一起露出。</p></div></article>
+      <article class="reveal" data-d="4"><div class="n">04</div><div><h3>串連公益行動</h3><p>與微光店家、同行計畫等 SUNSEE 公益行動串連，讓你的專長幫助更多人。</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="process">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow reveal">HOW TO JOIN</div><h2 class="reveal" data-d="1">加入流程</h2><p class="reveal" data-d="2">從填寫申請到人物頁上線，SUNSEE 會一路與你確認。</p></div></div>
+    <div class="flow-steps">
+      <div class="reveal" data-d="1"><b>1</b><strong>填寫申請</strong><p>在下方表單留下你的專長與聯絡方式。</p></div>
+      <div class="reveal" data-d="2"><b>2</b><strong>SUNSEE 聯繫</strong><p>我們會與你聯絡，了解你的服務與想法。</p></div>
+      <div class="reveal" data-d="3"><b>3</b><strong>確認合作</strong><p>一起討論參與方式與合作內容。</p></div>
+      <div class="reveal" data-d="4"><b>4</b><strong>提供資料</strong><p>提供照片、介紹文字與官方連結。</p></div>
+      <div class="reveal" data-d="5"><b>5</b><strong>人物頁上線</strong><p>確認內容後上線，成為發光職人。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roster">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow reveal">SUNSEE PEOPLE</div><h2 class="reveal" data-d="1">現任發光職人</h2><p class="reveal" data-d="2">看看已經加入的夥伴們，用什麼方式發光。</p></div></div>
+    <div class="roster">
+      <a class="reveal" data-d="1" href="/people/mika/"><img src="/assets/img/people-mika.webp" alt="GA·E Mika" loading="lazy"><span><strong>GA·E Mika</strong><span>創辦人・直覺占卜</span></span></a>
+      <a class="reveal" data-d="2" href="/people/luting/"><img src="/assets/img/people-luting.webp" alt="楊嵂婷・嵂野仙蹤" loading="lazy"><span><strong>楊嵂婷・嵂野仙蹤</strong><span>動物溝通・八字元辰</span></span></a>
+      <a class="reveal" data-d="3" href="/people/fifik/"><img src="/assets/img/people-fifik.webp" alt="菲菲克老師" loading="lazy"><span><strong>菲菲克老師</strong><span>塔羅占卜・頌缽</span></span></a>
+      <a class="reveal" data-d="4" href="/people/ali/"><img src="/assets/img/people-ali.webp" alt="林佳立・阿立" loading="lazy"><span><strong>林佳立・阿立</strong><span>商業模式・AI 導入</span></span></a>
+      <a class="reveal" data-d="1" href="/people/vica/"><img src="/assets/img/people-vca.webp" alt="V卡塔羅晶織" loading="lazy"><span><strong>V卡塔羅晶織</strong><span>塔羅・生命靈數・水晶手串</span></span></a>
+      <a class="reveal" data-d="2" href="/people/luminous/"><img src="/assets/img/people-soulful.webp" alt="思靈塔羅" loading="lazy"><span><strong>思靈塔羅</strong><span>塔羅・靈氣陪伴・能量水晶</span></span></a>
+      <a class="reveal" data-d="3" href="https://www.instagram.com/jyunjyue_277827/" target="_blank" rel="noopener noreferrer"><img src="/assets/img/people-jyunjyue.webp" alt="駿珏｜珏醒靈境" loading="lazy"><span><strong>駿珏｜珏醒靈境</strong><span>龜卦・象卦・元辰宮</span></span></a>
+      <a class="reveal" data-d="4" href="https://www.instagram.com/seya_137isfsb/" target="_blank" rel="noopener noreferrer"><img src="/assets/img/people-seya.webp" alt="宇光謙亞" loading="lazy"><span><strong>宇光謙亞</strong><span>水晶靈氣・植物彩繪</span></span></a>
+      
+      <a class="you reveal" href="#apply"><span class="plus">＋</span><span><strong>下一位，就是你</strong><span>申請成為發光職人</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="principles" style="padding-top:80px;padding-bottom:80px">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow reveal">PRINCIPLES</div><h2 class="reveal" data-d="1">合作原則</h2><p class="reveal" data-d="2">一起守住善意，也守住彼此的信任。</p></div></div>
+    <div class="principles-mini">
+      <div class="reveal" data-d="1"><strong>誠信與善意</strong><p>以誠信、尊重、善意及不傷害他人為基本原則，並對自己提供的服務與資訊負責。</p></div>
+      <div class="reveal" data-d="2"><strong>款項直接往來</strong><p>SUNSEE 不代收服務費用或公益款項；服務、價格與公益方式，以職人自己的官方公告為準。</p></div>
+      <div class="reveal" data-d="3"><strong>維護公益信任</strong><p>如發生不實資訊、重大爭議或可能影響公益信任的情形，SUNSEE 得暫停展示或終止合作。</p></div>
+    </div>
+    <p class="reveal" style="margin:22px 0 0;font-size:13.5px;color:var(--muted)">完整說明請見 <a href="/#sunseeCooperationNotice" style="color:var(--cocoa)">SUNSEE 合作原則與免責說明</a>。</p>
+  </div>
+</section>
+
+<section class="section" id="apply-wrap">
+  <div class="container">
+    <div class="form-wrap reveal" id="apply">
+      <div class="intro">
+        <div class="eyebrow">APPLY</div>
+        <h3>申請成為發光職人</h3>
+        <p>留下你的專長與聯絡方式，送出後資料會寄到 SUNSEE 聯絡信箱，我們會再與你聯繫。</p>
+        <ul><li>老師／心靈陪伴</li><li>課程與講座講師</li><li>手作與創作者</li><li>專業工作者</li></ul>
+      </div>
+      <form action="https://formsubmit.co/sunseeus@gmail.com" class="sunsee-form" id="sunseeContactForm" method="POST">
+        <input name="_url" type="hidden" value="https://sunsee.tw/people/">
+        <input name="_subject" type="hidden" value="SUNSEE 官網｜發光職人申請">
+        <input name="_template" type="hidden" value="table">
+        <input name="合作身份" type="hidden" value="老師／創作者／專業工作者（發光職人申請）">
+        <input name="_honey" style="display:none" type="text" tabindex="-1" autocomplete="off">
+        <div class="form-row">
+          <label><span>姓名／品牌名稱 *</span><input name="名稱" placeholder="例如：V卡塔羅晶織" required type="text"></label>
+          <label><span>Email *</span><input name="email" placeholder="example@email.com" required type="email"></label>
+        </div>
+        <div class="form-row">
+          <label><span>專長類別 *</span>
+            <select name="專長類別" required><option value="">請選擇</option><option>心靈陪伴（占卜、命理、能量、身心靈）</option><option>課程與講座講師</option><option>手作與創作者</option><option>專業工作者（顧問、規劃、技術）</option><option>其他</option></select></label>
+          <label><span>IG／LINE／電話</span><input name="其他聯絡方式" placeholder="方便聯繫的方式" type="text"></label>
+        </div>
+        <label><span>社群帳號／網站</span><input name="社群帳號或網站" placeholder="@instagram 或網站網址" type="text"></label>
+        <label><span>你的服務與專長 *</span><textarea name="服務與專長" placeholder="例如：塔羅占卜、生命靈數、客製水晶手串" required rows="3"></textarea></label>
+        <label><span>想怎麼參與公益？</span><textarea name="合作內容" placeholder="例如：公益服務、課程講座、作品義賣、市集活動，或其他想法" rows="4"></textarea></label>
+        <label class="form-agree"><input required type="checkbox"><span>我同意 SUNSEE 使用以上資料與我聯繫本次合作事宜。</span></label>
+        <button class="btn primary form-submit" id="sunseeFormSubmit" type="submit">送出申請</button>
+        <div aria-live="polite" class="sunsee-ajax-status" id="sunseeAjaxStatus" role="status"></div>
+        <p class="form-note">表單會在本頁直接送出，不會跳離網站。</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/img/logo.webp" alt="SUNSEE" loading="lazy">
+        <strong>讓專業成為一束光，照見更多可能。</strong>
+        <p>謝謝每一位願意加入 SUNSEE 的老師、創作者與專業工作者。</p>
+      </div>
+      <div><h4>發光職人</h4><div class="footer-links"><a href="#about">什麼是發光職人</a><a href="#benefits">合作方式</a><a href="#process">加入流程</a><a href="#roster">現任職人</a><a href="#apply">申請加入</a></div></div>
+      <div><h4>SUNSEE</h4><div class="footer-links"><a href="/">首頁</a><a href="/#shops">微光店家</a><a href="/#teachers">首頁發光職人</a><a href="/soul/">靈魂寄念所</a><a href="/#sunseeCooperationNotice">合作原則</a></div></div>
+    </div>
+    <div class="copy">© 2026 SUNSEE 善・行｜微光公益計畫。讓善意被看見，讓微光持續發生。</div>
+  </div>
+</footer>
+
+<div class="overlay" id="sunseeSubmitSuccess" aria-hidden="true" role="status"><div class="overlay-card"><div class="mark">✓</div><div><strong>已送出申請</strong><span>SUNSEE 會再與你聯繫</span><small>謝謝你願意一起發光</small></div></div></div>
+<div class="overlay" id="sunseeLocalFormWarning" aria-hidden="true"><div class="overlay-card"><div class="mark">!</div><div><strong>本機 HTML 無法直接送出表單</strong><p>請在 <b>https://sunsee.tw/people/</b> 測試送出。</p><button class="btn" id="closeLocalFormWarning" type="button">我知道了</button></div></div></div>
+
+<script>
+(function(){
+'use strict';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header = document.getElementById('siteHeader'), menuBtn = document.getElementById('menuBtn'), mobileNav = document.getElementById('mobileNav');
+menuBtn.addEventListener('click', () => { const o = mobileNav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', onScroll, {passive:true}); onScroll();
+document.addEventListener('pointermove', e => { const b = e.target.closest && e.target.closest('.btn'); if (!b) return; const r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, {passive:true});
+const els = document.querySelectorAll('.reveal');
+if (reduce || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
+else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'}); els.forEach(e => io.observe(e)); }
+
+/* 微光粒子 */
+(function(canvas){
+  if (reduce || !canvas) return;
+  const ctx = canvas.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), n = matchMedia('(max-width:900px)').matches ? 10 : 22;
+  let w, h, dots = [], raf, on = false;
+  const size = () => { w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); dots = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, r:1+Math.random()*2.4, vx:(Math.random()-.5)*.12, vy:-.05-Math.random()*.16, a:.25+Math.random()*.45, p:Math.random()*6.28})); };
+  const tick = () => { ctx.clearRect(0,0,w,h); for (const d of dots){ d.x += d.vx; d.y += d.vy; d.p += .012; if (d.y < -10){ d.y = h + 10; d.x = Math.random()*w; } const al = d.a*(.6+.4*Math.sin(d.p)); const g = ctx.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r*6); g.addColorStop(0,`rgba(216,193,148,${al})`); g.addColorStop(1,'rgba(216,193,148,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(d.x,d.y,d.r*6,0,6.283); ctx.fill(); } raf = requestAnimationFrame(tick); };
+  size(); addEventListener('resize', size, {passive:true});
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !on){ on = true; tick(); } else if (!e.isIntersecting && on){ on = false; cancelAnimationFrame(raf); } }).observe(canvas);
+})(document.querySelector('.glow-canvas'));
+
+/* 申請表單（沿用 SUNSEE 既有 FormSubmit AJAX 流程） */
+(function(){
+  const form = document.getElementById('sunseeContactForm'), btn = document.getElementById('sunseeFormSubmit'), st = document.getElementById('sunseeAjaxStatus');
+  const ok = document.getElementById('sunseeSubmitSuccess'), warn = document.getElementById('sunseeLocalFormWarning');
+  document.getElementById('closeLocalFormWarning').addEventListener('click', () => { warn.classList.remove('is-show'); warn.setAttribute('aria-hidden','true'); });
+  const orig = btn.innerHTML, set = (m, t) => { st.textContent = m || ''; st.classList.remove('is-error','is-success'); if (t) st.classList.add(t); };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (location.protocol === 'file:'){ warn.classList.add('is-show'); warn.setAttribute('aria-hidden','false'); return; }
+    if (!form.reportValidity()) return;
+    btn.disabled = true; btn.innerHTML = '送出中…'; set('正在送出申請，請稍候。');
+    try {
+      const payload = {};
+      for (const [k,v] of new FormData(form).entries()){ if (k === '_honey' && v) throw new Error('spam'); payload[k] = v; }
+      const res = await fetch('https://formsubmit.co/ajax/sunseeus@gmail.com', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(payload)});
+      let data = {}; try { data = await res.json(); } catch(_){}
+      if (!res.ok) throw new Error((data && data.message) || 'submit_failed');
+      form.reset(); set('已成功送出。','is-success'); ok.classList.add('is-show'); ok.setAttribute('aria-hidden','false');
+      setTimeout(() => { ok.classList.remove('is-show'); ok.setAttribute('aria-hidden','true'); }, 2600);
+    } catch(err){ set(err && err.message === 'spam' ? '無法送出表單，請重新整理後再試。' : '目前送出失敗，請稍後再試；若持續失敗，可直接聯繫 SUNSEE。', 'is-error'); }
+    finally { btn.disabled = false; btn.innerHTML = orig; }
+  });
+})();
+})();
+</script>
+</body>
+</html>

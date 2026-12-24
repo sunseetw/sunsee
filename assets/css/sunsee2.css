@@ -456,3 +456,8 @@ footer.site h4{font-family:var(--serif);color:var(--gold-soft);font-weight:500;m
   .ideal-grid strong{font-size:17px}
   .ideals-head p:not(.ideals-lead){font-size:14px;letter-spacing:0}
 }
+.footer-grid.four{grid-template-columns:1.5fr 1fr 1fr 1fr}
+.principles-sub{font-family:var(--serif);font-size:19px;margin:26px 0 10px}
+.principles-card .principles-go{margin:20px 0 26px}
+.form-note a,.form-agree a{color:var(--cocoa);text-underline-offset:3px}
+@media (max-width:980px){.footer-grid.four{grid-template-columns:1fr 1fr}.footer-grid.four .footer-brand{grid-column:1/-1}}
