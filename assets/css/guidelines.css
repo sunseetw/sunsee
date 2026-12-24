@@ -46,3 +46,15 @@
   .gl-toc a{padding:9px 0}.gl-cards,.gl-cards.three{grid-template-columns:minmax(0,1fr)}.guide{padding:24px 20px}
   .gl-body section{padding-bottom:48px}.gl-body section+section{padding-top:48px}.ver{grid-template-columns:110px 1fr}
 }
+
+/* 企業合作、品牌服務、微光同行、財務永續 */
+.gl-hero .sub{max-width:34em;margin:18px auto 0;color:var(--cocoa-2)}
+.gl-hero .btn{margin-top:26px}
+.svc{list-style:none!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;border-top:1px solid var(--line)}
+.svc li{margin:0;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--cocoa)}
+.steps{list-style:none!important;padding:0!important;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.steps li{counter-increment:s;margin:0;padding-top:14px;border-top:2px solid var(--gold-2);color:var(--cocoa);font-weight:500}
+.steps li::before{content:counter(s);display:block;font-family:var(--serif);font-size:24px;color:#7d5f33}
+.gl-page.wide{max-width:940px}
+@media (max-width:760px){.svc,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:0}.steps li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}}
+.checks{display:grid;gap:8px}
