@@ -484,3 +484,5 @@ footer.site h4{font-family:var(--serif);color:var(--gold-soft);font-weight:500;m
   .way{flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}.way svg{width:32px;height:32px}.way strong{font-size:17px}
   .cocreate{padding:64px 0}.co-grid,.sustain{grid-template-columns:1fr}.co{padding:28px 24px;min-height:190px}.sustain{gap:18px}
 }
+.footer-brand .footer-pos{margin:14px 0 6px;color:var(--gold-2);font-size:14px;letter-spacing:.12em}
+@media (min-width:901px) and (max-width:1080px){.nav-links a{padding:8px 9px;font-size:14px}}
