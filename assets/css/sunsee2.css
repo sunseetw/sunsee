@@ -440,13 +440,13 @@ footer.site h4{font-family:var(--serif);color:var(--gold-soft);font-weight:500;m
 .ideals{padding:84px 0;background:var(--ivory)}
 .ideals-head{text-align:center;color:var(--cocoa-2)}
 .ideals-head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.4;margin:10px 0 14px;color:var(--cocoa)}
-.ideals-head p{margin:0 0 14px;font-size:15px}
+.ideals-head p{margin:0 0 14px;font-size:15px;text-wrap:balance}
 .ideals-head .ideals-lead{font-family:var(--serif);font-size:clamp(18px,2vw,22px);color:var(--cocoa)}
 .ideal-grid{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .ideal-grid li{display:grid;grid-template-columns:36px 1fr;column-gap:18px;align-content:start;padding:26px 24px;border-bottom:1px solid var(--line)}
 .ideal-grid svg{width:36px;height:36px;grid-row:span 2;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ideal-grid strong{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.04em}
-.ideal-grid span{font-size:14px;color:var(--cocoa-2);line-height:1.7}
+.ideal-grid span{font-size:14px;text-wrap:balance;color:var(--cocoa-2);line-height:1.7}
 .ideals-go{text-align:center;margin-top:36px}
 @media (max-width:760px){
   .ideals{padding:64px 0}
@@ -454,4 +454,5 @@ footer.site h4{font-family:var(--serif);color:var(--gold-soft);font-weight:500;m
   .ideal-grid li{grid-template-columns:1fr;row-gap:6px;padding:20px 0}
   .ideal-grid svg{grid-row:auto;width:32px;height:32px}
   .ideal-grid strong{font-size:17px}
+  .ideals-head p:not(.ideals-lead){font-size:14px;letter-spacing:0}
 }
