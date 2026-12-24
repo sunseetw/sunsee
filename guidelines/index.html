@@ -37,6 +37,23 @@
 .gl-not li{padding:17px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:18px;letter-spacing:.06em}
 .gl-end{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);margin:40px 0 0;color:var(--cocoa)}
 @media (max-width:760px){.gl-hero{padding:68px 0 64px}.gl-decl{padding:60px 0}}
+.gl-part{padding:84px 0;background:var(--ivory);border-top:1px solid var(--line)}
+.gl-part.alt{background:var(--paper)}
+.gl-part .container{max-width:1000px}
+.gl-part h2{font-size:clamp(26px,3vw,36px);line-height:1.4;margin:0 0 8px}
+.gl-intro{margin:0 0 34px;color:var(--cocoa-2)}
+.gl-roles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gl-roles article{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--white)}
+.gl-roles h3{font-size:20px;margin:0 0 8px}
+.gl-roles p{margin:0;font-size:15px;color:var(--cocoa-2)}
+.gl-roles .gl-status{margin-top:12px;font-size:14px;font-weight:600;color:#7d5f33}
+.gl-note{margin:24px 0 0;font-size:15px;color:var(--cocoa)}
+.gl-acts{margin:0;border-top:1px solid var(--gold-2)}
+.gl-acts>div{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.gl-acts dt{font-family:var(--serif);font-size:20px;font-weight:600}
+.gl-acts dd{margin:0;color:var(--cocoa-2)}
+.gl-acts b{display:block;color:var(--cocoa);font-weight:600}
+@media (max-width:760px){.gl-part{padding:60px 0}.gl-roles{grid-template-columns:1fr}.gl-acts>div{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
 <body id="top">
@@ -73,6 +90,30 @@
       <li>我們不壟斷善意</li><li>不以身分建立階級</li><li>不以付出衡量價值</li><li>不以使命要求犧牲</li><li>不以規範取代個人判斷</li>
     </ul>
     <p class="gl-end">我們尊重自由</p>
+  </div>
+</section>
+<section class="gl-part" id="roles" aria-labelledby="rolesTitle">
+  <div class="container">
+    <h2 id="rolesTitle">四種參與身分</h2>
+    <p class="gl-intro">四種身分是不同的參與方式，不具有階級或上下關係。</p>
+    <div class="gl-roles">
+      <article><h3>一般民眾</h3><p>不需註冊，即可瀏覽網站及參與適用的公開活動。</p></article>
+      <article><h3>善行夥伴</h3><p>認同 SUNSEE 理念，並完成免費登記的人。登記只包含基本資料與聯絡方式確認，不審核個人價值觀、善意程度或貢獻能力。</p><p class="gl-status">登記功能籌備中，尚未開放</p></article>
+      <article><h3>發光職人</h3><p>以自己的服務、作品或專長與 SUNSEE 合作，並在官網展示的老師、創作者與專業工作者。</p></article>
+      <article><h3>微光店家</h3><p>依自身能力提供待用餐、商品或其他公益合作，並在官網展示的店家。</p></article>
+    </div>
+    <p class="gl-note">善行夥伴身分不代表 SUNSEE 對其專業、商品、服務或信用提供認證或保證。</p>
+  </div>
+</section>
+<section class="gl-part alt" id="activities" aria-labelledby="actTitle">
+  <div class="container">
+    <h2 id="actTitle">三種活動，三種規範</h2>
+    <p class="gl-intro">適用哪一種規範，取決於是否使用 SUNSEE 官網或官方名義。</p>
+    <dl class="gl-acts">
+      <div><dt>夥伴私人自主行動</dt><dd><b>不需要報備，也不需要取得同意</b>善行夥伴之間合法、自願，且不使用 SUNSEE 官方名義的私人交流、邀約、共學及合作。</dd></div>
+      <div><dt>在官網刊登活動</dt><dd><b>依公開刊登規範辦理</b>希望使用 SUNSEE 官網刊登活動時適用。在官網刊登，不等於由 SUNSEE 主辦。</dd></div>
+      <div><dt>以官方名義主辦活動</dt><dd><b>依正式合作確認規範辦理</b>希望使用 SUNSEE 官方名義主辦活動時適用。</dd></div>
+    </dl>
   </div>
 </section>
 <!-- 公約後續條文接在這裡 -->
