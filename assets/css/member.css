@@ -31,3 +31,9 @@
 .m-prof{max-width:480px;margin:26px auto 0;text-align:left}.m-prof details{background:var(--white);border:1px solid var(--gold-2);border-radius:22px;padding:0 20px}
 .m-prof summary{padding:17px 0;font-family:var(--serif);font-size:19px;color:var(--cocoa);cursor:pointer}.m-prof form{padding:0 0 22px}
 .m-saved{margin:0 0 14px;padding:13px;border-radius:14px;background:var(--gold-soft);color:var(--cocoa);text-align:center}.m-saved:focus{outline:0}
+/* 找回會員卡 */
+.m-have{margin:0 0 22px;text-align:center;font-size:15.5px}.m-verify .m-have{margin:20px 0 0}
+#mvFind form{margin-top:22px;text-align:left}#mvFind form .btn{width:100%;margin-top:14px}
+.m-link{min-height:44px;padding:0 8px;border:0;background:none;color:var(--cocoa-2);font:inherit;text-decoration:underline;cursor:pointer}
+.m-verify.off form span{display:block;width:auto;height:auto;margin:0;background:none;border-radius:0}#mvFind form .btn{justify-content:center;text-align:center}
+.m-admin{margin:34px 0 0;font-size:13.5px}.m-admin a{display:inline-flex;align-items:center;min-height:44px;color:var(--cocoa-2)}

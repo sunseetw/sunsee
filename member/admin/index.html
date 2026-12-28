@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#faf6ef"><title>會員管理｜SUNSEE</title><link rel="apple-touch-icon" href="/assets/img/logo.webp"><style>[hidden]{display:none!important}#in{text-align:center;padding:12vh 0}#in button{margin:18px 0}.g{padding:12px 16px;border-radius:12px;background:#efe2c6;font-size:15px}
+*{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#3f2c21;font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:24px;margin:0}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+button,a.b{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #b89663;background:#fffdf9;color:#3f2c21;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.p{background:#3f2c21;color:#faf6ef;border-color:#3f2c21}button:disabled{opacity:.5}
+nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}nav button{flex:none}nav button[aria-pressed=true]{background:#efe2c6}
+input{width:100%;min-height:46px;padding:0 14px;border:1px solid #d8c194;border-radius:12px;background:#fffdf9;font:inherit;color:inherit;margin-bottom:14px}
+article{background:#fffdf9;border:1px solid #e3d6bf;border-radius:16px;padding:16px;margin-bottom:12px}
+.t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.t b{font-size:19px;overflow-wrap:anywhere}.s{padding:1px 10px;border-radius:99px;background:#efe2c6;font-size:14px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:10px 0;font-size:15px}dt{color:#6b5344}dd{margin:0;overflow-wrap:anywhere}.a{display:flex;flex-wrap:wrap;gap:8px}
+#msg{min-height:1.6em;margin:0 0 8px}.e{color:#a3341f}
+</style></head><body><main id="in"><h1>會員管理</h1><p id="im">登入連結會寄到 SUNSEE 的管理信箱</p><button class="p" id="lg">寄登入連結</button><p><a href="/member/" style="color:inherit">回會員卡頁</a></p></main>
+<main id="ap" hidden><header><h1>會員管理</h1><div class="a"><button id="re">重新整理</button><a class="b" id="sh" target="_blank" rel="noopener">開啟試算表</a><button id="lo">登出</button></div></header>
+<nav id="tabs"></nav><input id="q" type="search" placeholder="搜尋稱呼、Email、會員編號" aria-label="搜尋會員"><p id="msg" role="status"></p><div id="list"></div></main>
+<script>
+var data=[],tab='待審核',first=true,$=function(i){return document.getElementById(i)};
+function el(t,x,c){var n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n}
+function msg(x,e){$('msg').textContent=x;$('msg').className=e?'e':''}
+function got(r){data=r.items;$('sh').href=r.sheet;if(first){first=false;if(!data.some(function(x){return x.status==='待審核'}))tab='通過'}draw()}
+function fail(e){msg('無法完成：'+e.message,true);draw()}
+var URL_='https://script.google.com/macros/s/AKfycbwwHkS56LWd0hS3GAgu2IDzcQZdpr0KCYYKG0waOt7En9xOUU2JWqFtmxSJkmLsYuPmUQ/exec',K='sunsee_admin',key='';try{key=localStorage.getItem(K)||''}catch(_){}
+function call(o){o.key=o.key||key;return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(j.ok)return j;if(j.error==='login'){out('登入已過期，請重新寄登入連結');throw {quiet:1}}throw new Error(j.error==='changed'?'名單已變動，請重新整理':'請稍後再試')})}
+function keep(v){key=v;try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(_){}}
+function out(t){keep('');data=[];$('list').textContent='';$('ap').hidden=true;$('in').hidden=false;$('lg').hidden=false;$('im').textContent=t}
+function err(e){if(!e.quiet)fail(e)}
+function load(){$('in').hidden=true;$('ap').hidden=false;msg('讀取中…');call({admin:'list'}).then(function(r){msg('');got(r)}).catch(err)}
+$('lg').onclick=function(){var b=this;b.disabled=true;$('im').textContent='寄送中…';call({admin:'login',key:'x'}).then(function(){$('im').textContent='已寄到管理信箱，請打開信裡的連結（15 分鐘內有效）';setTimeout(function(){b.disabled=false},60000)}).catch(function(){b.disabled=false;$('im').textContent='目前無法寄送，請稍後再試'})};
+$('lo').onclick=function(){call({admin:'logout'}).catch(function(){}).then(function(){out('已登出所有裝置')})};
+function act(x,st,ask){return function(ev){var b=ev.target;if(b.dataset.ok!=='1'&&ask){b.dataset.ok='1';b.textContent=ask;setTimeout(function(){if(b.isConnected&&!b.disabled){b.dataset.ok='';b.textContent=b.dataset.t}},5000);return}
+document.querySelectorAll('#list button').forEach(function(n){n.disabled=true});msg('處理中…');call({admin:'set',row:x.row,email:x.email,status:st}).then(function(r){var n=r.items.filter(function(y){return y.row===x.row})[0];got(r);if(n&&n.note)msg(x.name+'：'+n.note,true);else msg(x.name+'：'+(st==='重寄會員卡'?'會員卡已重寄':'已改為「'+st+'」'))}).catch(err)}}
+function btn(t,x,st,p,ask){var b=el('button',t,p?'p':'');b.dataset.t=t;b.onclick=act(x,st,ask);return b}
+function draw(){var T=$('tabs');T.textContent='';['待審核','通過','退件','停用','全部'].forEach(function(t){var n=t==='全部'?data.length:data.filter(function(x){return x.status===t}).length,b=el('button',(t==='通過'?'會員':t)+' '+n);b.setAttribute('aria-pressed',t===tab);b.onclick=function(){tab=t;draw()};T.appendChild(b)});
+var k=$('q').value.trim().toLowerCase(),L=$('list');L.textContent='';var v=data.filter(function(x){return(tab==='全部'||x.status===tab)&&(!k||(x.name+x.email+x.no).toLowerCase().indexOf(k)>=0)});
+if(!v.length)L.appendChild(el('p',k?'找不到符合的會員':'目前沒有資料'));
+v.forEach(function(x){var a=el('article'),t=el('div',null,'t');t.appendChild(el('b',x.name));t.appendChild(el('span',x.status==='通過'?'會員':x.status,'s'));if(x.founder)t.appendChild(el('span','創始夥伴','s'));a.appendChild(t);
+var d=el('dl');[['會員編號',x.no],['Email',x.email],['申請時間',x.applied],['加入時間',x.approved],['縣市',x.city],['專業或興趣',x.skill],['參與方式',x.wish],['微光信',x.news],['會員資料',x.no?(x.filled?x.filled+' 完成':'還沒填'):''],['會員卡寄出',x.mailed],['備註',x.note]].forEach(function(p){if(p[1]){d.appendChild(el('dt',p[0]));d.appendChild(el('dd',p[1]))}});a.appendChild(d);
+var g=el('div',null,'a');if(x.status==='待審核'){g.appendChild(btn('通過並寄會員卡',x,'通過',true,'再按一次確認'));g.appendChild(btn('退件',x,'退件',false,'再按一次退件'))}
+else if(x.status==='通過'){g.appendChild(btn('重寄會員卡',x,'重寄會員卡',false,'再按一次寄出'));g.appendChild(btn('停用',x,'停用',false,'再按一次停用'))}
+else if(x.status==='停用')g.appendChild(btn('恢復會員',x,'通過',true,'再按一次恢復'));else if(x.status==='退件')g.appendChild(btn('改回待審核',x,'待審核'));a.appendChild(g);L.appendChild(a)})}
+$('q').oninput=draw;$('re').onclick=load;
+var m=location.hash.match(/^#a=([0-9a-f]{32})$/);if(location.hash)history.replaceState(null,'',location.pathname);
+if(m){$('lg').hidden=true;$('im').textContent='登入中…';call({admin:'open',key:m[1]}).then(function(j){keep(j.key);load()}).catch(function(e){out('這個連結已過期或用過了，請重新寄一次')})}else if(key)load();
+</script></body></html>

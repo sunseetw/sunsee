@@ -25,7 +25,7 @@
 
   /* 會員卡與驗證：代碼放在網址 # 後面，不會送到網站伺服器 */
   const view = $('memberView'); if (!view) return;
-  const show = id => ['mvLoading','mvCard','mvVerify','mvUnsub','mvNone'].forEach(x => { $(x).hidden = x !== id; });
+  const show = id => ['mvLoading','mvCard','mvVerify','mvUnsub','mvFind','mvNone'].forEach(x => { $(x).hidden = x !== id; });
   /* 會員資料：只有本人的會員卡連結才能填寫 */
   function profile(code, j){
     const p = $('profForm'), b = p.querySelector('[type=submit]'), s = $('pStatus');
@@ -47,8 +47,25 @@
       finally { b.disabled = false; }
     };
   }
+  /* 記住會員卡：只存在這台裝置的瀏覽器 */
+  const KEY = 'sunsee_card';
+  const saved = () => { try { const c = localStorage.getItem(KEY) || ''; return /^[0-9a-f]{32}$/.test(c) ? c : ''; } catch(_) { return ''; } };
+  const keep = c => { try { c ? localStorage.setItem(KEY, c) : localStorage.removeItem(KEY); } catch(_) {} };
+  $('forgetBtn').onclick = () => { keep(''); history.replaceState(null, '', '/member/'); location.reload(); };
+  $('findForm').onsubmit = async e => {
+    e.preventDefault(); const p = e.target, b = p.querySelector('[type=submit]'), s = $('fStatus');
+    if (b.disabled || !p.reportValidity()) return;
+    b.disabled = true; b.textContent = '寄送中…'; s.className = 'sunsee-ajax-status'; s.textContent = '';
+    try {
+      const j = await (await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({resend:p.email.value})})).json();
+      if (!j.ok) throw 0;
+      s.textContent = '如果這個 Email 是已通過的會員，幾分鐘內會收到「SUNSEE 善行微光」寄出的會員卡。沒看到的話，請找一下垃圾信件匣。';
+    } catch(_) { s.classList.add('is-error'); s.textContent = '目前無法寄送，請稍後再試，或寄信至 sunseeus@gmail.com。'; }
+    finally { b.disabled = false; b.textContent = '寄會員卡給我'; }
+  };
   async function load(){
-    const m = location.hash.match(/^#(c|v|u)=([0-9a-f]{32})$/);
+    let m = location.hash.match(/^#(c|v|u)=([0-9a-f]{32})$/);
+    if (!m && !location.hash) { const c = saved(); if (!c) { show('mvFind'); return; } m = ['', 'c', c]; }
     if (!m || !ENDPOINT) { show('mvNone'); return; }
     if (m[1] === 'u') {
       show('mvUnsub'); const b = $('uBtn');
@@ -65,7 +82,7 @@
     show('mvLoading');
     try {
       const j = await (await fetch(`${ENDPOINT}?${m[1] === 'c' ? 'card' : 'v'}=${m[2]}`)).json();
-      if (!j.ok) { show('mvNone'); return; }
+      if (!j.ok) { if (m[1] === 'c' && saved() === m[2]) { keep(''); show(location.hash ? 'mvNone' : 'mvFind'); } else show('mvNone'); return; }
       if (m[1] === 'v') {
         $('vState').textContent = j.active ? '有效的善行夥伴' : '這張會員卡目前無效';
         $('mvVerify').classList.toggle('off', !j.active); $('vNo').textContent = j.number; show('mvVerify'); return;
@@ -73,7 +90,7 @@
       $('cName').textContent = j.name; $('cNo').textContent = j.number; $('cSince').textContent = j.since + ' 加入';
       $('cFounder').hidden = !j.founder; $('mvCard').classList.toggle('off', !j.active); $('cOff').hidden = j.active; $('cQr').hidden = !j.active;
       if (j.active) { const q = qrcode(0,'M'); q.addData(location.origin + '/member/#v=' + j.verify); q.make(); $('cQr').innerHTML = q.createSvgTag({cellSize:4, margin:16, scalable:true}); }
-      profile(m[2], j); show('mvCard');
+      keep(m[2]); $('mForget').hidden = !saved(); profile(m[2], j); show('mvCard');
     } catch(_) { $('mvNoneText').textContent = '目前無法讀取會員卡，請稍後重新整理。'; show('mvNone'); }
   }
   window.addEventListener('hashchange', load); load();
