@@ -43,7 +43,7 @@
     }
     show('mvLoading');
     try {
-      const j = await (await fetch(`${ENDPOINT}?${m[1]}=${m[2]}`)).json();
+      const j = await (await fetch(`${ENDPOINT}?${m[1] === 'c' ? 'card' : 'v'}=${m[2]}`)).json();
       if (!j.ok) { show('mvNone'); return; }
       if (m[1] === 'v') {
         $('vState').textContent = j.active ? '有效的善行夥伴' : '這張會員卡目前無效';
