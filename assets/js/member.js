@@ -1,7 +1,7 @@
 /* 善行夥伴：申請與會員卡。
    ENDPOINT 填入 Google Apps Script「網頁應用程式」網址後才會開放；留空時頁面顯示「尚未開放」。 */
 (function(){
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwwHkS56LWd0hS3GAgu2IDzcQZdpr0KCYYKG0waOt7En9xOUU2JWqFtmxSJkmLsYuPmUQ/exec';
   const $ = id => document.getElementById(id);
 
   /* 申請 */
