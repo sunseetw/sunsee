@@ -17,7 +17,7 @@
 
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="/assets/css/member.css?v=20261228">
+<link rel="stylesheet" href="/assets/css/member.css?v=20261228b">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -39,9 +39,10 @@
 <main id="main">
 <section class="m-view" id="memberView"><div class="container">
 <p id="mvLoading">讀取中…</p>
-<div id="mvCard" hidden><article class="m-card"><img src="/assets/img/logo.webp" alt="SUNSEE 善行" width="60" height="60"><p>SUNSEE 善行夥伴</p><h1 id="cName"></h1><strong id="cNo"></strong><div class="m-qr" id="cQr" role="img" aria-label="會員 QR Code"></div><p class="m-off" id="cOff" hidden>這張會員卡目前無效</p><small id="cSince"></small></article>
+<div id="mvCard" hidden><article class="m-card"><img src="/assets/img/logo.webp" alt="SUNSEE 善行" width="60" height="60"><p>SUNSEE 善行夥伴</p><p class="m-founder" id="cFounder" hidden>創始夥伴</p><h1 id="cName"></h1><strong id="cNo"></strong><div class="m-qr" id="cQr" role="img" aria-label="會員 QR Code"></div><p class="m-off" id="cOff" hidden>這張會員卡目前無效</p><small id="cSince"></small></article>
 <p class="m-tip">建議把這個畫面截圖保存。讓對方掃描 QR Code，只會看到會員編號與是否有效。</p></div>
 <div class="m-verify" id="mvVerify" hidden><span aria-hidden="true"></span><h1 id="vState"></h1><strong id="vNo"></strong><p>善行夥伴身分不代表 SUNSEE 對個人專業、商品、服務或信用提供認證或保證。</p></div>
+<div class="m-verify off" id="mvUnsub" hidden><h1 id="uTitle">取消訂閱微光信？</h1><p id="uText">取消後不再收到微光信與活動優先報名通知，會員資格不受影響。</p><button class="btn primary" id="uBtn" type="button">確認取消訂閱</button></div>
 <div class="m-verify off" id="mvNone" hidden><h1>找不到會員卡</h1><p id="mvNoneText">請從 Email 裡的「打開我的會員卡」進入，或重新掃描 QR Code。</p></div>
 </div></section>
 </main>
@@ -88,6 +89,6 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
 })();
 </script>
 <script src="/assets/js/qrcode.js"></script>
-<script src="/assets/js/member.js?v=20261228"></script>
+<script src="/assets/js/member.js?v=20261228b"></script>
 </body>
 </html>

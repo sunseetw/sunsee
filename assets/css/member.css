@@ -14,3 +14,12 @@
 .m-verify{max-width:400px;margin:20px auto 0;padding:40px 26px;border-radius:26px;background:var(--white);border:1px solid var(--line)}
 .m-verify span{display:block;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#4d6b4a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 29 8 8 15-17'/%3E%3C/svg%3E")}
 .m-verify.off span{display:none}.m-verify h1{font-size:25px;margin:0 0 6px}.m-verify strong{font-size:19px;letter-spacing:.05em}.m-verify p{margin:18px 0 0;font-size:14px;color:var(--cocoa-2)}
+
+.m-perks{margin:0 0 28px}.m-perks h2{font-size:22px;margin:0 0 12px;text-align:center}
+.m-perks ul{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none!important;padding:0!important;margin:0!important}
+.m-perks li{margin:0;padding:18px 18px 16px;border-radius:18px;background:var(--white);border:1px solid var(--line)}
+.m-perks strong{display:block;font-family:var(--serif);font-size:18px;color:#7d5f33}.m-perks span{display:block;margin-top:4px;font-size:15px;line-height:1.7;color:var(--cocoa-2)}
+.m-card .m-founder{display:inline-block;margin:8px 0 4px;padding:3px 16px;border:1px solid var(--gold-2);border-radius:99px;font-size:14px}
+.m-verify .btn{margin-top:20px}
+@media(max-width:700px){.m-perks ul{grid-template-columns:1fr;gap:8px}.m-perks li{padding:13px 16px}}
+.m-perk-note{margin:10px 0 0!important;text-align:center;font-size:14px;color:var(--cocoa-2)}
