@@ -12,7 +12,7 @@
     f.addEventListener('submit', async e => {
       e.preventDefault(); if (!ENDPOINT || b.disabled || !f.reportValidity()) return;
       const d = new FormData(f), v = k => d.get(k) || '';
-      const body = {name:v('name'), email:v('email'), city:v('city'), skill:v('skill'), wish:d.getAll('wish').join('、'), agreeRules:!!v('agreeRules'), agreePrivacy:!!v('agreePrivacy'), adult:!!v('adult'), news:!!v('news'), version:v('version'), _honey:v('_honey')};
+      const body = {name:v('name'), email:v('email'), agreeRules:!!v('agreeRules'), agreePrivacy:!!v('agreePrivacy'), adult:!!v('adult'), news:!!v('news'), version:v('version'), _honey:v('_honey')};
       b.disabled = true; b.textContent = '送出中…'; s.className = 'sunsee-ajax-status'; s.textContent = '';
       try {
         const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)});
@@ -26,6 +26,27 @@
   /* 會員卡與驗證：代碼放在網址 # 後面，不會送到網站伺服器 */
   const view = $('memberView'); if (!view) return;
   const show = id => ['mvLoading','mvCard','mvVerify','mvUnsub','mvNone'].forEach(x => { $(x).hidden = x !== id; });
+  /* 會員資料：只有本人的會員卡連結才能填寫 */
+  function profile(code, j){
+    const p = $('profForm'), b = p.querySelector('[type=submit]'), s = $('pStatus');
+    const done = () => { $('pTitle').textContent = '修改我的會員資料'; b.textContent = '儲存修改'; };
+    $('mProf').hidden = !j.active; $('pSaved').hidden = true; p.reset(); s.textContent = ''; b.disabled = false;
+    $('pTitle').textContent = '完成我的會員資料'; b.textContent = '送出會員資料';
+    p.city.value = j.city || ''; p.skill.value = j.skill || '';
+    const w = String(j.wish || '').split('、'); p.querySelectorAll('[name=wish]').forEach(x => { x.checked = w.includes(x.value); });
+    if (j.filled) done(); $('pBox').open = !j.filled;
+    p.onsubmit = async e => {
+      e.preventDefault(); if (b.disabled || !p.reportValidity()) return;
+      const d = new FormData(p), label = b.textContent;
+      b.disabled = true; b.textContent = '送出中…'; s.className = 'sunsee-ajax-status'; s.textContent = '';
+      try {
+        const r = await (await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({profile:code, city:d.get('city'), skill:d.get('skill') || '', wish:d.getAll('wish').join('、')})})).json();
+        if (!r.ok) throw 0;
+        done(); $('pBox').open = false; $('pSaved').hidden = false; $('pSaved').focus();
+      } catch(_) { b.textContent = label; s.classList.add('is-error'); s.textContent = '目前無法送出，你填寫的內容仍保留。請稍後再試，或寄信至 sunseeus@gmail.com。'; }
+      finally { b.disabled = false; }
+    };
+  }
   async function load(){
     const m = location.hash.match(/^#(c|v|u)=([0-9a-f]{32})$/);
     if (!m || !ENDPOINT) { show('mvNone'); return; }
@@ -52,7 +73,7 @@
       $('cName').textContent = j.name; $('cNo').textContent = j.number; $('cSince').textContent = j.since + ' 加入';
       $('cFounder').hidden = !j.founder; $('mvCard').classList.toggle('off', !j.active); $('cOff').hidden = j.active; $('cQr').hidden = !j.active;
       if (j.active) { const q = qrcode(0,'M'); q.addData(location.origin + '/member/#v=' + j.verify); q.make(); $('cQr').innerHTML = q.createSvgTag({cellSize:4, margin:16, scalable:true}); }
-      show('mvCard');
+      profile(m[2], j); show('mvCard');
     } catch(_) { $('mvNoneText').textContent = '目前無法讀取會員卡，請稍後重新整理。'; show('mvNone'); }
   }
   window.addEventListener('hashchange', load); load();

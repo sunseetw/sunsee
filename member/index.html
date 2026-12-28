@@ -17,7 +17,7 @@
 
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="/assets/css/member.css?v=20261228d">
+<link rel="stylesheet" href="/assets/css/member.css?v=20261228g">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -41,7 +41,16 @@
 <section class="m-view" id="memberView"><div class="container">
 <p id="mvLoading">讀取中…</p>
 <div id="mvCard" hidden><article class="m-card"><img src="/assets/img/logo.webp" alt="SUNSEE 善行" width="60" height="60"><p>SUNSEE 善行夥伴</p><p class="m-founder" id="cFounder" hidden>創始夥伴</p><h1 id="cName"></h1><strong id="cNo"></strong><div class="m-qr" id="cQr" role="img" aria-label="會員 QR Code"></div><p class="m-off" id="cOff" hidden>這張會員卡目前無效</p><small id="cSince"></small></article>
-<p class="m-tip">建議把這個畫面截圖保存。讓對方掃描 QR Code，只會看到會員編號與是否有效。</p></div>
+<p class="m-tip">建議把這個畫面截圖保存。讓對方掃描 QR Code，只會看到會員編號與是否有效。</p>
+<section class="m-prof" id="mProf"><p class="m-saved" id="pSaved" role="status" tabindex="-1" hidden>會員資料已送出，謝謝你</p>
+<details id="pBox"><summary id="pTitle">完成我的會員資料</summary>
+<form class="sunsee-form" id="profForm">
+<label><span>所在縣市 *</span><select name="city" required><option value="">請選擇</option><option>臺北市</option><option>新北市</option><option>基隆市</option><option>桃園市</option><option>新竹市</option><option>新竹縣</option><option>苗栗縣</option><option>臺中市</option><option>彰化縣</option><option>南投縣</option><option>雲林縣</option><option>嘉義市</option><option>嘉義縣</option><option>臺南市</option><option>高雄市</option><option>屏東縣</option><option>宜蘭縣</option><option>花蓮縣</option><option>臺東縣</option><option>澎湖縣</option><option>金門縣</option><option>連江縣</option><option>海外</option></select></label>
+<label><span>專業或興趣（選填）</span><input name="skill" type="text" maxlength="200"></label>
+<fieldset><legend>你希望如何參與？（可複選）</legend><div class="checks"><label class="form-agree"><input type="checkbox" name="wish" value="認識理念相近的夥伴"><span>認識理念相近的夥伴</span></label><label class="form-agree"><input type="checkbox" name="wish" value="參與公益活動"><span>參與公益活動</span></label><label class="form-agree"><input type="checkbox" name="wish" value="分享自己的專業"><span>分享自己的專業</span></label><label class="form-agree"><input type="checkbox" name="wish" value="自主發起善行"><span>自主發起善行</span></label><label class="form-agree"><input type="checkbox" name="wish" value="尋找合作機會"><span>尋找合作機會</span></label></div></fieldset>
+<p class="form-note">這些資料只用於善行夥伴的聯繫與活動安排，不會公開，別人掃描 QR Code 也看不到。資料會傳送並儲存在 SUNSEE 的 Google 試算表。詳見<a href="/privacy/">隱私權政策</a>。</p>
+<button class="btn primary" type="submit">送出會員資料</button><div class="sunsee-ajax-status" id="pStatus" role="status" aria-live="polite"></div>
+</form></details></section></div>
 <div class="m-verify" id="mvVerify" hidden><span aria-hidden="true"></span><h1 id="vState"></h1><strong id="vNo"></strong><p>善行夥伴身分不代表 SUNSEE 對個人專業、商品、服務或信用提供認證或保證。</p></div>
 <div class="m-verify off" id="mvUnsub" hidden><h1 id="uTitle">取消訂閱微光信？</h1><p id="uText">取消後不再收到微光信與活動優先報名通知，會員資格不受影響。</p><button class="btn primary" id="uBtn" type="button">確認取消訂閱</button></div>
 <div class="m-verify off" id="mvNone" hidden><h1>找不到會員卡</h1><p id="mvNoneText">請從 Email 裡的「打開我的會員卡」進入，或重新掃描 QR Code。</p></div>
@@ -90,6 +99,6 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
 })();
 </script>
 <script src="/assets/js/qrcode.js"></script>
-<script src="/assets/js/member.js?v=20261228f"></script>
+<script src="/assets/js/member.js?v=20261228g"></script>
 </body>
 </html>
