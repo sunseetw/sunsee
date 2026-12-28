@@ -488,7 +488,8 @@ footer.site h4{font-family:var(--serif);color:var(--gold-soft);font-weight:500;m
 @media (min-width:901px) and (max-width:1080px){.nav-links a{padding:8px 9px;font-size:14px}}
 
 /* ===== 手機首頁精簡（2026-12-28）：重點先看到，次要內容收合 ===== */
-.tb-s,.shop-more{display:none}
+.tb-s,.shop-more,.flow{display:none}
+@keyframes flowRun{to{stroke-dashoffset:-100}}
 @media (max-width:760px){
   .topbar{padding:7px 12px}.tb-l{display:none}.tb-s{display:inline}
   .home{display:flex;flex-direction:column}
@@ -496,19 +497,33 @@ footer.site h4{font-family:var(--serif);color:var(--gold-soft);font-weight:500;m
   .home>.hero{order:1}.home>.ways{order:2}.home>#shops{order:3}.home>#meal{order:4}.home>#teachers{order:5}.home>#with-event{order:6}.home>#light-world{order:7}.home>#cocreate{order:8}
   .home>#participate{order:9}.home>.cycle{order:10}.home>#ideals{order:11}.home>#sunseeCooperationNotice{order:12}
   .home .section{padding:44px 0}
-  .home .eyebrow{display:none}.home .hero .eyebrow,.home .event .eyebrow{display:block}
+  .home .eyebrow{display:none}.home .event .eyebrow{display:block}
   .home .section-head{margin-bottom:16px;gap:0}.home .section-head .btn,.home .section-head p{display:none}
   .home h2{font-size:24px!important}
   /* 首屏 */
-  .home>.hero{padding:26px 0 18px}
-  .home>.hero h1{margin:8px 0 8px}.home>.hero .lead{margin:0;font-size:16px}.home>.hero .sub{display:none}
-  .home .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .home>.hero{padding:20px 0 24px}
+  .home>.hero h1{margin:0 0 6px;text-align:center}.home>.hero .lead{margin:0;font-size:15.5px;text-align:center}.home>.hero .sub{display:none}
+  .home .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
   .home .hero-actions .btn{justify-content:center;text-align:center;padding:13px 8px;margin:0}
   .home .hero-actions .btn[href="#light-world"]{display:none}
   .home .hero-actions .btn[href="#shops"]{background:var(--cocoa);color:var(--ivory);border-color:var(--cocoa)}
-  .home .hero-stats{margin-top:18px;padding-top:12px;gap:0;justify-content:space-between}.home .hero-stats b{font-size:20px}
-  .home .hero-visual{position:absolute;right:-150px;top:-120px;width:300px;height:300px;opacity:.45;pointer-events:none;z-index:-1}
-  .home .hero-visual .node,.home .hero-visual .core-t,.home .hero-visual .core-s,.home .orbit-cap{display:none}
+  .home .hero .eyebrow,.home .hero-stats,.home .hero-visual{display:none}
+  /* 善的循環流動圖 */
+  .home>.hero .container>div{min-width:0}
+  .flow{display:block;position:relative;max-width:354px;margin:16px auto 0}
+  .flow-ring{display:block;width:100%;height:300px}
+  .flow-ring path{fill:none;stroke:var(--gold-2);stroke-width:1.5}
+  .flow-ring .run{stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:9 91;animation:flowRun 8s linear infinite}
+  .flow-ring .arr path{fill:var(--gold);stroke:none}
+  .flow li b{position:absolute;left:50%;top:-10px;margin-left:-10px;width:20px;height:20px;border-radius:50%;background:var(--cocoa);color:var(--ivory);font-size:12px;line-height:20px;font-weight:600}
+  .flow-core{position:absolute;left:0;right:0;top:134px;margin:0;text-align:center;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.1em;line-height:32px}
+  .flow ol{list-style:none;margin:0;padding:0}
+  .flow li{position:absolute;padding:13px 4px 8px;text-align:center;border-radius:16px;background:var(--white);border:1px solid var(--gold-2);line-height:1.4}
+  .flow li svg{display:block;width:26px;height:26px;margin:0 auto 2px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .flow li strong{display:block;font-family:var(--serif);font-size:15.5px;font-weight:600}.flow li small{display:block;font-size:12px;color:var(--cocoa-2)}
+  .flow li:nth-child(1){left:50%;margin-left:-72px;width:144px;top:0}.flow li:nth-child(2){right:0;top:108px;width:112px}
+  .flow li:nth-child(3){left:50%;margin-left:-72px;width:144px;top:216px}.flow li:nth-child(4){left:0;top:108px;width:112px}
+  .flow-note{margin:10px 0 0;text-align:center;font-size:13px;color:var(--cocoa-2)}
   /* 六大入口 */
   .home>.ways{padding:14px 0 6px}.home>.ways h2{font-size:18px!important;margin-bottom:0}.home>.ways p{display:none}
   .home .way-grid{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
@@ -545,3 +560,5 @@ footer.site h4{font-family:var(--serif);color:var(--gold-soft);font-weight:500;m
   footer.site{padding-top:44px}.footer-grid.four>div:nth-child(2){display:none}.footer-brand p:not(.footer-pos){display:none}
   .join-hero~.section{padding:44px 0}
 }
+@media (prefers-reduced-motion:reduce){.flow-ring .run{animation:none;opacity:0}}
+@media (max-width:350px){.flow li:nth-child(2),.flow li:nth-child(4){width:94px}.flow-core{font-size:16px;letter-spacing:.04em}.flow li small{font-size:11.5px}}
