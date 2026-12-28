@@ -1,0 +1,16 @@
+/* 善行夥伴申請與會員卡 */
+[hidden]{display:none!important}
+.m-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none!important;padding:0!important;margin:0 0 24px!important;counter-reset:m}
+.m-steps li{counter-increment:m;margin:0;padding:14px 6px;text-align:center;font-size:14px;color:var(--cocoa);border-top:2px solid var(--gold-2)}
+.m-steps li::before{content:counter(m);display:block;font-family:var(--serif);font-size:22px;color:#7d5f33}
+.m-done{text-align:center;padding:30px 0}.m-done:focus{outline:0}
+.m-view{padding:36px 0 64px;min-height:70vh;text-align:center;background:radial-gradient(700px 420px at 50% 0,rgba(239,226,198,.8),transparent 65%),var(--ivory)}
+.m-card{max-width:350px;margin:0 auto;padding:28px 26px 24px;border-radius:26px;background:var(--cocoa);color:var(--ivory);box-shadow:0 24px 50px -24px rgba(63,44,33,.6)}
+.m-card img{display:block;margin:0 auto 4px;border-radius:50%}.m-card p{margin:4px 0 0;color:var(--gold-2);font-size:14.5px}
+.m-card h1{margin:2px 0 0;font-size:27px;line-height:1.45;overflow-wrap:anywhere}.m-card strong{display:block;font-size:19px;letter-spacing:.06em;font-weight:500}
+.m-qr{width:210px;margin:18px auto 14px;border-radius:16px;overflow:hidden;background:#fff}.m-qr svg{display:block;width:100%;height:auto}
+.m-card small{font-size:13.5px;color:var(--gold-soft)}.m-card .m-off{margin:26px 0;color:#fff;font-size:17px}
+.m-tip{max-width:350px;margin:20px auto 0;font-size:14.5px;color:var(--cocoa-2)}
+.m-verify{max-width:400px;margin:20px auto 0;padding:40px 26px;border-radius:26px;background:var(--white);border:1px solid var(--line)}
+.m-verify span{display:block;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#4d6b4a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 29 8 8 15-17'/%3E%3C/svg%3E")}
+.m-verify.off span{display:none}.m-verify h1{font-size:25px;margin:0 0 6px}.m-verify strong{font-size:19px;letter-spacing:.05em}.m-verify p{margin:18px 0 0;font-size:14px;color:var(--cocoa-2)}
