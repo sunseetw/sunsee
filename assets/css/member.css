@@ -33,7 +33,8 @@
 .m-saved{margin:0 0 14px;padding:13px;border-radius:14px;background:var(--gold-soft);color:var(--cocoa);text-align:center}.m-saved:focus{outline:0}
 /* 找回會員卡 */
 .m-have{margin:0 0 22px;text-align:center;font-size:15.5px}.m-verify .m-have{margin:20px 0 0}
-#mvFind form{margin-top:22px;text-align:left}#mvFind form .btn{width:100%;margin-top:14px}
+#mvFind form{margin-top:18px;text-align:left}.m-forgot{margin-top:18px;border-top:1px solid var(--line)}.m-forgot summary{min-height:48px;padding:12px 0;cursor:pointer;color:var(--cocoa-2);text-decoration:underline;font-size:15px}.m-forgot p{margin:4px 0 0!important}#mPw+.m-prof{margin-top:14px}#mvFind form .btn{width:100%;margin-top:14px}
 .m-link{min-height:44px;padding:0 8px;border:0;background:none;color:var(--cocoa-2);font:inherit;text-decoration:underline;cursor:pointer}
 .m-verify.off form span{display:block;width:auto;height:auto;margin:0;background:none;border-radius:0}#mvFind form .btn{justify-content:center;text-align:center}
 .m-admin{margin:34px 0 0;font-size:13.5px}.m-admin a{display:inline-flex;align-items:center;min-height:44px;color:var(--cocoa-2)}
+.sunsee-form input[type=password]{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--ivory);font:inherit;font-size:16px;color:var(--cocoa)}.sunsee-form input[type=password]:focus{outline:2px solid var(--gold);outline-offset:1px}

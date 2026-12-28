@@ -52,6 +52,44 @@
   const saved = () => { try { const c = localStorage.getItem(KEY) || ''; return /^[0-9a-f]{32}$/.test(c) ? c : ''; } catch(_) { return ''; } };
   const keep = c => { try { c ? localStorage.setItem(KEY, c) : localStorage.removeItem(KEY); } catch(_) {} };
   $('forgetBtn').onclick = () => { keep(''); history.replaceState(null, '', '/member/'); location.reload(); };
+  /* 密碼只在這台裝置上轉換，網路上與後台都不會出現原本的密碼 */
+  const post = async o => (await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(o)})).json();
+  async function derive(email, pw){
+    const t = new TextEncoder(), k = await crypto.subtle.importKey('raw', t.encode(pw.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+    const b = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:t.encode('sunsee.tw|' + email.trim().toLowerCase()), iterations:310000}, k, 256);
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  $('loginForm').onsubmit = async e => {
+    e.preventDefault(); const p = e.target, b = p.querySelector('[type=submit]'), s = $('lStatus');
+    if (b.disabled || !p.reportValidity()) return;
+    b.disabled = true; b.textContent = '登入中…'; s.className = 'sunsee-ajax-status'; s.textContent = '';
+    try {
+      const j = await post({login:p.email.value, key:await derive(p.email.value, p.pw.value)});
+      if (j.ok) { keep(j.card); p.reset(); history.replaceState(null, '', '/member/'); await load(); }
+      else {
+        s.classList.add('is-error');
+        s.textContent = j.error === 'bad' ? 'Email 或密碼不正確。還沒設定過密碼的話，請按下面的「忘記密碼，或還沒設定密碼」。' : j.error === 'wait' ? '錯誤次數太多，請 15 分鐘後再試，或用下面的 Email 方式打開會員卡。' : '目前無法登入，請稍後再試。';
+      }
+    } catch(_) { s.classList.add('is-error'); s.textContent = '目前無法登入，請稍後再試。'; }
+    finally { b.disabled = false; b.textContent = '登入'; }
+  };
+  function password(code, j){
+    const p = $('pwForm'), b = p.querySelector('[type=submit]'), s = $('wStatus');
+    $('mPw').hidden = !j.active; $('wSaved').hidden = true; p.reset(); s.textContent = '';
+    $('wTitle').textContent = j.haspw ? '修改登入密碼' : '設定登入密碼'; $('wBox').open = !j.haspw;
+    p.onsubmit = async e => {
+      e.preventDefault(); if (b.disabled || !p.reportValidity()) return;
+      s.className = 'sunsee-ajax-status'; s.textContent = '';
+      if (p.pw.value !== p.pw2.value) { s.classList.add('is-error'); s.textContent = '兩次輸入的密碼不一樣。'; return; }
+      b.disabled = true; b.textContent = '儲存中…';
+      try {
+        const r = await post({setpw:code, email:p.email.value, key:await derive(p.email.value, p.pw.value)});
+        if (!r.ok) { s.classList.add('is-error'); s.textContent = r.error === 'email' ? '這個 Email 和會員卡的 Email 不一樣，請確認。' : '目前無法儲存，請稍後再試。'; return; }
+        p.reset(); $('wTitle').textContent = '修改登入密碼'; $('wBox').open = false; $('wSaved').hidden = false; $('wSaved').focus();
+      } catch(_) { s.classList.add('is-error'); s.textContent = '目前無法儲存，請稍後再試。'; }
+      finally { b.disabled = false; b.textContent = '儲存密碼'; }
+    };
+  }
   $('findForm').onsubmit = async e => {
     e.preventDefault(); const p = e.target, b = p.querySelector('[type=submit]'), s = $('fStatus');
     if (b.disabled || !p.reportValidity()) return;
@@ -64,6 +102,7 @@
     finally { b.disabled = false; b.textContent = '寄會員卡給我'; }
   };
   async function load(){
+    $('fBox').open = false;
     let m = location.hash.match(/^#(c|v|u)=([0-9a-f]{32})$/);
     if (!m && !location.hash) { const c = saved(); if (!c) { show('mvFind'); return; } m = ['', 'c', c]; }
     if (!m || !ENDPOINT) { show('mvNone'); return; }
@@ -90,7 +129,7 @@
       $('cName').textContent = j.name; $('cNo').textContent = j.number; $('cSince').textContent = j.since + ' 加入';
       $('cFounder').hidden = !j.founder; $('mvCard').classList.toggle('off', !j.active); $('cOff').hidden = j.active; $('cQr').hidden = !j.active;
       if (j.active) { const q = qrcode(0,'M'); q.addData(location.origin + '/member/#v=' + j.verify); q.make(); $('cQr').innerHTML = q.createSvgTag({cellSize:4, margin:16, scalable:true}); }
-      keep(m[2]); $('mForget').hidden = !saved(); profile(m[2], j); show('mvCard');
+      keep(m[2]); $('mForget').hidden = !saved(); password(m[2], j); profile(m[2], j); if (!j.haspw) $('pBox').open = false; show('mvCard');
     } catch(_) { $('mvNoneText').textContent = '目前無法讀取會員卡，請稍後重新整理。'; show('mvNone'); }
   }
   window.addEventListener('hashchange', load); load();
