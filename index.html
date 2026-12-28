@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#faf6ef">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/sunsee2.css?v=20261224b">
+<link rel="stylesheet" href="assets/css/sunsee2.css?v=20261228">
 <!-- Google Analytics（G-X5X213H07P）：只在 sunsee.tw 正式網域送出，本機預覽不計入 -->
 <script>
 (function(){
@@ -19,11 +19,12 @@
   gtag('js',new Date());gtag('config','G-X5X213H07P');
 })();
 </script>
+<link rel="stylesheet" href="/assets/css/fold.css?v=20261228">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要內容</a>
 
-<div class="topbar">✦ SUNSEE 微光合作店家 提供愛心餐／愛心份量，一起讓微光延續。加入合作店家，免費提供 SUNSEE 專屬吊牌與貼紙。<a href="#participate">了解合作方式 →</a></div>
+<div class="topbar"><span class="tb-l">✦ SUNSEE 微光合作店家 提供愛心餐／愛心份量，一起讓微光延續。加入合作店家，免費提供 SUNSEE 專屬吊牌與貼紙。</span><span class="tb-s">✦ 店家加入，免費送吊牌與貼紙</span><a href="#participate">了解<span class="tb-l">合作方式</span> →</a></div>
 
 <header class="site" id="siteHeader">
   <div class="container nav">
@@ -41,7 +42,7 @@
   </nav>
 </header>
 
-<main id="main">
+<main id="main" class="home">
 
 <!-- ① 首屏 -->
 <section class="hero" aria-labelledby="heroTitle">
@@ -101,7 +102,7 @@
     <p class="reveal" data-d="1">不必擁有相同的身分　也能創造共同的價值</p>
     <div class="way-grid">
       <a class="way reveal" data-d="1" href="#shops"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S5 20 5 12.5A6 6 0 0 1 16 9a6 6 0 0 1 11 3.500C27 20 16 27 16 27Z"/></svg><span><strong>我想參與善行</strong><small>微光店家與待用餐</small></span></a>
-      <a class="way reveal" data-d="2" href="/together/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="13" r="3.200"/><path d="M3.500 26c0-5 3.300-8 7.500-8s7.500 3 7.500 8M20.500 20c4-.8 8 1.700 8 6"/></svg><span><strong>我想尋找同行者</strong><small>微光同行　意願登記</small></span></a>
+      <a class="way reveal" data-d="2" href="/together/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="13" r="3.200"/><path d="M3.500 26c0-5 3.300-8 7.500-8s7.500 3 7.500 8M20.500 20c4-.8 8 1.700 8 6"/></svg><span><strong>我想尋找同行者</strong><small>微光同行登記</small></span></a>
       <a class="way reveal" data-d="3" href="/people/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.500"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.500 7.500l2.800 2.800M21.700 21.700l2.800 2.800M24.500 7.500l-2.800 2.800M10.300 21.700l-2.800 2.800"/></svg><span><strong>我想分享專業</strong><small>成為發光職人</small></span></a>
       <a class="way reveal" data-d="1" href="#sunsee-contact-form" data-role="店家／品牌"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13 7 6h18l2 7M5 13a3.700 3.700 0 0 0 7.300 0 3.700 3.700 0 0 0 7.400 0 3.700 3.700 0 0 0 7.300 0M7 17v9h18v-9M13 26v-6h6v6"/></svg><span><strong>我是店家</strong><small>加入微光店家</small></span></a>
       <a class="way reveal" data-d="2" href="/corporate/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27V6h12v21M18 13h8v14M3 27h26M10 11h4M10 16h4M10 21h4M22 18h.01M22 22h.01"/></svg><span><strong>我是企業</strong><small>企業微光共創</small></span></a>
@@ -277,9 +278,10 @@
       </div>
     </div>
     <div class="filters" id="filters" role="group" aria-label="縣市篩選"></div>
-    <p class="privacy">⌖ 位置資訊只用來在你的瀏覽器中計算附近店家距離，SUNSEE 不會儲存你的定位。若不開啟定位，也可以直接使用縣市篩選。</p>
+    <p class="privacy">⌖ 你的位置只在瀏覽器內計算距離，SUNSEE 不會儲存。</p>
 
     <div class="shop-grid" id="shopGrid"></div>
+    <button class="btn shop-more" id="shopMore" type="button">看全部店家</button>
     <div class="empty" id="emptyState">目前沒有符合條件的合作店家。</div>
 
     <p class="shop-disclaimer">各店家的待用餐、愛心份量、公益商品、提供份數與支持方式皆由店家自行決定；SUNSEE 不代收店家待用餐或公益款項。請直接點進店家官方 Instagram 查看最新資訊。</p>
@@ -529,6 +531,8 @@
 <div class="overlay" id="sunseeLocalFormWarning" aria-hidden="true"><div class="overlay-card"><div class="mark">!</div><div><strong>本機 HTML 無法直接送出表單</strong><p>請將這份 HTML 上傳到 SUNSEE 正式網站後，再到 <b>https://sunsee.tw/</b> 測試送出。</p><button class="btn" id="closeLocalFormWarning" type="button">我知道了</button></div></div></div>
 
 <script src="assets/js/shops.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261228"></script>
+<script>window.SUNSEE_FOLD=[["#participate", "合作申請表單"], [".cycle", "善的循環，怎麼開始？"], ["#ideals", "平台理念與公約"], ["#sunseeCooperationNotice", "合作原則與權益保障"]];</script>
+<script src="/assets/js/fold.js?v=20261228"></script>
 </body>
 </html>

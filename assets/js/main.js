@@ -159,6 +159,8 @@ const SHOP_DATA = window.SUNSEE_SHOPS || [];
 const grid = document.getElementById('shopGrid'), empty = document.getElementById('emptyState');
 const nearbyBtn = document.getElementById('nearbyBtn'), nearbyStatus = document.getElementById('nearbyStatus');
 const filtersBox = document.getElementById('filters');
+const shopMore = document.getElementById('shopMore'); let showAll = false;
+shopMore.addEventListener('click', () => { showAll = true; grid.classList.remove('is-short'); shopMore.classList.remove('is-on'); observeReveal(grid); });
 let activeCity = '全部', nearbyMode = false, userPosition = null;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brandOf = s => s.brand || s.name;
@@ -235,6 +237,10 @@ function render(city){
       <div class="shop-body"><h3>${esc(s.name)}</h3><p class="shop-type">${esc(s.type)}</p><div class="shop-actions">${actions.join('')}</div>${details}</div>
     </article>`;
   }).join('');
+  /* 手機版先顯示 4 間，按「看全部店家」或選縣市後全部顯示 */
+  const short = activeCity === '全部' && !nearbyMode && !showAll && display.length > 4;
+  grid.classList.toggle('is-short', short); shopMore.classList.toggle('is-on', short);
+  shopMore.textContent = `看全部 ${display.length} 間店家`;
   grid.style.display = display.length ? '' : 'none';
   empty.style.display = display.length ? 'none' : 'block';
   setupLazyInstagramEmbeds();

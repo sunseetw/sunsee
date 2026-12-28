@@ -1,0 +1,15 @@
+/* 手機版收合：次要內容收成一行標題，點了才展開；電腦版不受影響 */
+.fold-btn{display:none}
+@media (max-width:760px){
+  .fold-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:62px;margin:0;padding:12px 20px;border:0;border-top:1px solid rgba(184,150,99,.32);border-radius:0;background:var(--fold-bg,#fffdf9);color:var(--fold-ink,#3f2c21);font-family:"Noto Serif TC",serif;font-size:17.5px;font-weight:600;line-height:1.5;text-align:left;letter-spacing:.03em;cursor:pointer}
+  .fold-btn::after{content:"+";flex:none;font:400 25px/1 "Noto Sans TC",sans-serif;color:var(--fold-mark,#b89663)}
+  .fold-btn[aria-expanded="true"]::after{content:"−"}
+  .fold-btn:focus-visible{outline:2px solid #b89663;outline-offset:-3px}
+  .fold-closed{display:none!important}
+}
+@media (max-width:760px){
+  .join-main{display:flex;flex-direction:column}.join-main>*{order:5;min-width:0}.join-main>.join-hero{order:1}.join-main>#roster{order:2}.join-main>#apply-wrap{order:3}
+  .gl-wrap .gl-toc{display:none}.gl-wrap{padding-top:28px!important}
+  .gl-body{display:flex;flex-direction:column}.gl-body>*{order:5;min-width:0}.gl-wrap .gl-body>#guide{order:1;border-top:0;padding-top:0}.gl-wrap .gl-body>#levels{order:2}
+  .gl-wrap .gl-body>section{border-top:0;padding-top:12px}.gl-body .fold-btn{--fold-bg:transparent;padding-inline:2px}
+}

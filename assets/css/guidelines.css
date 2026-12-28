@@ -9,7 +9,7 @@
 .gl-toc{position:sticky;top:100px;align-self:start;font-size:14.5px}
 .gl-toc summary{font-family:var(--serif);font-weight:600;font-size:17px;cursor:pointer;margin-bottom:10px}
 .gl-toc a{display:block;padding:6px 0;text-decoration:none;color:var(--cocoa-2)}.gl-toc a:hover{color:var(--cocoa);text-decoration:underline;text-underline-offset:4px}
-.gl-body section{padding-bottom:64px}.gl-body section+section{border-top:1px solid var(--line);padding-top:64px}
+.gl-body section{padding-bottom:64px}.gl-body section~section{border-top:1px solid var(--line);padding-top:64px}
 .gl-body h2{font-size:clamp(25px,3vw,34px);line-height:1.4;margin:0 0 12px}
 .gl-body h3{font-size:19px;margin:0 0 8px}
 .gl-body p{margin:0 0 14px;color:var(--cocoa-2)}
@@ -44,7 +44,7 @@
   .gl-hero{padding:60px 0 52px}.gl-wrap{grid-template-columns:minmax(0,1fr);gap:36px;padding:36px 0 64px}
   .gl-toc{position:static;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--white)}.gl-toc summary{margin:0}.gl-toc[open] summary{margin-bottom:8px}
   .gl-toc a{padding:9px 0}.gl-cards,.gl-cards.three{grid-template-columns:minmax(0,1fr)}.guide{padding:24px 20px}
-  .gl-body section{padding-bottom:48px}.gl-body section+section{padding-top:48px}.ver{grid-template-columns:110px 1fr}
+  .gl-body section{padding-bottom:48px}.gl-body section~section{padding-top:48px}.ver{grid-template-columns:110px 1fr}
 }
 
 /* 企業合作、品牌服務、微光同行、財務永續 */

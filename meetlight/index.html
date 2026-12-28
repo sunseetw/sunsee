@@ -18,6 +18,7 @@
   gtag('js',new Date());gtag('config','G-X5X213H07P');
 })();
 </script>
+<link rel="stylesheet" href="/assets/css/fold.css?v=20261228">
 </head>
 <body>
 <header class="sitehead"><nav class="nav wrap" aria-label="主選單"><a href="https://sunsee.tw/" class="logo">SUNSEE<span>善行微光</span></a><div class="links"><a href="#about">關於遇光</a><a href="#experience">活動體驗</a><a href="#events">近期活動</a><a href="#founder">發起人</a><a class="btn" href="#join">申請加入</a></div><a class="mobilemenu" href="#join">申請加入 ↗</a></nav></header>
@@ -43,4 +44,6 @@ sending=true;button.disabled=true;button.classList.add('ml-sending');button.text
 try{const response=await fetch('https://formsubmit.co/ajax/sunseeus@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});let data={};try{data=await response.json();}catch(_){}if(!response.ok||(data.success!==true&&data.success!=='true'))throw new Error('not_confirmed');form.reset();message('表單服務已接受你的遇光計畫申請，管理者將依你提供的聯絡方式與你聯繫。','meet-status-success');const links=document.createElement('div');links.className='meet-success-links';const top=document.createElement('a');top.href='#about';top.textContent='回到遇光介紹 ↑';const home=document.createElement('a');home.href='https://sunsee.tw/';home.textContent='返回SUNSEE首頁 →';links.append(top,home);status.appendChild(links);
 }catch(err){message(err&&err.name==='AbortError'?'等候回覆逾時，尚無法確認是否收到。請先聯繫 sunseeus@gmail.com 確認，避免重複送出。':'目前無法確認送出成功，資料仍保留在表單。請稍後再試，或直接聯繫 sunseeus@gmail.com。','meet-status-error');}finally{clearTimeout(timer);sending=false;button.disabled=false;button.classList.remove('ml-sending');button.textContent=original;}});})();
 </script>
+<script>window.SUNSEE_FOLD=[["#about", "關於遇光計畫"], ["#who", "誰適合參加？"], ["#experience", "相遇的方式"], ["#process", "參加流程"], ["#founder", "創辦人的話"], ["#rules", "相處原則"], ["#faq", "常見問題"], ["#join", "填寫加入意願表"]];</script>
+<script src="/assets/js/fold.js?v=20261228"></script>
 </body></html>

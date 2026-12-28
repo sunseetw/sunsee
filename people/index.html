@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://sunsee.tw/people/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/sunsee2.css?v=20261224">
+<link rel="stylesheet" href="/assets/css/sunsee2.css?v=20261228">
 <!-- Google Analytics（G-X5X213H07P）：只在 sunsee.tw 正式網域送出，本機預覽不計入 -->
 <script>
 (function(){
@@ -104,6 +104,7 @@
 @media (max-width:560px){.who-grid,.roster{grid-template-columns:1fr}.join-hero{padding:48px 0 64px}}
 @media (prefers-reduced-motion:reduce){.constellation *,.give article::after{animation:none!important}}
 </style>
+<link rel="stylesheet" href="/assets/css/fold.css?v=20261228">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -124,7 +125,7 @@
   </nav>
 </header>
 
-<main id="main">
+<main id="main" class="join-main">
 <section class="join-hero" aria-labelledby="joinTitle">
   <canvas class="glow-canvas" aria-hidden="true"></canvas>
   <div class="container">
@@ -346,5 +347,7 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
 })();
 })();
 </script>
+<script>window.SUNSEE_FOLD=[["#apply-wrap", "填寫申請表單"], ["#about", "什麼是發光職人？"], ["#who", "誰適合加入？"], ["#benefits", "合作方式"], ["#process", "加入流程"], ["#principles", "合作原則"]];</script>
+<script src="/assets/js/fold.js?v=20261228"></script>
 </body>
 </html>
