@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SUNSEE 善行微光｜善，不只是想法；行，讓微光真正發生。</title>
 <meta name="description" content="SUNSEE 善・行，善意共創與永續連結平台。串聯微光店家、待用餐、發光職人、企業合作與品牌服務，讓善意被看見，讓專業創造價值。">
+<link rel="canonical" href="https://sunsee.tw/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sunsee.tw/"><meta property="og:site_name" content="SUNSEE 善行微光"><meta property="og:title" content="SUNSEE 善行微光｜善，不只是想法；行，讓微光真正發生。"><meta property="og:description" content="SUNSEE 善・行，善意共創與永續連結平台。你的一點光，讓這棵樹更亮。"><meta property="og:image" content="https://sunsee.tw/tree/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf6ef">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
@@ -20,6 +22,8 @@
 })();
 </script>
 <link rel="stylesheet" href="/assets/css/fold.css?v=20261228">
+<link rel="stylesheet" href="/assets/css/tree.css?v=20261229b">
+<link rel="preload" as="image" href="/tree/img/3d/life-p.webp" media="(max-width:719px)">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -33,28 +37,30 @@
       <span>SUNSEE<small>善行微光</small></span>
     </a>
     <nav class="nav-links" aria-label="主選單">
-      <a href="#light-world">五大計畫</a><a href="#shops">微光店家</a><a href="#meal">待用餐</a><a href="#teachers">發光職人</a><a href="#with-event">同行有光</a><a href="#cocreate">合作與服務</a><a href="#sunsee-contact-form">合作申請</a><a class="mc-link" href="/member/">會員登入</a><a class="cta" href="/member/join/">加入會員</a>
+      <a href="#light-world">五大計畫</a><a href="#shops">微光店家</a><a href="#meal">待用餐</a><a href="#teachers">發光職人</a><a href="#yuelao">月老交友</a><a href="#with-event">近期活動</a><a href="#cocreate">合作與服務</a><a href="#sunsee-contact-form">合作申請</a><a class="mc-link" href="/member/">會員登入</a><a class="cta" href="/member/join/">加入會員</a>
     </nav>
     <a class="join-pill" href="/member/join/">加入會員</a>
     <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileNav">☰</button>
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="手機選單">
-    <a href="/member/join/"><strong>加入會員（免費）</strong></a><a href="/member/"><strong>會員登入</strong></a><a href="#light-world">五大計畫</a><a href="#shops">微光店家</a><a href="#meal">待用餐</a><a href="#teachers">發光職人</a><a href="#with-event">同行有光</a><a href="#cocreate">合作與服務</a><a href="#news">最新消息</a><a href="#sunsee-contact-form">合作申請</a>
+    <a href="/member/join/"><strong>加入會員（免費）</strong></a><a href="/member/"><strong>會員登入</strong></a><a href="#light-world">五大計畫</a><a href="#shops">微光店家</a><a href="#meal">待用餐</a><a href="#teachers">發光職人</a><a href="#yuelao">月老交友</a><a href="#with-event">近期活動</a><a href="#cocreate">合作與服務</a><a href="#news">最新消息</a><a href="#sunsee-contact-form">合作申請</a>
   </nav>
 </header>
 
 <main id="main" class="home">
 
-<!-- ① 首屏 -->
-<section class="hero" aria-labelledby="heroTitle">
-  <canvas class="glow-canvas" data-glow="hero" aria-hidden="true"></canvas>
+<!-- ① 發光大樹 -->
+<section class="tree-top tr" aria-label="善行微光">
+<div class="vale"><div class="lay"><picture><source media="(min-width:720px)" srcset="/tree/img/3d/life-l.webp"><img src="/tree/img/3d/life-p.webp" width="1170" height="2532" alt="五個人牽著手，走向一棵掛滿暖黃光點的大榕樹"></picture>
+<div class="ttl"><h1 data-t="善行微光">善行微光</h1><p id="treeTag" role="status">你的一點光，讓這棵樹更亮</p></div><canvas id="glim" aria-hidden="true"></canvas><div id="spots"></div></div></div>
+</section>
+
+<!-- ② 一句話與善的循環 -->
+<section class="hero intro" aria-labelledby="heroTitle">
   <div class="container">
-    <div>
-      <div class="eyebrow layer d1">SUNSEE 善・行微光</div>
-      <h1 id="heroTitle" class="layer d2"><span class="nw">善，不只是想法；</span><br><span class="nw">行，讓<em>微光</em>真正發生。</span></h1>
-      <p class="lead layer d3">讓日常消費，成為下一份支持。</p>
-      <p class="sub layer d4">找到願意行善的店家與老師，直接支持他們，讓餐食、商品與專業有機會幫助更多人。讓善意被看見，讓每個人的小小行動，都有機會成為照亮他人的力量。</p>
-      <div class="flow layer d4">
+      <h2 id="heroTitle"><span class="nw">善，不只是想法；</span><br><span class="nw">行，讓<em>微光</em>真正發生。</span></h2>
+      <p class="lead">讓日常消費，成為下一份支持。</p>
+      <div class="flow">
         <svg class="flow-ring" viewBox="0 0 354 300" aria-hidden="true"><path d="M177 36C262 36 298 82 298 150S262 264 177 264 56 218 56 150 92 36 177 36Z"/><path class="run" d="M177 36C262 36 298 82 298 150S262 264 177 264 56 218 56 150 92 36 177 36Z" pathLength="100"/><g class="arr"><path d="M-6-6 6 0-6 6Z" transform="translate(273 76) rotate(48)"/><path d="M-6-6 6 0-6 6Z" transform="translate(273 226) rotate(132)"/><path d="M-6-6 6 0-6 6Z" transform="translate(81 226) rotate(228)"/><path d="M-6-6 6 0-6 6Z" transform="translate(81 76) rotate(312)"/></g></svg>
         <p class="flow-core">善的循環</p>
         <ol>
@@ -65,45 +71,12 @@
         </ol>
         <p class="flow-note">錢直接付給店家或老師，SUNSEE 不代收</p>
       </div>
-      <div class="hero-actions layer d5">
-        <a class="btn primary" href="#light-world">探索五大計畫 ✦</a>
-        <a class="btn" href="#shops">找微光店家</a>
-        <a class="btn ghost" href="#teachers">認識發光職人</a>
-      </div>
-      <div class="hero-stats layer d6" aria-label="SUNSEE 目前規模">
+      <div class="hero-stats" aria-label="SUNSEE 目前規模">
         <div><b id="statShops">15</b><span>微光店家</span></div>
         <div><b id="statSpots">24</b><span>合作據點</span></div>
         <div><b id="statCities">11</b><span>縣市</span></div>
         <div><b>8</b><span>發光職人</span></div>
       </div>
-    </div>
-    <div class="hero-visual hero-orbit" aria-label="SUNSEE 五大計畫光之星圖">
-      <svg viewBox="0 0 560 560" role="img" aria-labelledby="orbitTitle">
-        <title id="orbitTitle">五束光：微光計畫、遇光計畫、同行計畫、發光職人、留光故事</title>
-        <defs>
-          <radialGradient id="og-halo"><stop offset="0" stop-color="#efe2c6" stop-opacity=".95"/><stop offset=".45" stop-color="#efe2c6" stop-opacity=".35"/><stop offset="1" stop-color="#efe2c6" stop-opacity="0"/></radialGradient>
-          <radialGradient id="og-core" cx=".42" cy=".38"><stop offset="0" stop-color="#fffdf9"/><stop offset=".6" stop-color="#f6ecd9"/><stop offset="1" stop-color="#e3cfa6"/></radialGradient>
-          <linearGradient id="og-ray" x1="0" x2="1"><stop offset="0" stop-color="#b89663" stop-opacity=".1"/><stop offset="1" stop-color="#b89663" stop-opacity=".7"/></linearGradient>
-          <filter id="og-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-        </defs>
-        <g class="orbit-par" data-depth="6">
-          <circle cx="280" cy="280" r="250" fill="url(#og-halo)" class="o-halo"/>
-          <g class="spin s1"><circle cx="280" cy="280" r="196" class="ring r-main"/><circle cx="476" cy="280" r="2.4" class="ring-star"/></g>
-          <g class="spin s2"><circle cx="280" cy="280" r="132" class="ring r-dash"/><circle cx="280" cy="148" r="2" class="ring-star"/></g>
-          <g class="spin s3"><circle cx="280" cy="280" r="258" class="ring r-thin"/></g>
-          <polygon points="280.0,84.0 466.4,219.4 395.2,438.6 164.8,438.6 93.6,219.4" class="web"/>
-        </g>
-        <g class="orbit-par" data-depth="12"><line class="ray" x1="280" y1="280" x2="280.0" y2="84.0" style="--d:0.90s"/><line class="spark" x1="280" y1="280" x2="280.0" y2="84.0" style="--s:0.0s"/><line class="ray" x1="280" y1="280" x2="466.4" y2="219.4" style="--d:1.08s"/><line class="spark" x1="280" y1="280" x2="466.4" y2="219.4" style="--s:1.3s"/><line class="ray" x1="280" y1="280" x2="395.2" y2="438.6" style="--d:1.26s"/><line class="spark" x1="280" y1="280" x2="395.2" y2="438.6" style="--s:2.6s"/><line class="ray" x1="280" y1="280" x2="164.8" y2="438.6" style="--d:1.44s"/><line class="spark" x1="280" y1="280" x2="164.8" y2="438.6" style="--s:3.9s"/><line class="ray" x1="280" y1="280" x2="93.6" y2="219.4" style="--d:1.62s"/><line class="spark" x1="280" y1="280" x2="93.6" y2="219.4" style="--s:5.2s"/><a class="node" href="#light-world" data-scene="glow" style="--n:1.40s" aria-label="微光計畫"><circle class="pulse" cx="280.0" cy="84.0" r="16"/><circle class="halo" cx="280.0" cy="84.0" r="11"/><circle class="dot" cx="280.0" cy="84.0" r="5"/><text x="280.0" y="40.0" text-anchor="middle"><tspan class="n">01</tspan><tspan dx="6">微光計畫</tspan></text></a><a class="node" href="#light-world" data-scene="meet" style="--n:1.58s" aria-label="遇光計畫"><circle class="pulse" cx="466.4" cy="219.4" r="16"/><circle class="halo" cx="466.4" cy="219.4" r="11"/><circle class="dot" cx="466.4" cy="219.4" r="5"/><text x="504.4" y="212.1" text-anchor="start"><tspan class="n">02</tspan><tspan dx="6">遇光計畫</tspan></text></a><a class="node" href="#light-world" data-scene="with" style="--n:1.76s" aria-label="同行計畫"><circle class="pulse" cx="395.2" cy="438.6" r="16"/><circle class="halo" cx="395.2" cy="438.6" r="11"/><circle class="dot" cx="395.2" cy="438.6" r="5"/><text x="418.7" y="492.9" text-anchor="start"><tspan class="n">03</tspan><tspan dx="6">同行計畫</tspan></text></a><a class="node" href="#light-world" data-scene="people" style="--n:1.94s" aria-label="發光職人"><circle class="pulse" cx="164.8" cy="438.6" r="16"/><circle class="halo" cx="164.8" cy="438.6" r="11"/><circle class="dot" cx="164.8" cy="438.6" r="5"/><text x="141.3" y="492.9" text-anchor="end"><tspan class="n">04</tspan><tspan dx="6">發光職人</tspan></text></a><a class="node" href="#light-world" data-scene="stories" style="--n:2.12s" aria-label="留光故事"><circle class="pulse" cx="93.6" cy="219.4" r="16"/><circle class="halo" cx="93.6" cy="219.4" r="11"/><circle class="dot" cx="93.6" cy="219.4" r="5"/><text x="55.6" y="212.1" text-anchor="end"><tspan class="n">05</tspan><tspan dx="6">留光故事</tspan></text></a></g>
-        <g class="orbit-par core" data-depth="3">
-          <circle cx="280" cy="280" r="78" fill="#efe2c6" filter="url(#og-blur)" class="core-glow"/>
-          <circle cx="280" cy="280" r="62" fill="url(#og-core)" class="core-orb"/>
-          <circle cx="280" cy="280" r="62" class="core-line"/>
-          <text x="280" y="288" text-anchor="middle" class="core-t">善・行</text>
-          <text x="280" y="310" text-anchor="middle" class="core-s">SUNSEE</text>
-        </g>
-      </svg>
-      <p class="orbit-cap">點選任一束光，進入五大計畫</p>
-    </div>
   </div>
 </section>
 
@@ -265,6 +238,9 @@
 </section>
 
 <!-- ③ 活動 -->
+<!-- 月老交友區 -->
+<section class="yl tr" id="yuelao"><div class="pair"><div class="w"><img loading="lazy" src="/tree/img/3d/sit-meet.webp" width="760" height="684" alt="兩個人坐在長椅上，一起看著發光的大樹"><div><h2>月老交友區</h2><p class="sub">給單身的善男善女。先當朋友，聊得來再說。</p><ul><li>只有做了交友卡的會員，才看得到彼此</li><li>要公開 Email、IG，或都不公開，由你決定</li><li>打開後，對方會直接聯繫你</li></ul><div class="links"><button class="btn" type="button" data-m="open">進入交友區</button><a class="btn alt" href="/member/join/">還不是會員？免費加入</a></div></div></div></div></section>
+
 <section class="event" id="with-event" aria-label="近期活動">
   <div class="container">
     <div class="event-card reveal" id="news">
@@ -275,6 +251,15 @@
         <p>原來，我們都是彼此的依靠｜SUNSEE 家庭相聚日</p>
       </div>
       <a class="btn primary" href="/with/">了解活動 →</a>
+    </div>
+    <div class="event-card reveal">
+      <div class="event-date"><b style="font-size:clamp(26px,3vw,34px)">籌備中</b></div>
+      <div>
+        <div class="eyebrow">遇光計畫・首場企劃</div>
+        <h3>遇光咖啡日</h3>
+        <p>苗栗或新竹，6–10 人的小型咖啡交流｜給年滿 18 歲的單身朋友</p>
+      </div>
+      <a class="btn primary" href="/meetlight/">先登記意願 →</a>
     </div>
   </div>
 </section>
@@ -546,6 +531,9 @@
 <script src="assets/js/main.js?v=20261228"></script>
 <script>window.SUNSEE_FOLD=[["#light-world", "五大計畫"], ["#cocreate", "企業與品牌合作"], ["#participate", "合作申請表單"], [".cycle", "善的循環說明"], ["#ideals", "平台理念與公約"], ["#sunseeCooperationNotice", "合作原則與權益保障"]];</script>
 <script src="/assets/js/fold.js?v=20261228"></script>
+<div class="tr"><dialog id="dlg" aria-label="內容"><button class="x" type="button">回到首頁</button><div id="box"></div></dialog></div>
+<script src="/assets/js/tree.js?v=20261229a"></script>
+<script src="/tree/meet.js?v=20261229b"></script>
 <script src="/assets/js/mcard.js?v=20261228b"></script>
 </body>
 </html>
