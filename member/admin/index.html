@@ -30,7 +30,7 @@ $('lo').onclick=function(){call({admin:'logout'}).catch(function(){}).then(funct
 function act(x,st,ask){return function(ev){var b=ev.target;if(b.dataset.ok!=='1'&&ask){b.dataset.ok='1';b.textContent=ask;setTimeout(function(){if(b.isConnected&&!b.disabled){b.dataset.ok='';b.textContent=b.dataset.t}},5000);return}
 document.querySelectorAll('#list button').forEach(function(n){n.disabled=true});msg('處理中…');call({admin:'set',row:x.row,email:x.email,status:st}).then(function(r){var n=r.items.filter(function(y){return y.row===x.row})[0];got(r);if(n&&n.note)msg(x.name+'：'+n.note,true);else msg(x.name+'：'+(st==='重寄會員卡'?'會員卡已重寄':'已改為「'+st+'」'))}).catch(err)}}
 function btn(t,x,st,p,ask){var b=el('button',t,p?'p':'');b.dataset.t=t;b.onclick=act(x,st,ask);return b}
-function draw(){var T=$('tabs');T.textContent='';['待審核','通過','退件','停用','全部'].forEach(function(t){var n=t==='全部'?data.length:data.filter(function(x){return x.status===t}).length,b=el('button',(t==='通過'?'會員':t)+' '+n);b.setAttribute('aria-pressed',t===tab);b.onclick=function(){tab=t;draw()};T.appendChild(b)});
+function draw(){var T=$('tabs');T.textContent='';['待審核','通過','退件','停用','全部'].forEach(function(t){var n=t==='全部'?data.length:data.filter(function(x){return x.status===t}).length,b=el('button',(t==='通過'?'會員':t)+' '+n);b.setAttribute('aria-pressed',t===tab);b.onclick=function(){tab=t;draw()};T.appendChild(b)});var mb=el('button','交友區'+(meet?' '+meet.length:''));mb.setAttribute('aria-pressed',tab==='交友區');mb.onclick=function(){tab='交友區';draw();loadMeet({})};T.appendChild(mb);if(tab==='交友區')return drawMeet();
 var k=$('q').value.trim().toLowerCase(),L=$('list');L.textContent='';var v=data.filter(function(x){return(tab==='全部'||x.status===tab)&&(!k||(x.name+x.email+x.no).toLowerCase().indexOf(k)>=0)});
 if(!v.length)L.appendChild(el('p',k?'找不到符合的會員':'目前沒有資料'));
 v.forEach(function(x){var a=el('article'),t=el('div',null,'t');t.appendChild(el('b',x.name));t.appendChild(el('span',x.status==='通過'?'會員':x.status,'s'));if(x.founder)t.appendChild(el('span','創始夥伴','s'));a.appendChild(t);
@@ -38,7 +38,12 @@ var d=el('dl');[['會員編號',x.no],['Email',x.email],['申請時間',x.applie
 var g=el('div',null,'a');if(x.status==='待審核'){g.appendChild(btn('通過並寄會員卡',x,'通過',true,'再按一次確認'));g.appendChild(btn('退件',x,'退件',false,'再按一次退件'))}
 else if(x.status==='通過'){g.appendChild(btn('重寄會員卡',x,'重寄會員卡',false,'再按一次寄出'));g.appendChild(btn('停用',x,'停用',false,'再按一次停用'))}
 else if(x.status==='停用')g.appendChild(btn('恢復會員',x,'通過',true,'再按一次恢復'));else if(x.status==='退件')g.appendChild(btn('改回待審核',x,'待審核'));a.appendChild(g);L.appendChild(a)})}
-$('q').oninput=draw;$('re').onclick=load;
+var meet=null;
+function loadMeet(o,t){msg('讀取中…');o.admin='meet';call(o).then(function(j){meet=j.items;msg(t||'');draw()}).catch(function(e){if(!e.quiet)msg('無法完成：'+e.message,true)})}
+function drawMeet(){var L=$('list'),k=$('q').value.trim().toLowerCase();L.textContent='';if(!meet)return;var v=meet.filter(function(x){return !k||(x.name+x.no).toLowerCase().indexOf(k)>=0});if(!v.length)L.appendChild(el('p',k?'找不到符合的交友卡':'還沒有人做交友卡'));
+v.forEach(function(x){var a=el('article'),t=el('div',null,'t');t.appendChild(el('b',x.name));t.appendChild(el('span',x.status,'s'));if(x.reports.length)t.appendChild(el('span','被檢舉 '+x.reports.length+' 次','s'));a.appendChild(t);var d=el('dl');[['會員編號',x.no],['縣市年齡',x.city+'・'+x.age],['一句話',x.say]].concat(x.reports.map(function(q){return[q.at,q.by+'檢舉：'+q.why]})).forEach(function(p){if(p[1]){d.appendChild(el('dt',p[0]));d.appendChild(el('dd',p[1]))}});a.appendChild(d);
+var off=x.status==='停用',b=el('button',off?'恢復交友卡':'停用交友卡'),g=el('div',null,'a');b.onclick=function(){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=off?'再按一次恢復':'再按一次停用';return}b.disabled=true;loadMeet({id:x.id,status:off?'公開':'停用'},x.name+(off?'：已恢復':'：已停用'))};g.appendChild(b);a.appendChild(g);L.appendChild(a)})}
+$('q').oninput=draw;$('re').onclick=function(){tab==='交友區'?loadMeet({}):load()};
 var m=location.hash.match(/^#a=([0-9a-f]{32})$/);if(location.hash)history.replaceState(null,'',location.pathname);
 if(m){$('lg').hidden=true;$('im').textContent='登入中…';call({admin:'open',key:m[1]}).then(function(j){keep(j.key);load()}).catch(function(e){out('這個連結已過期或用過了，請重新寄一次')})}else if(key)load();
 </script></body></html>
