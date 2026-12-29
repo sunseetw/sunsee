@@ -85,7 +85,7 @@ p{margin:0}svg{display:block}button{font:inherit;color:inherit;cursor:pointer}a{
 .shop.pick{box-shadow:0 0 0 3px #e3a63c,0 0 22px rgba(240,178,70,.8)}.shop.pick::before{content:"財神選的";position:absolute;z-index:1;left:50%;top:8px;transform:translateX(-50%);padding:2px 12px;border-radius:14px;background:var(--red);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
 .step{display:flex;justify-content:center;gap:10px;margin-top:14px}.step button{width:52px;height:46px;border-radius:23px;border:1.5px solid #d8c194;background:var(--white);font-size:20px}
 </style>
-<section class="zone pair" id="meet"><div class="w"><img src="img/3d/sit-meet.webp" width="760" height="684" alt="兩個人坐在長椅上，一起看著發光的大樹"><div><h2>月老交友區</h2><p class="sub">給單身的善男善女。先當朋友，聊得來再說。</p><ul><li>只有做了交友卡的會員，才看得到彼此</li><li>要不要收信、要不要用 IG 聯繫，由你決定</li><li>別人看不到你的 Email</li></ul><div class="links"><button class="btn" type="button" data-m="open">進入交友區</button><a class="btn alt" href="/member/join/">還不是會員？免費加入</a></div></div></div></section>
+<section class="zone pair" id="meet"><div class="w"><img src="img/3d/sit-meet.webp" width="760" height="684" alt="兩個人坐在長椅上，一起看著發光的大樹"><div><h2>月老交友區</h2><p class="sub">給單身的善男善女。先當朋友，聊得來再說。</p><ul><li>只有做了交友卡的會員，才看得到彼此</li><li>要公開 Email、IG，或都不公開，由你決定</li><li>打開後，對方會直接聯繫你</li></ul><div class="links"><button class="btn" type="button" data-m="open">進入交友區</button><a class="btn alt" href="/member/join/">還不是會員？免費加入</a></div></div></div></section>
 <section class="zone" id="street">
 <div class="w"><h2>商店街</h2><p class="sub">點一間店，看介紹和支持方式</p><div class="areas" id="areas" role="group" aria-label="依地區看店家"></div></div>
 <div class="road" id="road" tabindex="0" aria-label="店家，可以左右滑"></div>
@@ -121,7 +121,7 @@ footer p+p{margin-top:8px}
 .ck{display:flex;gap:12px;align-items:flex-start;font-weight:500!important}.ck input{flex:none;width:24px;height:24px;margin:1px 0;accent-color:var(--ink)}
 .demo{padding:9px 16px;border-radius:12px;background:var(--soft);font-size:15px}.pc{padding:18px;border-radius:20px;background:linear-gradient(#fff3da,var(--white) 46%);border:1.5px solid #ecd6a4;display:grid;gap:10px}.pc .hd{display:flex;gap:14px;align-items:center}.av{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font:700 25px 'Noto Serif TC',serif;color:#5a3608;background:radial-gradient(circle at 40% 35%,#fff6d8,#ffd583 60%,#eeb04a);box-shadow:0 0 16px rgba(245,185,80,.7)}.pc b{font-size:20px;display:block;line-height:1.35}.pc .btn{width:100%}.pc .btn:disabled{opacity:1;background:#e9dfcd;color:var(--ink2);cursor:default}.mini{display:flex;gap:18px}.mini button{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;font-size:15px;color:var(--ink2)}
 .in.top0{padding-top:76px}.f .sw{padding:14px 16px}.f input,.f select,.f textarea{font-weight:400!important}
-.er{color:#a3341f;font-weight:700}.er:empty{display:none}.f input[type=email],.f input[type=password]{width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1.5px solid #d8c194;border-radius:13px;background:#fff;font:inherit;font-weight:400}
+.addr{margin-top:-4px;text-align:center;font-size:15px;overflow-wrap:anywhere;user-select:all}.er{color:#a3341f;font-weight:700}.er:empty{display:none}.f input[type=email],.f input[type=password]{width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1.5px solid #d8c194;border-radius:13px;background:#fff;font:inherit;font-weight:400}
 dialog{border:0;padding:0;width:min(100%,460px);max-width:none;height:100dvh;max-height:none;margin:0 auto;background:var(--white);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(63,44,33,.6)}@media(min-width:640px){dialog{height:auto;max-height:min(880px,94dvh);margin:auto;border-radius:24px}}
 .x{position:sticky;z-index:3;top:12px;display:block;margin:12px 0 -56px 14px;height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--white);font-weight:700;box-shadow:0 2px 10px rgba(63,44,33,.25)}
@@ -230,6 +230,6 @@ if(d.spot){const k=d.spot;if(k==='love'||k==='rich')enter(k);else $({shop:'#stre
 window.SUNSEE_TREE={show,light,esc,$};
 }
 </script>
-<script src="meet.js?v=20261229a"></script>
+<script src="meet.js?v=20261229b"></script>
 </body>
 </html>
