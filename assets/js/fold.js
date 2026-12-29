@@ -10,10 +10,14 @@
   list.forEach(([s,t]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'fold-btn'; b.textContent = t;
-    b.style.order = getComputedStyle(s).order;
     s._foldBtn = b; s.before(b); set(s, false);
     b.addEventListener('click', () => set(s, s.classList.contains('fold-closed')));
   });
+  /* 標題列要跟著區塊的排列順序；畫面寬度改變（轉橫放、縮放視窗）時重新對齊 */
+  const align = () => list.forEach(([s]) => { s._foldBtn.style.order = getComputedStyle(s).order; });
+  align();
+  window.addEventListener('resize', align);
+  window.addEventListener('load', align);
   const reveal = hash => {
     let id; try { id = decodeURIComponent((hash || '').slice(1)); } catch(_) { return null; }
     const el = id && document.getElementById(id); if (!el) return null;
