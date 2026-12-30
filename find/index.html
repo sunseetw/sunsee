@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>微光找店｜SUNSEE 善行微光</title>
+<meta name="description" content="微光店家與發光職人登入後，用自己的名義找合作店家、存信件範本、用自己的 Email 或 LINE 送出邀約。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/logo.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap">
+<style>
+:root{--bg:#f7f5e9;--card:#fffef8;--ink:#3b2e20;--ink2:#5f5140;--line:#dcd5b8;--leaf:#2f4d3e;--gold:#c0924a;--glow:#ffe3a3;--red:#a4470f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3{font-family:'Noto Serif TC','Songti TC',serif;font-weight:600;line-height:1.25;margin:0}
+h2{font-size:26px}h3{font-size:19px}p{margin:0}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px}
+button.go{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:500}
+button:disabled{opacity:.5;cursor:not-allowed}
+button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+input,select,textarea{width:100%;min-height:46px;border:1px solid #b9ad88;border-radius:12px;background:var(--card);padding:10px 12px}
+textarea{resize:vertical;line-height:1.7}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:500;color:var(--ink2)}label>*{margin-top:4px;color:var(--ink);font-size:16px;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{color:var(--ink2);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--leaf);color:#fff;position:relative;overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;padding-block:14px 78px}
+header h1{font-size:clamp(34px,6vw,48px);text-shadow:0 0 24px #ffe3a366}
+header button{margin-top:10px;background:#ffffff1f;border-color:#ffffff66;color:#fff}header p{margin-top:8px;max-width:22em;color:#eef1df}
+@media(max-width:620px){header .wrap{padding-top:14px}header h1{margin-top:62px}}
+.home{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:15px}
+</style>
+<header>
+<svg id="lights" aria-hidden="true" preserveAspectRatio="xMaxYMin slice" viewBox="0 0 800 240"></svg>
+<div class="wrap"><a class="home" href="/">SUNSEE 善行微光</a><h1>微光找店</h1><p id="sub0">找到想合作的店，用自己的 Email 或 LINE 送出邀約。</p><button id="switch" data-out hidden>登出</button></div>
+</header>
+
+<main class="wrap">
+<style>
+main{position:relative}main p a,main .row a{color:var(--leaf);font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.tab{margin-top:-52px}
+.panel{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 10px 30px #3b2e2022}
+.search{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.search label:first-child{grid-column:1/-1}
+@media(min-width:720px){.search{grid-template-columns:2fr 1fr 1fr}.search label:first-child{grid-column:auto}}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 2px 12px}
+.list{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:680px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shop{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;text-align:start;padding:12px;border-radius:18px;border:0;background:var(--card);box-shadow:0 2px 10px #3b2e2014;width:100%}
+.shop:hover{box-shadow:0 6px 18px #3b2e2028}
+.shop svg{width:84px;height:84px;border-radius:12px;display:block}
+.shop b{display:block;font:600 19px/1.3 'Noto Serif TC',serif}
+.tag{display:inline-block;font-size:13px;border-radius:8px;padding:1px 8px;background:#ece7cf}
+.tag.w{background:#f6dfc4;color:#74330a}.tag.g{background:#d9e6d6;color:#23402f}
+.empty{padding:36px 16px;text-align:center}
+</style>
+<section class="tab" id="t-pick">
+  <form class="panel" id="login" style="display:grid;gap:14px" novalidate>
+    <div><h2>店家登入</h2><p class="dim" style="margin-top:6px">用 SUNSEE 會員帳號登入，才能看到自己的名單，並用自己店家的名義送出邀約。</p></div>
+    <label>會員 Email<input id="l-mail" name="email" type="email" autocomplete="username" maxlength="120" required></label>
+    <label>密碼<input id="l-pw" name="pw" type="password" autocomplete="current-password" required></label>
+    <p id="l-er" role="alert" style="color:var(--red)"></p>
+    <button class="go">登入</button>
+    <div><p><a href="/member/">忘記密碼，或還沒設定密碼</a></p><p><a href="/member/join/">還不是會員？免費加入</a></p></div>
+    <button type="button" data-tab="svc">需要專人服務</button>
+  </form>
+</section>
+<section class="tab" id="t-who" hidden>
+  <div class="panel" style="display:grid;gap:14px"><div><h2>你是哪一家？</h2><p class="dim" style="margin-top:6px">請選自己的店家或職人名稱，不要冒用別人的名義。之後可以在「名片」更換。</p></div>
+  <label>店家或職人<select id="acc"></select></label><button class="go" data-who>進入我的頁面</button></div>
+</section>
+<section class="tab" id="t-find" hidden>
+  <div class="panel search">
+    <label>關鍵字<input id="q" type="search" placeholder="店名、特色，例如 甜點"></label>
+    <label>地區<select id="city"></select></label>
+    <label>類型<select id="kind"></select></label>
+  </div>
+  <div class="bar"><span id="count" role="status"></span><button id="addBtn" data-add>新增店家</button></div>
+  <form class="panel form" id="addF" hidden style="margin-bottom:14px"><label>店名<input id="a-name" maxlength="30" required></label><label>對方 Email<input id="a-mail" type="email" maxlength="120"></label><label>對方 LINE<input id="a-line" maxlength="120" placeholder="@帳號、ID 或加好友連結"></label><label>地區<input id="a-city" maxlength="10" placeholder="例如 台中"></label><label>類型<select id="a-kind"></select></label><label class="w">他們的特色<input id="a-feat" maxlength="40" placeholder="例如 手工餅乾，會寫進信裡"></label><p class="dim w">Email 和 LINE 至少填一個。</p><div class="row w"><button class="go">加入名單</button><button type="button" data-add>取消</button></div></form>
+  <div class="list" id="list"></div>
+</section>
+
+<style>
+.form{display:grid;gap:14px}@media(min-width:720px){.form{grid-template-columns:1fr 1fr}.form .w{grid-column:1/-1}}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:#ece7cf;font-size:15px}
+</style>
+<section class="tab" id="t-card" hidden>
+  <div class="panel">
+    <h2>我的名片</h2>
+    <p class="dim" style="margin:6px 0 14px">邀約信會自動帶入這些內容，請先確認對不對。名片、名單、範本和紀錄都只存在這台裝置，SUNSEE 看不到。</p>
+    <label style="margin-bottom:14px">我的店家或職人名稱<select id="acc2"></select></label>
+    <div class="form">
+      <label><span id="nameL">店名</span><input id="c-name" maxlength="30"></label>
+      <label>所在地區<input id="c-place" maxlength="30" placeholder="例如 桃園中壢"></label>
+      <label class="w">我能提供什麼<input id="c-offer" maxlength="60"></label>
+      <label class="w">我想找什麼合作<input id="c-want" maxlength="60" placeholder="例如 想找下午茶組合的夥伴"></label>
+      <label class="w">我的介紹連結（選填）<input id="c-link" type="url" maxlength="200" placeholder="sunsee.tw 頁面或自己的 IG"></label>
+    </div>
+    <p class="note">請用自己的店名或稱呼聯絡，不要寫成代表 SUNSEE。</p>
+    <button class="go" data-tab="find" style="margin-top:14px;width:100%">用這張名片找店</button>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three button{padding:8px 6px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;background:#ece7cf;border:0}
+.mail{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px dashed var(--gold);border-radius:12px;padding:14px;font-size:15px}
+</style>
+<section class="tab" id="t-tpl" hidden>
+  <div class="panel" style="display:grid;gap:14px">
+    <div><h2>我的三種範本</h2><p class="dim" style="margin-top:6px">改成自己的說法，寄信時點一下就能套用。</p></div>
+    <div class="three" id="tp" role="group" aria-label="選擇範本"></div>
+    <label>範本名稱<input id="p-name" maxlength="12"></label>
+    <label>主旨<input id="p-sub" maxlength="80"></label>
+    <label>內容<textarea id="p-body" rows="10"></textarea></label>
+    <div><p class="dim" style="margin-bottom:8px">點一下插入，寄信時會自動換成真正的內容。對方沒有的資料，那一行會自動省略。</p><div class="chips" id="chips"></div></div>
+    <div class="row"><span class="dim" id="saved" role="status" style="flex:1">修改會自動儲存</span><button data-reset>恢復這個範本的預設</button></div>
+    <div><h3 style="margin-bottom:8px">寄出時會長這樣</h3><div class="mail" id="pv"></div></div>
+  </div>
+</section>
+
+<style>
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center;margin-top:12px}
+.stat b{display:block;font:600 30px/1.2 'Noto Serif TC',serif}
+.stat span{font-size:14px;color:var(--ink2)}
+.log{margin-top:14px;display:grid;gap:12px}.log article{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:10px}
+.log select{width:auto}
+</style>
+<section class="tab" id="t-log" hidden>
+  <div class="panel"><h2>聯絡紀錄</h2><div class="stat" id="stat"></div></div>
+  <div class="log" id="log"></div>
+</section>
+
+<style>
+.ask{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));border:0;padding:0;margin:0}.ask legend{font-weight:500;padding:0 0 8px}
+.ask label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--ink)}
+.ask label:last-child{grid-column:1/-1}.ask small{display:block;font-size:14px;color:var(--ink2)}.ask label>*{margin-top:0}
+.ask label:has(:checked){background:#e3ecd9;border-color:var(--leaf)}.ask input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--leaf)}
+</style>
+<section class="tab" id="t-svc" hidden>
+  <div class="panel" style="display:grid;gap:16px">
+    <div><h2>沒時間經營？讓小編幫你</h2><p style="margin-top:6px">店家和職人專心做拿手的事，社群、邀約和對外聯繫交給專人。</p></div>
+    <fieldset class="ask" id="ask"><legend>想請小編幫什麼忙</legend></fieldset>
+    <label>想補充的話（選填）<textarea id="v-note" rows="3" maxlength="200" placeholder="例如 目前 IG 很久沒更新"></textarea></label>
+    <div><p class="dim" style="margin-bottom:6px">會帶到 LINE 的訊息</p><div class="mail" id="v-pv"></div></div>
+    <div class="steps"><a class="go" id="v-line" target="_blank" rel="noopener">用 LINE 聯絡專人</a><button id="v-copy">複製訊息</button>
+    <p class="dim">LINE 官方帳號：@072vxstn。服務內容、時間與費用，會在 LINE 上跟你確認後才開始。</p></div>
+    <button data-tab="pick" id="v-back">回到店家登入</button>
+  </div>
+</section>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(600px,100%);max-width:100%;max-height:92dvh;border-radius:22px;overflow:auto}
+dialog::backdrop{background:#1d2a22b3}
+@media(max-width:620px){dialog{margin:auto 0 0;border-radius:22px 22px 0 0}}
+.top{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:14px;padding:18px;background:var(--card)}
+.top svg{width:96px;height:96px;border-radius:14px}
+.x{padding:0;width:44px;height:44px;font-size:22px;line-height:1}
+.in{padding:18px;display:grid;gap:14px}
+.steps{display:grid;gap:8px}.steps button,.steps a{width:100%}a.go{display:grid;place-items:center;min-height:48px;border-radius:12px;background:var(--leaf);color:#fff;font-weight:500;text-decoration:none}a.go.alt{background:var(--card);color:var(--leaf);border:1px solid var(--leaf)}a[aria-disabled=true]{opacity:.45;pointer-events:none}
+</style>
+<dialog id="dlg" aria-labelledby="d-name"><div id="d"></div></dialog>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 12px max(6px,env(safe-area-inset-bottom,0px));z-index:5}
+nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+nav button{font-size:15px;white-space:nowrap;padding:8px 0;border:0;background:none;font-weight:500;min-height:52px}
+#toast{position:fixed;inset:auto 16px 84px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;z-index:9}
+</style>
+<nav aria-label="主選單"><div><button data-tab="find">找店</button><button data-tab="card">名片</button><button data-tab="tpl">範本</button><button data-tab="log">紀錄</button><button data-tab="svc">專人服務</button></div></nav>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DAY=864e5,API=window.SUNSEE_API||'https://script.google.com/macros/s/AKfycbwwHkS56LWd0hS3GAgu2IDzcQZdpr0KCYYKG0waOt7En9xOUU2JWqFtmxSJkmLsYuPmUQ/exec',CARD='sunsee_card',WEB='https://sunsee.tw';
+const COL={咖啡:'#8a5a3b',甜點:'#c9788a',餐食:'#c0762f',茶飲:'#5c8a5e',花藝:'#9a6fa3',選物:'#4d7f8f',空間:'#7a7f4a',其他:'#6f6757'};
+// 寄信的人：微光店家與發光職人（取自官網公開資料）
+const ME=[
+['maho','MAHO糖','新北板橋','日本與香港代購、生活雜物','選物'],['marche','Marché Pâtisserie','台中北屯','法式甜點、咖啡','甜點'],['pindouhua','品豆花','新北中和','豆花、甜品','甜點'],['slowcafe','左岸慢活咖啡店','桃園中壢','咖啡、餐飲、甜點','咖啡'],['shenming','神明神明雞蛋糕','桃園桃園區','神明圖案雞蛋糕','甜點'],['niangniang','娘娘御食堂','宜蘭羅東','餐食','餐食'],['ibogoodmorning','紅橘子精緻早午餐 基隆信二店','基隆信義','早午餐','餐食'],['toast-neihu','吐司炒坊 內湖','台北內湖','炒吐司、早餐','餐食'],['suoyi-taichung','所以吃飯','台中北區','日常料理','餐食'],['shenxuanguo','神選鍋','台中西屯','鍋物','餐食'],['jingliang','靜涼茶坊','台南東區','茶飲','茶飲'],['fadai','發呆乾麵','雲林斗六','乾麵','餐食'],
+['mika','GA·E Mika'],['luting','楊嵂婷・嵂野仙蹤'],['fifik','天使惡魔塔羅占卜室・菲菲克老師'],['ali','林佳立・阿立'],['vica','V卡塔羅晶織'],['luminous','思靈塔羅']
+].map(([id,name,place='',offer='',kind])=>({id,name,place,offer,kind,link:id==='shenxuanguo'?WEB+'/':`${WEB}/${kind?'shops':'people'}/${id}/`}));
+const EX={name:'小麥與奶油',feat:'常溫蛋糕'};
+const END='有興趣的話直接回覆我就好，不方便也沒關係，我不會再打擾。',HI='您好，我是{我的名字}。\n\n看到{對方店名}的介紹，很想認識您。\n特別喜歡您的「{對方特色}」。\n\n',ME2='我這邊可以提供：{我能提供}。\n這是我的介紹：{我的連結}\n\n';
+const TPL=[
+{name:'互相介紹客人',sub:'想和{對方店名}互相介紹客人｜{我的名字}',body:HI+'想問問有沒有機會互放名片，互相介紹客人。\n'+ME2+END},
+{name:'推出聯名組合',sub:'想和{對方店名}推出聯名組合｜{我的名字}',body:HI+'想問問有沒有機會一起推出聯名組合，先少量試賣看看。\n'+ME2+END},
+{name:'合作辦活動',sub:'想和{對方店名}合作辦活動｜{我的名字}',body:HI+'想問問平日較空的時段，有沒有機會合作辦一場小活動。\n'+ME2+END}];
+const HELP=['寫貼文文案','拍攝或剪影片','設計圖片','規劃貼文時間','回覆粉絲訊息','代寫合作邀約','擔任合作窗口'],LINE='@072vxstn';
+const HOLD=['對方店名','對方特色','我的名字','我的地區','我能提供','我想找的合作','我的連結'];
+const ST=['已聯絡','有興趣','合作中','婉拒'];
+let mem=null,want='',S={me:'',help:[],note:'',tab:'pick',all:{},q:'',city:'',kind:''},open=null,ti=0,pi=0,last='p-body',back=null,msg='',sub='',to='',ln='',ch='mail',via='',copied=false;
+const T=()=>P().tpl??=TPL.map(t=>({...t}));
+const who=()=>ME.find(m=>m.id===S.me);
+const P=()=>S.all[S.me]??=(m=>({card:{name:m?.name||'',place:m?.place||'',offer:m?.offer||'',want:'',link:m?.link||''},log:[],added:[]}))(who());
+const SHOPS=()=>S.me?P().added:[];
+const KEY=()=>'sunsee-find:'+mem.number;
+const save=()=>{if(mem)try{localStorage.setItem(KEY(),JSON.stringify(S))}catch{}};
+const day=t=>new Date(t).toDateString();
+const entry=id=>S.me?P().log.find(l=>l.id===id):null;
+const okMail=m=>/^[^\s@,;?&]+@[^\s@,;?&]+\.[^\s@,;?&]+$/.test(m);
+let tt;const toast=t=>{const e=$('toast');($('dlg').open?$('dlg'):document.body).append(e);e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)};
+
+const pic=k=>{const c=COL[k]||COL.其他;return `<svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" fill="#e9e3c8"/><rect y="78" width="96" height="18" fill="#cfc6a0"/><rect x="14" y="30" width="68" height="50" fill="#fffaf0"/><rect x="21" y="46" width="30" height="22" rx="2" fill="#ffe3a3"/><path d="M36 46v22M21 57h30" stroke="#fffaf0" stroke-width="2"/><rect x="58" y="46" width="16" height="34" rx="2" fill="${c}"/><circle cx="70" cy="64" r="1.6" fill="#ffe3a3"/><path d="M12 24h72l5 14H7z" fill="${c}"/><path d="M26 24h12l-1 14H22zM52 24h12l5 14H54z" fill="#fffaf0" opacity=".75"/><path d="M14 38h68v4H14z" fill="#3b2e20" opacity=".14"/><path d="M21 80l8-12h30l-4 12z" fill="#ffe3a3" opacity=".35"/></svg>`};
+const badge=s=>{const e=entry(s.id);return e?`<span class="tag g">${esc(e.st)}</span>`:''};
+
+function list(){
+  const q=S.q.trim();
+  const all=SHOPS(),keep=(id,l,a)=>{const v=S[id];$(id).innerHTML=opt(l,a);$(id).value=v;if($(id).value!==v)S[id]=$(id).value='';};keep('city','全部地區',all.map(s=>s.city).filter(Boolean));keep('kind','全部類型',all.map(s=>s.kind));
+  const r=all.filter(s=>entry(s.id)?.st!=='婉拒'&&(!S.city||s.city===S.city)&&(!S.kind||s.kind===S.kind)&&(!q||q.split(/\s+/).every(w=>(s.name+s.kind+s.city+s.area+s.feat).includes(w))));
+  $('count').textContent=`名單上有 ${r.length} 家店`;
+  $('list').innerHTML=r.map(s=>`<button class="shop" data-shop="${s.id}">${pic(s.kind)}<span><b>${esc(s.name)}</b><span class="dim">${esc(s.city+s.area)} ${esc(s.kind)}</span><br>${esc(s.feat)}<br>${badge(s)}</span></button>`).join('')||(all.length?'<div class="empty panel"><p>沒有符合的店，換個地區或關鍵字試試。</p><button data-clear style="margin-top:12px">清除條件</button></div>':'<div class="empty panel"><h3>先加入第一家想合作的店</h3><p style="margin:8px 0 14px">填店名和對方公開的 Email 或 LINE，就會幫你寫好邀約。</p><button class="go" data-add>新增店家</button></div>');
+}
+function fill(t,s,oneLine){
+  const c=P().card,v={對方店名:s.name,對方特色:(s.feat||'').split('、')[0],我的名字:c.name.trim(),我的地區:c.place.trim(),我能提供:c.offer.trim(),我想找的合作:c.want.trim(),我的連結:c.link.trim()};
+  const sub=l=>l.replace(/\{([^{}]+)\}/g,(m,k)=>k in v?v[k]:m);
+  if(oneLine)return sub(t).trim();
+  return t.split('\n').filter(l=>!HOLD.some(k=>l.includes(`{${k}}`)&&!v[k])).map(sub).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+// 把信裡的真實內容換回欄位，存成範本後才能用在別家店
+function unfill(t){const c=P().card,f=(open.feat||'').split('、')[0];for(const [a,k] of [[c.link,'我的連結'],[c.offer,'我能提供'],[c.want,'我想找的合作'],[open.name,'對方店名'],[c.name,'我的名字'],[f,'對方特色']]){const x=(a||'').trim();if(x.length>1)t=t.split(/(\{[^{}]+\})/).map((p,i)=>i%2?p:p.split(x).join(`{${k}}`)).join('')}return t}
+function detail(){
+  const s=open,e=entry(s.id),c=P().card;let body;
+  if(e)body=`<p>你在 ${new Date(e.at).toLocaleDateString('zh-TW')} 聯絡過這家店，目前是「${esc(e.st)}」。</p><button class="go" data-tab="log">看聯絡紀錄</button>`;
+  else if(!c.name.trim())body='<p>先填好名片，才能產生邀約信。</p><button class="go" data-tab="card">填寫我的名片</button>';
+  else body=`<div><p class="dim" style="margin-bottom:6px">套用範本</p><div class="three" id="use">${useBtns()}</div></div>
+  <div><p class="dim" style="margin-bottom:6px">傳送方式</p><div class="two" id="ch" role="group"><button data-ch="mail">Email</button><button data-ch="line">LINE</button></div></div>
+  <label data-m>收件人<input id="to" type="email" maxlength="120"></label><label data-m>主旨<input id="sub" maxlength="80"></label>
+  <label data-l>對方 LINE<input id="ln" maxlength="120" placeholder="@帳號、ID 或加好友連結"></label>
+  <label>信件內容（可以直接修改）<textarea id="msg" rows="11"></textarea></label><p class="dim" id="warn" role="status"></p>
+  <div class="steps"><a class="go" id="li" data-l target="_blank" rel="noopener">用我的 LINE 傳送</a><a class="go" id="gm" data-m target="_blank" rel="noopener">用我的 Gmail 寄出</a><a class="go alt" id="ma" data-m>用手機的郵件 App 寄出</a><button id="copy">複製內容</button><button data-keep>把這封存成範本</button><div id="keep" class="note" style="margin:0" hidden></div><button id="sent"${copied?'':' disabled'}>我已經送出了，記錄下來</button><p class="dim" data-m>會打開你自己的信箱並填好內容，由你按下寄出。對方的回信會直接寄給你。</p><p class="dim" data-l id="lhint"></p></div>`;
+  $('d').innerHTML=`<div class="top">${pic(s.kind)}<div><h2 id="d-name" tabindex="-1">${esc(s.name)}</h2><p class="dim">${esc(s.city+s.area)} ${esc(s.kind)}</p><p>${esc(s.feat)}</p></div><button class="x" data-close aria-label="關閉">×</button></div><div class="in">${body}${e?'':`<button data-drop="${s.id}">從名單移除這家店</button>`}</div>`;
+  if($('msg')){$('msg').value=msg;$('sub').value=sub;$('to').value=to;$('ln').value=ln;check()}
+}
+const useBtns=()=>T().map((t,i)=>`<button data-use="${i}" aria-pressed="${i===ti}">${esc(t.name)}</button>`).join('');
+function fresh(){const t=T()[ti];msg=fill(t.body,open);sub=fill(t.sub,open,1);copied=false}
+function keep(done){const k=$('keep');k.hidden=false;k.innerHTML=done!=null?`已存到「${esc(T()[done].name)}」，名稱可以到「範本」頁修改。 <button data-undo>復原</button>`:`<p style="margin-bottom:8px">要取代哪一個範本？店名會自動換成欄位，下次可用在別家店。</p><div class="three">${T().map((t,i)=>`<button data-put="${i}">${esc(t.name)}</button>`).join('')}</div>`}
+function tpl(){const t=T()[pi];$('tp').innerHTML=T().map((t,i)=>`<button data-tp="${i}" aria-pressed="${i===pi}">${esc(t.name||'未命名')}</button>`).join('');for(const k of['name','sub','body'])if($('p-'+k).value!==t[k])$('p-'+k).value=t[k];
+  const s=EX;$('pv').textContent='主旨：'+fill(t.sub,s,1)+'\n\n'+fill(t.body,s)}
+const lineTo=v=>{v=v.trim();const E=encodeURIComponent;
+  if(/^https:\/\/(lin\.ee|line\.me|page\.line\.me)\/\S+$/i.test(v))return{h:v,fill:0};
+  if(/^@[\w.-]{3,30}$/.test(v))return{h:`https://line.me/R/oaMessage/${E(v)}/?${E(msg)}`,fill:1};
+  if(/^[\w.-]{4,20}$/.test(v))return{h:`https://line.me/R/ti/p/~${E(v)}`,fill:0}};
+function check(){const bad=/代表\s*(SUNSEE|善行)/i.test(msg+(ch==='mail'?sub:'')),m=to.trim(),L=lineTo(ln),L1=ch==='line',good=L1?!!L:okMail(m),ok=!bad&&msg.trim()&&good,E=encodeURIComponent,crlf=msg.replace(/\r?\n/g,'\r\n');
+  $('d').querySelectorAll('[data-m]').forEach(e=>e.hidden=L1);$('d').querySelectorAll('[data-l]').forEach(e=>e.hidden=!L1);
+  $('ch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===ch));
+  $('warn').textContent=bad?'內容寫了代表 SUNSEE，請改用自己的名義。':good?'':L1?'請填入對方的 LINE，例如 @帳號。':'請填入對方正確的 Email。';
+  $('lhint').textContent=L?.fill?'會打開對方的 LINE 官方帳號並填好內容，由你按下傳送。':'這種 LINE 無法自動填入文字。按下後會先複製內容，請加好友後貼上傳送。';
+  const set=(id,h)=>{const a=$(id);if(ok&&h){a.href=h;a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}};
+  set('li',L?.h);set('gm',`https://mail.google.com/mail/?view=cm&fs=1&to=${E(m)}&su=${E(sub)}&body=${E(crlf)}`);set('ma',`mailto:${E(m).replace('%40','@')}?subject=${E(sub)}&body=${E(crlf)}`);
+  $('copy').disabled=bad||!msg.trim();$('sent').disabled=bad||!copied}
+function log(){
+  $('stat').innerHTML=ST.map(t=>`<div><b>${P().log.filter(l=>l.st===t).length}</b><span>${t}</span></div>`).join('');
+  $('log').innerHTML=P().log.map(l=>{const s=SHOPS().find(x=>x.id===l.id);if(!s)return'';const n=Math.round((new Date(day(Date.now()))-new Date(day(l.at)))/DAY);
+  return `<article><div class="row" style="justify-content:space-between"><div><h3>${esc(s.name)}</h3><span class="dim">${n?n+' 天前':'今天'}用 ${l.via==='line'?'LINE':'Email'} 送出</span></div><select id="st-${l.id}" data-st="${l.id}" aria-label="${esc(s.name)}的進度">${ST.map(t=>`<option${t===l.st?' selected':''}>${t}</option>`).join('')}</select></div><label>備註<input id="nt-${l.id}" data-nt="${l.id}" maxlength="100" value="${esc(l.note)}" placeholder="例如 下週三再聊"></label>${l.st==='婉拒'?'<p class="dim">已列入不再聯絡，搜尋時不會再出現。</p>':''}<div><button data-del="${l.id}">刪除這筆</button></div></article>`}).join('')||'<div class="empty panel"><p>還沒有紀錄。聯絡第一家店後，會出現在這裡。</p><button class="go" data-tab="find" style="margin-top:12px">去找店</button></div>';
+}
+function card(){const c=P().card;for(const k in c)$('c-'+k).value=c[k];$('acc2').innerHTML=OPTS();$('acc2').value=S.me}
+const OPTS=()=>[...ME,{id:'custom',name:'不在名單上，自己填'}].map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+const pick=()=>{},whoami=()=>{$('acc').innerHTML='<option value="">請選擇</option>'+OPTS();$('acc').value=want};
+const ask=()=>`您好，我是${(S.me&&P().card.name.trim())||'＿＿＿'}，想了解小編服務。`+(S.help.length?`\n想請您幫忙：${S.help.join('、')}`:'')+(S.note.trim()?`\n補充：${S.note.trim()}`:'');
+function svc(){$('ask').querySelectorAll('input').forEach(i=>i.checked=S.help.includes(i.value));if($('v-note').value!==S.note)$('v-note').value=S.note;$('v-pv').textContent=ask();$('v-line').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE)}/?${encodeURIComponent(ask())}`;$('v-back').hidden=!!mem}
+const VIEWS=['pick','who','find','card','tpl','log','svc'];
+function go(t){if(t!=='svc'){if(!mem)t='pick';else if(!S.me)t='who';else if(t==='pick'||t==='who')t='find'}S.tab=t;if($('dlg').open)$('dlg').close();for(const x of VIEWS)$('t-'+x).hidden=x!==t;
+  document.querySelector('nav').hidden=!(mem&&S.me);$('switch').hidden=!mem;
+  $('sub0').textContent=!(mem&&S.me)?'找到想合作的店，用自己的 Email 或 LINE 送出邀約。':`${P().card.name||'我'}的找店頁`;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));({pick,who:whoami,find:list,card,tpl,log,svc})[t]();save()}
+function enter(id){S.me=id;S.q=S.city=S.kind='';$('q').value='';P();try{history.replaceState(null,'',id==='custom'?location.pathname:'#'+id)}catch{}go(P().card.name?'find':'card');scrollTo(0,0)}
+/* 會員登入：與會員卡、交友區共用同一組帳號。密碼只在這台裝置轉換，不會送出原本的密碼 */
+const getCard=()=>{try{const c=localStorage.getItem(CARD)||'';return /^[0-9a-f]{32}$/.test(c)?c:''}catch{return''}};
+const setCard=c=>{try{c?localStorage.setItem(CARD,c):localStorage.removeItem(CARD)}catch{}};
+async function derive(mail,pw){const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode('sunsee.tw|'+mail.trim().toLowerCase()),iterations:310000},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function open_(c){const j=await(await fetch(`${API}?card=${c}`)).json();if(!j.ok||!j.number)return 'none';if(!j.active)return 'off';
+  mem={number:String(j.number)};S={me:'',tab:'find',all:{},help:S.help,note:S.note,q:'',city:'',kind:''};
+  try{const o=JSON.parse(localStorage.getItem(KEY()));if(o?.all)S={...S,...o}}catch{}
+  $('q').value=S.q;return ''}
+$('login').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector('.go'),er=$('l-er'),mail=$('l-mail').value.trim(),pw=$('l-pw').value;if(b.disabled)return;
+  if(!okMail(mail)||!pw){er.textContent='請填會員 Email 和密碼。';return}
+  b.disabled=true;b.textContent='登入中…';er.textContent='';
+  try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({login:mail,key:await derive(mail,pw)})})).json();
+    if(j.ok){const x=await open_(j.card);if(x)er.textContent=x==='off'?'這個會員帳號目前停用，請寫信到 sunseeus@gmail.com。':'目前無法登入，請稍後再試。';else{setCard(j.card);f.reset();go(S.tab);scrollTo(0,0)}}
+    else er.textContent=j.error==='bad'?'Email 或密碼不正確。還沒設定過密碼，請按下面的「忘記密碼，或還沒設定密碼」。':j.error==='wait'?'錯誤次數太多，請 15 分鐘後再試。':'目前無法登入，請稍後再試。'
+  }catch{er.textContent='目前連不上，請稍後再試。'}finally{b.disabled=false;b.textContent='登入'}});
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(ev.target===$('dlg'))return $('dlg').close();if(ev.target.closest('#gm,#ma,#li')){copied=true;via=ch;if(ch==='line'&&!lineTo(ln)?.fill)navigator.clipboard?.writeText(msg).then(()=>toast('內容已複製，加好友後貼上'),()=>toast('無法自動複製，請按「複製內容」'));$('sent').disabled=false;return}if(!b)return;const d=b.dataset;
+  if(d.tab){go(d.tab);scrollTo(0,0)}
+  else if(d.shop){open=SHOPS().find(s=>s.id===d.shop);to=open.mail||'';ln=open.line||'';ch=to||!ln?'mail':'line';fresh();detail();$('dlg').showModal();$('d-name').focus()}
+  else if('close' in d)$('dlg').close();
+  else if('clear' in d){S.q=S.city=S.kind='';$('q').value=$('city').value=$('kind').value='';list();save()}
+  else if('who' in d){if($('acc').value)enter($('acc').value);else toast('請先選擇店家或職人')}
+  else if('out' in d){save();mem=null;open=null;want=S.me;S={me:'',tab:'pick',all:{},help:[],note:'',q:'',city:'',kind:''};setCard('');go('pick');scrollTo(0,0)}
+  else if(b.id==='v-copy')navigator.clipboard?.writeText(ask()).then(()=>toast('已複製'),()=>toast('無法自動複製，請長按上方訊息複製'));
+  else if(d.use){ti=+d.use;fresh();$('use').innerHTML=useBtns();$('msg').value=msg;$('sub').value=sub;check();$('use').children[ti].focus()}
+  else if(d.ch){ch=d.ch;check()}
+  else if('keep' in d)keep();
+  else if(d.put){const i=+d.put;back=[i,{...T()[i]}];T()[i]={...T()[i],sub:unfill(sub),body:unfill(msg)};save();keep(i)}
+  else if('undo' in d){T()[back[0]]=back[1];save();$('keep').textContent='已復原原本的範本。'}
+  else if(d.tp){pi=+d.tp;tpl();$('saved').textContent='修改會自動儲存';$('tp').children[pi].focus()}
+  else if(d.hold){const e=$(last);e.setRangeText(`{${d.hold}}`,e.selectionStart,e.selectionEnd,'end');e.focus();e.dispatchEvent(new Event('input',{bubbles:true}))}
+  else if('reset' in d){if(b.dataset.sure){T()[pi]={...TPL[pi]};delete b.dataset.sure;b.textContent='恢復這個範本的預設';tpl();save();$('saved').textContent='已恢復預設'}else{b.dataset.sure=1;b.textContent='確定恢復？會蓋掉你的修改';setTimeout(()=>{delete b.dataset.sure;b.textContent='恢復這個範本的預設'},4000)}}
+  else if('add' in d){$('addF').hidden=!$('addF').hidden;if(!$('addF').hidden)$('a-name').focus()}
+  else if(d.drop){P().added=P().added.filter(s=>s.id!==d.drop);$('dlg').close();list();save();toast('已從名單移除')}
+  else if(d.del){const i=P().log.findIndex(l=>l.id===d.del);if(i<0)return;P().log.splice(i,1);log();save();toast('已刪除這筆紀錄')}
+  else if(b.id==='copy'){const done=ok=>{copied=true;$('sent').disabled=false;if(!ok){$('msg').focus();$('msg').select()}toast(ok?'已複製':'無法自動複製，文字已選取，請手動複製')};try{navigator.clipboard.writeText(msg).then(()=>done(true),()=>done(false))}catch{done(false)}}
+  else if(b.id==='sent'){P().log.unshift({id:open.id,at:Date.now(),st:'已聯絡',note:'',via:via||ch});save();list();detail();toast('已記錄')}
+});
+document.addEventListener('input',ev=>{const e=ev.target,d=e.dataset;
+  if(e.id==='acc2')return enter(e.value),go('card');
+  if(e.id==='v-note'){S.note=e.value;svc()}
+  else if(e.name==='help'){S.help=HELP.filter(h=>h===e.value?e.checked:S.help.includes(h));svc()}
+  else if(['q','city','kind'].includes(e.id)){S[e.id]=e.value;list()}
+  else if(/^(l-|acc)/.test(e.id))return;
+  else if(e.id.startsWith('c-'))P().card[e.id.slice(2)]=e.value;
+  else if(e.id==='msg'){msg=e.value;check()}
+  else if(e.id==='sub'){sub=e.value;check()}
+  else if(e.id==='to'){to=e.value;check()}
+  else if(e.id==='ln'){ln=e.value;check()}
+  else if(e.id.startsWith('p-')){T()[pi][e.id.slice(2)]=e.value;tpl();$('saved').textContent='已儲存'}
+  else if(d.st){entry(d.st).st=e.value;log();$('st-'+d.st).focus()}
+  else if(d.nt)entry(d.nt).note=e.value;
+  save()});
+
+$('addF').addEventListener('submit',ev=>{ev.preventDefault();const v=k=>$('a-'+k).value.trim();if(v('mail')&&!okMail(v('mail')))return toast('Email 格式不對');if(v('line')&&!lineTo(v('line')))return toast('LINE 格式不對，請填 @帳號、ID 或連結');if(!v('mail')&&!v('line'))return toast('Email 和 LINE 至少填一個');
+  P().added.unshift({id:'u'+Date.now(),name:v('name'),mail:v('mail'),line:v('line'),city:v('city'),area:'',kind:$('a-kind').value,feat:v('feat')});ev.target.reset();ev.target.hidden=true;S.q=S.city=S.kind='';$('q').value='';list();save();toast('已加入名單')});
+const opt=(l,a)=>`<option value="">${l}</option>`+[...new Set(a)].map(x=>`<option>${esc(x)}</option>`).join('');
+$('chips').innerHTML=HOLD.map(k=>`<button data-hold="${k}">${k}</button>`).join('');
+for(const i of['p-sub','p-body'])$(i).addEventListener('focus',()=>last=i);
+$('ask').insertAdjacentHTML('beforeend',HELP.map((h,i)=>`<label><input type="checkbox" name="help" id="h${i}" value="${h}"><span>${h}${h==='擔任合作窗口'?'<small>代為聯繫合作對象、整理需求並回報進度。報價和是否合作，仍由你決定。</small>':''}</span></label>`).join(''));
+$('a-kind').innerHTML=Object.keys(COL).map(k=>`<option>${k}</option>`).join('');
+$('lights').innerHTML='<defs><radialGradient id="g"><stop stop-color="#fff6d6"/><stop offset=".3" stop-color="#ffe3a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs><path d="M330 0C420 38 520 26 610 44S740 30 800 62V0z" fill="#20382c"/>'+Array.from({length:15},(_,i)=>{const x=380+i*29,h=18+(i*37)%64;return `<path d="M${x} 20q${i%2?6:-6} ${h/2} 0 ${h}" stroke="#7f9a7c" stroke-width="1.4" fill="none"/><circle cx="${x}" cy="${h+20}" r="${10+i%4*4}" fill="url(#g)"/>`}).join('');
+
+want=(id=>ME.some(m=>m.id===id)?id:'')(location.hash.slice(1));
+const boot=async()=>{const c=getCard();if(!c)return go('pick');const b=$('login').querySelector('.go');b.disabled=true;b.textContent='確認登入中…';go('pick');
+  try{const x=await open_(c);if(x==='none')setCard('');if(x==='off')$('l-er').textContent='這個會員帳號目前停用，請寫信到 sunseeus@gmail.com。'}catch{$('l-er').textContent='目前連不上，請重新整理或再登入一次。'}
+  b.disabled=false;b.textContent='登入';go(S.tab==='svc'?'svc':mem?S.tab:'pick')};
+boot();
+}
+</script>
+</body>
+</html>
