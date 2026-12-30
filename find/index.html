@@ -75,7 +75,7 @@ main{position:relative}main p a,main .row a{color:var(--leaf);font-weight:500;di
   </form>
 </section>
 <section class="tab" id="t-who" hidden>
-  <div class="panel" style="display:grid;gap:14px"><div><h2>還沒開通店家身分</h2><p style="margin-top:6px">你已經登入了。為了避免冒用店名，要先由 SUNSEE 核對你是哪一家店或哪位職人，才能使用找店功能。</p></div>
+  <div class="panel" style="display:grid;gap:14px"><div><h2 id="w-h">還沒開通身分</h2><p style="margin-top:6px">你已經登入了。為了避免冒用店名，要先由 SUNSEE 核對你是哪一家店或哪位職人，才能使用找店功能。</p></div>
   <p class="note" style="margin:0">你的會員編號：<b id="w-no"></b></p>
   <a class="go" id="w-line" target="_blank" rel="noopener">用 LINE 申請開通</a><button data-again>我已開通，重新確認</button></div>
 </section>
@@ -308,7 +308,7 @@ function log(){
   return `<article><div class="row" style="justify-content:space-between"><div><h3>${esc(s.name)}</h3><span class="dim">${n?n+' 天前':'今天'}用 ${l.via==='line'?'LINE':'Email'} 送出</span></div><select id="st-${l.id}" data-st="${l.id}" aria-label="${esc(s.name)}的進度">${ST.map(t=>`<option${t===l.st?' selected':''}>${t}</option>`).join('')}</select></div><label>備註<input id="nt-${l.id}" data-nt="${l.id}" maxlength="100" value="${esc(l.note)}" placeholder="例如 下週三再聊"></label>${l.st==='婉拒'?'<p class="dim">已列入不再聯絡，搜尋時不會再出現。</p>':''}<div><button data-del="${l.id}">刪除這筆</button></div></article>`}).join('')||'<div class="empty panel"><p>還沒有紀錄。聯絡第一家店後，會出現在這裡。</p><button class="go" data-tab="find" style="margin-top:12px">去找店</button></div>';
 }
 function card(){const c=P().card;for(const k in c)$('c-'+k).value=c[k];}
-const pick=()=>{},whoami=()=>{$('w-no').textContent=mem.number;$('w-line').href=`https://line.me/R/oaMessage/${encodeURIComponent(HELPLINE)}/?${encodeURIComponent('您好，我想開通微光找店的店家／職人身分。\n會員編號：'+mem.number+'\n店名或職人名稱：'+(ME.find(m=>m.id===want)?.name||''))}`};
+const pick=()=>{},whoami=()=>{const w=ME.find(m=>m.id===want),k=w?(w.kind?'店家':'職人'):'';$('w-h').textContent=k?`還沒開通${k}身分`:'還沒開通店家或職人身分';$('w-no').textContent=mem.number;$('w-line').href=`https://line.me/R/oaMessage/${encodeURIComponent(HELPLINE)}/?${encodeURIComponent('您好，我想開通微光找店的'+(k||'店家／職人')+'身分。\n會員編號：'+mem.number+'\n'+(k==='職人'?'職人名稱：':k?'店名：':'店名或職人名稱：')+(w?.name||''))}`};
 const ask=()=>`您好，我是${(S.me&&P().card.name.trim())||'＿＿＿'}，想了解進階專人服務。`+(S.help.length?`\n想請您幫忙：${S.help.join('、')}`:'')+(S.note.trim()?`\n補充：${S.note.trim()}`:'');
 function svc(){$('ask').querySelectorAll('input').forEach(i=>i.checked=S.help.includes(i.value));if($('v-note').value!==S.note)$('v-note').value=S.note;$('v-pv').textContent=ask();$('v-line').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE)}/?${encodeURIComponent(ask())}`;$('v-back').hidden=!!mem}
 const VIEWS=['pick','who','find','card','tpl','log','svc'];
