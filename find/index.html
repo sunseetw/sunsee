@@ -260,6 +260,8 @@ const SHOPS=()=>{if(!S.me)return[];const p=P();return [...p.added,...LEADS.filte
 const WAY={mail:'Email',line:'LINE',fb:'FB',ig:'IG',tel:'電話'};
 const soc=(s,k)=>(s.web||[]).find(u=>(k==='fb'?/^https?:\/\/([\w-]+\.)?(facebook\.com|fb\.com|m\.me)\//i:/^https?:\/\/(www\.)?instagram\.com\//i).test(u));
 const has=(s,k)=>k==='mail'?okMail((s.mail||'').trim()):k==='line'?!!lineTo(s.line||''):k==='tel'?!!s.tel:!!soc(s,k);
+// 沒有 Email、LINE、FB、IG：只有電話，或連電話都沒有
+const few=s=>!['mail','line','fb','ig'].some(k=>has(s,k));
 const can=s=>okMail((s.mail||'').trim())?2:lineTo(s.line||'')?1:0;
 const fits=s=>maker()&&(P().skill||[]).some(k=>FIT[k]?.some(g=>g[3]===s.kind));
 const lead=x=>({id:'s'+[...x.name+x.city+x.area].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36),name:x.name,city:x.city,area:x.area,kind:COL[x.kind]?x.kind:'其他',mail:x.mail,line:x.line,tel:x.tel,web:(x.web||'').split(/\s+/).filter(u=>/^https?:\/\/\S+$/.test(u)),feat:x.feat,who:x.who||'',own:1});
@@ -285,14 +287,16 @@ function list(){
   fit();
   const q=S.q.trim();
   const all=SHOPS(),keep=(id,l,a)=>{const v=S[id];$(id).innerHTML=opt(l,a);$(id).value=v;if($(id).value!==v)S[id]=$(id).value='';};const mn=LEADS.filter(mine).length;if(mn&&!P().mineOn){P().mineOn=P().nearOn=1;S.city='mine';S.area=S.kind=''}else if(near().length&&LEADS.length&&!P().nearOn){P().nearOn=1;S.city='near'}{const v=S.city;$('city').innerHTML=opt('全部縣市',all.map(s=>s.city).filter(Boolean));if(near().length)$('city').options[0].after(new Option('我的地區（'+near().map(c=>c.replace(/[縣市]$/,'')).filter((c,i,a)=>a.indexOf(c)===i).join('、')+'）','near'));if(mn)$('city').options[0].after(new Option('我的名單 '+mn,'mine'));$('city').value=v;if($('city').value!==v)S.city=$('city').value='';}keep('kind','全部類型',all.map(s=>s.kind));S.area??='';keep('area','全部鄉鎮市區',S.city?all.filter(s=>s.city===S.city).map(s=>s.area).filter(Boolean):[]);$('areaL').hidden=!S.city||S.city==='near'||S.city==='mine'||$('area').options.length<2;
-  const base=all.filter(s=>entry(s.id)?.st!=='婉拒'&&(!S.city||(S.city==='mine'?mine(s)||!s.own:S.city==='near'?near().includes(s.city):s.city===S.city))&&(!S.kind||s.kind===S.kind)&&(!S.area||s.area===S.area)&&(!q||q.split(/\s+/).every(w=>(s.name+s.kind+s.city+s.area+s.feat).includes(w))));
-  if(!WAY[S.how])S.how='';const r=base.filter(s=>!S.how||has(s,S.how));
-  $('how').innerHTML=[['','全部'],...Object.entries(WAY)].map(([k,t])=>`<button type="button" data-how="${k}" aria-pressed="${S.how===k}">${t} ${k?base.filter(s=>has(s,k)).length:base.length}</button>`).join('');
+  const pick=c=>all.filter(s=>entry(s.id)?.st!=='婉拒'&&(!c||(c==='mine'?mine(s)||!s.own:c==='near'?near().includes(s.city):s.city===c))&&(!S.kind||s.kind===S.kind)&&(!S.area||s.area===S.area)&&(!q||q.split(/\s+/).every(w=>(s.name+s.kind+s.city+s.area+s.feat).includes(w))));
+  // 「我的名單」裡每家都能傳訊息，只有電話的店放在共用，所以改看我的地區
+  let base=pick(S.city),lack=base.filter(few);if(S.city==='mine'&&!lack.length){const c=near().length?'near':'';lack=pick(c).filter(few);if(S.how==='few'&&lack.length){S.city=$('city').value=c;base=pick(c);toast(c?'這些店放在共用名單，已切換到「我的地區」':'這些店放在共用名單，已切換到「全部縣市」')}}
+  if(!WAY[S.how]&&S.how!=='few')S.how='';const r=base.filter(s=>!S.how||(S.how==='few'?few(s):has(s,S.how)));
+  $('how').innerHTML=[['','全部'],...Object.entries(WAY),...(lack.length||S.how==='few'?[['few','只有電話或官網']]:[])].map(([k,t])=>`<button type="button" data-how="${k}" aria-pressed="${S.how===k}">${t} ${k==='few'?lack.length:k?base.filter(s=>has(s,k)).length:base.length}</button>`).join('');
   const rank=s=>(entry(s.id)?0:100)+(BUSY.has(s.id)?0:50)+(s.own?0:20)+(can(s)?2:soc(s,'fb')||soc(s,'ig')?1.5:0)+(fits(s)?2.5:0)+(maker()&&s.area&&s.area.startsWith(TOWN[S.me]||'-')?5:0);r.sort((a,b)=>rank(b)-rank(a));
   $('lead-n').hidden=!LEADS.length;
   $('count').textContent=`符合條件的有 ${r.length} 家`;
   shown=r.map(s=>s.id);
-  $('list').innerHTML=r.map(s=>`<button class="shop" data-shop="${s.id}">${pic(s.kind)}<span><b>${esc(s.name)}</b><span class="dim">${esc(s.city+s.area)} ${esc(s.kind)}</span>${s.feat?'<br>'+esc(s.feat):''}<br>${badge(s)}${fits(s)?'<span class="tag w">適合你</span> ':''}${entry(s.id)?'':`${Object.keys(WAY).filter(k=>has(s,k)).map(k=>`<span class="tag">${WAY[k]}</span>`).join(' ')}<br><span class="write${can(s)||soc(s,'fb')||soc(s,'ig')?'':' alt'}">${can(s)||soc(s,'fb')||soc(s,'ig')?'寫邀約':'看聯絡方式'}</span>`}</span></button>`).join('')||(all.length?'<div class="empty panel"><p>沒有符合的店，換個地區或關鍵字試試。</p><button data-clear style="margin-top:12px">清除條件</button></div>':'<div class="empty panel"><h3>先加入第一家想合作的店</h3><p style="margin:8px 0 14px">填店名和對方公開的 Email 或 LINE，就會幫你寫好邀約。</p><button class="go" data-add>新增店家</button></div>');
+  $('list').innerHTML=r.map(s=>`<button class="shop" data-shop="${s.id}">${pic(s.kind)}<span><b>${esc(s.name)}</b><span class="dim">${esc(s.city+s.area)} ${esc(s.kind)}</span>${s.feat?'<br>'+esc(s.feat):''}<br>${badge(s)}${fits(s)?'<span class="tag w">適合你</span> ':''}${entry(s.id)?'':`${Object.keys(WAY).filter(k=>has(s,k)).map(k=>`<span class="tag">${WAY[k]}</span>`).join(' ')||'<span class="tag">只有官網</span>'}<br><span class="write${can(s)||soc(s,'fb')||soc(s,'ig')?'':' alt'}">${can(s)||soc(s,'fb')||soc(s,'ig')?'寫邀約':'看聯絡方式'}</span>`}</span></button>`).join('')||(all.length?'<div class="empty panel"><p>沒有符合的店，換個地區或關鍵字試試。</p><button data-clear style="margin-top:12px">清除條件</button></div>':'<div class="empty panel"><h3>先加入第一家想合作的店</h3><p style="margin:8px 0 14px">填店名和對方公開的 Email 或 LINE，就會幫你寫好邀約。</p><button class="go" data-add>新增店家</button></div>');
 }
 function fill(t,s,oneLine){
   const c=P().card,v={對方店名:s.name,對方特色:(s.feat||'').split('、')[0],我的名字:c.name.trim(),我的地區:c.place.trim(),我能提供:c.offer.trim(),我想找的合作:c.want.trim(),我的連結:c.link.trim()};
@@ -306,7 +310,7 @@ function unfill(t){t=t.split(DUTY).join('').trim();const c=P().card,f=(open.feat
 // 連續寫：照目前篩選的順序，跳到下一家還沒聯絡、可以傳訊息的店
 const reach=s=>can(s)||soc(s,'fb')||soc(s,'ig');
 const rest=()=>{const i=queue.indexOf(open.id),all=SHOPS();return queue.slice(i+1).map(id=>all.find(s=>s.id===id)).filter(s=>s&&!entry(s.id)&&reach(s))};
-function show(s){open=s;to=s.mail||'';ln=s.line||'';ch=S.how&&S.how!=='tel'&&has(s,S.how)?S.how:to?'mail':ln?'line':soc(s,'fb')?'fb':soc(s,'ig')?'ig':'mail';via='';fresh();detail();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;$('d-name').focus()}
+function show(s){open=s;to=s.mail||'';ln=s.line||'';ch=S.how&&S.how!=='tel'&&S.how!=='few'&&has(s,S.how)?S.how:to?'mail':ln?'line':soc(s,'fb')?'fb':soc(s,'ig')?'ig':'mail';via='';fresh();detail();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;$('d-name').focus()}
 function nav(){const n=rest().length;return n?`<div class="note" style="margin:0"><button id="${entry(open.id)?'next':'sentNext'}" class="go" style="width:100%"${entry(open.id)||copied?'':' disabled'}>${entry(open.id)?'寫下一家':'已送出，寫下一家'}</button><div class="row" style="justify-content:space-between;margin-top:6px"><span class="dim">後面還有 ${n} 家</span>${entry(open.id)?'':'<button id="skip">先跳過</button>'}</div></div>`:''}
 function detail(){
   const s=open,e=entry(s.id),c=P().card;let body;
