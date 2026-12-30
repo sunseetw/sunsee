@@ -237,6 +237,9 @@ const SKILL={mika:['占卜解讀','品牌設計'],luting:['動物溝通','講座
 const NEAR={mika:['苗栗縣','新竹市','新竹縣','臺中市'],luting:['彰化縣','臺中市','南投縣','雲林縣'],fifik:['臺北市','新北市','臺中市','高雄市'],vica:['桃園市'],luminous:['桃園市'],jyunjyue:['臺中市'],seya:['臺北市']};
 const TOWN={seya:'內湖'};
 const near=()=>maker()&&NEAR[S.me]||[];
+// 後台「開發名單」的「職人」欄：這家店分給誰
+const WHO={mika:'Mika',luting:'嵂婷',fifik:'菲菲',vica:'V卡',luminous:'思靈',jyunjyue:'駿珏',seya:'雅雅',ali:'阿立'};
+const mine=s=>maker()&&!!s.who&&s.who===WHO[S.me];
 const AREA='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗縣 臺中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 臺南市 高雄市 屏東縣 宜蘭縣 花蓮縣 臺東縣 澎湖縣 金門縣 連江縣'.split(' ');
 const HELPS={寫貼文文案:'依店家的語氣寫 IG、Facebook、脆的貼文',拍攝或剪影片:'短影音拍攝或剪輯，加上字幕和封面',設計圖片:'貼文圖、活動圖、菜單或宣傳圖',規劃貼文時間:'安排每月主題和發文時間，避免忘記更新',回覆粉絲訊息:'依你確認過的說法回覆常見問題，特殊狀況轉給你',代寫合作邀約:'依對方的特色，寫好 Email 或 LINE 邀約',擔任合作窗口:'代為聯繫合作對象、整理需求並回報進度'},HELP=Object.keys(HELPS),LINE='@356oweup',HELPLINE='@072vxstn';
 const HOLD=['對方店名','對方特色','我的名字','我的地區','我能提供','我想找的合作','我的連結'];
@@ -252,7 +255,7 @@ const soc=(s,k)=>(s.web||[]).find(u=>(k==='fb'?/^https?:\/\/([\w-]+\.)?(facebook
 const has=(s,k)=>k==='mail'?okMail((s.mail||'').trim()):k==='line'?!!lineTo(s.line||''):k==='tel'?!!s.tel:!!soc(s,k);
 const can=s=>okMail((s.mail||'').trim())?2:lineTo(s.line||'')?1:0;
 const fits=s=>maker()&&(P().skill||[]).some(k=>FIT[k]?.some(g=>g[3]===s.kind));
-const lead=x=>({id:'s'+[...x.name+x.city+x.area].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36),name:x.name,city:x.city,area:x.area,kind:COL[x.kind]?x.kind:'其他',mail:x.mail,line:x.line,tel:x.tel,web:(x.web||'').split(/\s+/).filter(u=>/^https?:\/\/\S+$/.test(u)),feat:x.feat,own:1});
+const lead=x=>({id:'s'+[...x.name+x.city+x.area].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36),name:x.name,city:x.city,area:x.area,kind:COL[x.kind]?x.kind:'其他',mail:x.mail,line:x.line,tel:x.tel,web:(x.web||'').split(/\s+/).filter(u=>/^https?:\/\/\S+$/.test(u)),feat:x.feat,who:x.who||'',own:1});
 const KEY=()=>'sunsee-find:'+mem.number;
 const save=()=>{if(mem)try{localStorage.setItem(KEY(),JSON.stringify(S))}catch{}};
 const day=t=>new Date(t).toDateString();
@@ -274,8 +277,8 @@ function fit(){
 function list(){
   fit();
   const q=S.q.trim();
-  const all=SHOPS(),keep=(id,l,a)=>{const v=S[id];$(id).innerHTML=opt(l,a);$(id).value=v;if($(id).value!==v)S[id]=$(id).value='';};if(near().length&&LEADS.length&&!P().nearOn){P().nearOn=1;S.city='near'}{const v=S.city;$('city').innerHTML=opt('全部縣市',all.map(s=>s.city).filter(Boolean));if(near().length)$('city').options[0].after(new Option('我的地區（'+near().map(c=>c.replace(/[縣市]$/,'')).filter((c,i,a)=>a.indexOf(c)===i).join('、')+'）','near'));$('city').value=v;if($('city').value!==v)S.city=$('city').value='';}keep('kind','全部類型',all.map(s=>s.kind));S.area??='';keep('area','全部鄉鎮市區',S.city?all.filter(s=>s.city===S.city).map(s=>s.area).filter(Boolean):[]);$('areaL').hidden=!S.city||S.city==='near'||$('area').options.length<2;
-  const base=all.filter(s=>entry(s.id)?.st!=='婉拒'&&(!S.city||(S.city==='near'?near().includes(s.city):s.city===S.city))&&(!S.kind||s.kind===S.kind)&&(!S.area||s.area===S.area)&&(!q||q.split(/\s+/).every(w=>(s.name+s.kind+s.city+s.area+s.feat).includes(w))));
+  const all=SHOPS(),keep=(id,l,a)=>{const v=S[id];$(id).innerHTML=opt(l,a);$(id).value=v;if($(id).value!==v)S[id]=$(id).value='';};const mn=LEADS.filter(mine).length;if(mn&&!P().mineOn){P().mineOn=P().nearOn=1;S.city='mine';S.area=S.kind=''}else if(near().length&&LEADS.length&&!P().nearOn){P().nearOn=1;S.city='near'}{const v=S.city;$('city').innerHTML=opt('全部縣市',all.map(s=>s.city).filter(Boolean));if(near().length)$('city').options[0].after(new Option('我的地區（'+near().map(c=>c.replace(/[縣市]$/,'')).filter((c,i,a)=>a.indexOf(c)===i).join('、')+'）','near'));if(mn)$('city').options[0].after(new Option('我的名單 '+mn,'mine'));$('city').value=v;if($('city').value!==v)S.city=$('city').value='';}keep('kind','全部類型',all.map(s=>s.kind));S.area??='';keep('area','全部鄉鎮市區',S.city?all.filter(s=>s.city===S.city).map(s=>s.area).filter(Boolean):[]);$('areaL').hidden=!S.city||S.city==='near'||S.city==='mine'||$('area').options.length<2;
+  const base=all.filter(s=>entry(s.id)?.st!=='婉拒'&&(!S.city||(S.city==='mine'?mine(s)||!s.own:S.city==='near'?near().includes(s.city):s.city===S.city))&&(!S.kind||s.kind===S.kind)&&(!S.area||s.area===S.area)&&(!q||q.split(/\s+/).every(w=>(s.name+s.kind+s.city+s.area+s.feat).includes(w))));
   if(!WAY[S.how])S.how='';const r=base.filter(s=>!S.how||has(s,S.how));
   $('how').innerHTML=[['','全部'],...Object.entries(WAY)].map(([k,t])=>`<button type="button" data-how="${k}" aria-pressed="${S.how===k}">${t} ${k?base.filter(s=>has(s,k)).length:base.length}</button>`).join('');
   const rank=s=>(entry(s.id)?0:100)+(BUSY.has(s.id)?0:50)+(s.own?0:20)+(can(s)?2:soc(s,'fb')||soc(s,'ig')?1.5:0)+(fits(s)?2.5:0)+(maker()&&s.area&&s.area.startsWith(TOWN[S.me]||'-')?5:0);r.sort((a,b)=>rank(b)-rank(a));
