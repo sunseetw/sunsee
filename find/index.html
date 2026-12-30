@@ -204,7 +204,7 @@ nav button{font-size:15px;white-space:nowrap;padding:8px 0;border:0;background:n
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const DAY=864e5,API=window.SUNSEE_API||'https://script.google.com/macros/s/AKfycbwwHkS56LWd0hS3GAgu2IDzcQZdpr0KCYYKG0waOt7En9xOUU2JWqFtmxSJkmLsYuPmUQ/exec',CARD='sunsee_card',WEB='https://sunsee.tw';
-const COL={咖啡:'#8a5a3b',甜點:'#c9788a',餐食:'#c0762f',茶飲:'#5c8a5e',花藝:'#9a6fa3',選物:'#4d7f8f',空間:'#7a7f4a',寵物:'#a87440',身心:'#7d79a8',芳療SPA:'#b0798f',書店:'#5f7a94',企業社團:'#55705f',旅宿:'#8b6f4e',其他:'#6f6757'};
+const COL={咖啡:'#8a5a3b',甜點:'#c9788a',餐食:'#c0762f',蔬食:'#6d8f4e',茶飲:'#5c8a5e',花藝:'#9a6fa3',選物:'#4d7f8f',空間:'#7a7f4a',寵物:'#a87440',身心:'#7d79a8',芳療SPA:'#b0798f',美甲美容:'#c0708a',書店:'#5f7a94',企業社團:'#55705f',旅宿:'#8b6f4e',其他:'#6f6757'};
 // 寄信的人：微光店家與發光職人（取自官網公開資料）
 const ME=[
 ['maho','MAHO糖','新北板橋','日本與香港代購、生活雜物','選物'],['marche','Marché Pâtisserie','台中北屯','法式甜點、咖啡','甜點'],['pindouhua','品豆花','新北中和','豆花、甜品','甜點'],['slowcafe','左岸慢活咖啡店','桃園中壢','咖啡、餐飲、甜點','咖啡'],['shenming','神明神明雞蛋糕','桃園桃園區','神明圖案雞蛋糕','甜點'],['niangniang','娘娘御食堂','宜蘭羅東','餐食','餐食'],['ibogoodmorning','紅橘子精緻早午餐 基隆信二店','基隆信義','早午餐','餐食'],['toast-neihu','吐司炒坊 內湖','台北內湖','炒吐司、早餐','餐食'],['suoyi-taichung','所以吃飯','台中北區','日常料理','餐食'],['shenxuanguo','神選鍋','台中西屯','鍋物','餐食'],['jingliang','靜涼茶坊','台南東區','茶飲','茶飲'],['fadai','發呆乾麵','雲林斗六','乾麵','餐食'],
@@ -226,13 +226,17 @@ const FIT={
 占卜解讀:[['民宿與旅店','住客喜歡特別的體驗，適合週末或包棟活動','民宿','旅宿'],['有座位的咖啡店','客人停留久，適合平日下午的體驗桌','咖啡廳','咖啡'],['市集與選物店','人潮願意嘗試新鮮體驗，適合單日擺攤','選物店','選物'],['餐酒館','晚間聚會多，適合主題之夜','餐酒館','餐食']],
 靈氣陪伴:[['民宿與旅店','住客想放鬆，適合入住時的靜心體驗','民宿','旅宿'],['瑜伽與冥想教室','學員重視放鬆，適合課後體驗','瑜伽教室','身心'],['芳療與 SPA 工作室','客人本來就安排了放鬆時間','芳療 SPA','芳療SPA'],['可租借的小空間','需要安靜、能獨立使用的房間','共享空間 場地租借','空間']],
 水晶手作:[['選物店與飾品店','可以談寄賣，或辦手作體驗','飾品店 選物店','選物'],['花店與花藝教室','客人喜歡手作，適合送禮節日合辦','花藝教室','花藝'],['有座位的咖啡店','適合小班手作課','咖啡廳','咖啡']],
-植物彩繪:[['市集與選物店','人潮願意嘗試新鮮體驗，適合單日擺攤','選物店','選物'],['花店與花藝教室','同樣喜歡植物與手作，適合合辦體驗','花藝教室','花藝'],['美甲與美容工作室','客人喜歡為自己做點變化','美甲工作室','芳療SPA']],
-蔬食分享:[['蔬食餐廳與咖啡店','理念相近，適合蔬食聚會搭配體驗','蔬食餐廳','餐食'],['蔬食烘焙與食品店','可以談蔬食點心的合作','蔬食烘焙','甜點'],['有機與無毒商店','客人重視生活理念，適合小型分享','有機商店','選物']],
+植物彩繪:[['市集與選物店','人潮願意嘗試新鮮體驗，適合單日擺攤','選物店','選物'],['花店與花藝教室','同樣喜歡植物與手作，適合合辦體驗','花藝教室','花藝'],['美甲與美容工作室','客人喜歡為自己做點變化','美甲工作室','美甲美容']],
+蔬食分享:[['蔬食餐廳與咖啡店','理念相近，適合蔬食聚會搭配體驗','蔬食餐廳','蔬食'],['蔬食烘焙與食品店','可以談蔬食點心的合作','蔬食烘焙','蔬食'],['有機與無毒商店','客人重視生活理念，適合小型分享','有機商店','蔬食']],
 動物溝通:[['寵物美容與寵物用品店','飼主固定來訪，適合預約體驗日','寵物美容','寵物'],['寵物友善餐廳','飼主會帶毛孩同行，適合主題聚會','寵物友善餐廳','餐食'],['寵物旅館','飼主關心毛孩的適應狀況','寵物旅館','寵物']],
 講座帶領:[['芳療與 SPA 工作室','客人重視紓壓，適合合辦小型體驗','芳療 SPA','芳療SPA'],['瑜伽與身心空間','學員重視放鬆，適合合辦紓壓牌卡或講座','瑜伽教室','身心'],['企業與福委會','需要員工紓壓或成長講座','企業 總公司','企業社團'],['社區大學與活動中心','固定招募講師與課程','社區大學','企業社團'],['獨立書店','常辦小型講座與分享會','獨立書店','書店']],
 商業顧問:[['共同工作空間','聚集創業者與接案者','共同工作空間','空間'],['正在成長的小店','店主常需要整理經營方向與工具','小店 工作室','其他'],['商圈與創業社團','可以一次接觸多位店主','創業協會 商圈發展協會','企業社團']],
 品牌設計:[['新開幕的店家','正需要招牌、菜單和視覺','新開幕 餐廳','餐食'],['甜點與伴手禮店','節慶禮盒需要包裝設計','伴手禮 甜點店','甜點'],['個人工作室','常需要建立一致的形象','工作室','其他']]};
 const SKILL={mika:['占卜解讀','品牌設計'],luting:['動物溝通','講座帶領'],fifik:['占卜解讀','靈氣陪伴'],ali:['商業顧問','講座帶領'],vica:['占卜解讀','水晶手作'],luminous:['占卜解讀','靈氣陪伴','水晶手作'],jyunjyue:['占卜解讀','蔬食分享'],seya:['占卜解讀','靈氣陪伴','植物彩繪']};
+// 各職人可以跑的縣市；沒列到的職人預設看全部
+const NEAR={mika:['苗栗縣','新竹市','新竹縣','臺中市'],luting:['彰化縣','臺中市','南投縣','雲林縣'],fifik:['臺北市','新北市','臺中市','高雄市'],vica:['桃園市'],luminous:['桃園市'],jyunjyue:['臺中市'],seya:['臺北市']};
+const TOWN={seya:'內湖'};
+const near=()=>maker()&&NEAR[S.me]||[];
 const AREA='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗縣 臺中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 臺南市 高雄市 屏東縣 宜蘭縣 花蓮縣 臺東縣 澎湖縣 金門縣 連江縣'.split(' ');
 const HELPS={寫貼文文案:'依店家的語氣寫 IG、Facebook、脆的貼文',拍攝或剪影片:'短影音拍攝或剪輯，加上字幕和封面',設計圖片:'貼文圖、活動圖、菜單或宣傳圖',規劃貼文時間:'安排每月主題和發文時間，避免忘記更新',回覆粉絲訊息:'依你確認過的說法回覆常見問題，特殊狀況轉給你',代寫合作邀約:'依對方的特色，寫好 Email 或 LINE 邀約',擔任合作窗口:'代為聯繫合作對象、整理需求並回報進度'},HELP=Object.keys(HELPS),LINE='@356oweup',HELPLINE='@072vxstn';
 const HOLD=['對方店名','對方特色','我的名字','我的地區','我能提供','我想找的合作','我的連結'];
@@ -270,11 +274,11 @@ function fit(){
 function list(){
   fit();
   const q=S.q.trim();
-  const all=SHOPS(),keep=(id,l,a)=>{const v=S[id];$(id).innerHTML=opt(l,a);$(id).value=v;if($(id).value!==v)S[id]=$(id).value='';};keep('city','全部縣市',all.map(s=>s.city).filter(Boolean));keep('kind','全部類型',all.map(s=>s.kind));S.area??='';keep('area','全部鄉鎮市區',S.city?all.filter(s=>s.city===S.city).map(s=>s.area).filter(Boolean):[]);$('areaL').hidden=!S.city||$('area').options.length<2;
-  const base=all.filter(s=>entry(s.id)?.st!=='婉拒'&&(!S.city||s.city===S.city)&&(!S.kind||s.kind===S.kind)&&(!S.area||s.area===S.area)&&(!q||q.split(/\s+/).every(w=>(s.name+s.kind+s.city+s.area+s.feat).includes(w))));
+  const all=SHOPS(),keep=(id,l,a)=>{const v=S[id];$(id).innerHTML=opt(l,a);$(id).value=v;if($(id).value!==v)S[id]=$(id).value='';};if(near().length&&LEADS.length&&!P().nearOn){P().nearOn=1;S.city='near'}{const v=S.city;$('city').innerHTML=opt('全部縣市',all.map(s=>s.city).filter(Boolean));if(near().length)$('city').options[0].after(new Option('我的地區（'+near().map(c=>c.replace(/[縣市]$/,'')).filter((c,i,a)=>a.indexOf(c)===i).join('、')+'）','near'));$('city').value=v;if($('city').value!==v)S.city=$('city').value='';}keep('kind','全部類型',all.map(s=>s.kind));S.area??='';keep('area','全部鄉鎮市區',S.city?all.filter(s=>s.city===S.city).map(s=>s.area).filter(Boolean):[]);$('areaL').hidden=!S.city||S.city==='near'||$('area').options.length<2;
+  const base=all.filter(s=>entry(s.id)?.st!=='婉拒'&&(!S.city||(S.city==='near'?near().includes(s.city):s.city===S.city))&&(!S.kind||s.kind===S.kind)&&(!S.area||s.area===S.area)&&(!q||q.split(/\s+/).every(w=>(s.name+s.kind+s.city+s.area+s.feat).includes(w))));
   if(!WAY[S.how])S.how='';const r=base.filter(s=>!S.how||has(s,S.how));
   $('how').innerHTML=[['','全部'],...Object.entries(WAY)].map(([k,t])=>`<button type="button" data-how="${k}" aria-pressed="${S.how===k}">${t} ${k?base.filter(s=>has(s,k)).length:base.length}</button>`).join('');
-  const rank=s=>(entry(s.id)?0:16)+(BUSY.has(s.id)?0:8)+(s.own?0:4)+(can(s)?2:soc(s,'fb')||soc(s,'ig')?1.5:0)+(fits(s)?1:0);r.sort((a,b)=>rank(b)-rank(a));
+  const rank=s=>(entry(s.id)?0:100)+(BUSY.has(s.id)?0:50)+(s.own?0:20)+(can(s)?2:soc(s,'fb')||soc(s,'ig')?1.5:0)+(fits(s)?2.5:0)+(maker()&&s.area&&s.area.startsWith(TOWN[S.me]||'-')?5:0);r.sort((a,b)=>rank(b)-rank(a));
   $('lead-n').hidden=!LEADS.length;
   $('count').textContent=`符合條件的有 ${r.length} 家`;
   shown=r.map(s=>s.id);
@@ -361,7 +365,7 @@ async function open_(c){const j=await(await fetch(`${API}?card=${c}&leads=1`)).j
   mem={number:String(j.number)};S={me:'',tab:'find',all:{},help:S.help,note:S.note,q:'',city:'',kind:''};
   try{const o=JSON.parse(localStorage.getItem(KEY()));if(o?.all)S={...S,...o}}catch{}
   /* 店家身分只看後台核對的結果，不能自己選 */
-  S.me=j.role&&j.org?(ME.some(m=>m.id===j.slug)?j.slug:'custom'):'';S.role=j.role||'';LEADS=(j.leads||[]).filter(x=>x.name).map(lead);BUSY=new Set(j.busy||[]);if(S.me&&j.log)merge(j.log);if(S.me){P().card.name=j.org;if(maker()&&!P().zone&&AREA.includes(j.city))P().zone=j.city;save()}
+  S.me=j.role&&j.org?(ME.some(m=>m.id===j.slug)?j.slug:'custom'):'';S.role=j.role||'';LEADS=(j.leads||[]).filter(x=>x.name).map(lead);BUSY=new Set(j.busy||[]);if(S.me&&j.log)merge(j.log);if(S.me){P().card.name=j.org;if(maker()&&!P().zone)P().zone=AREA.includes(j.city)?j.city:near()[0]||'';save()}
   $('fit').open=!SHOPS().length;
   $('q').value=S.q;return ''}
 $('login').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector('.go'),er=$('l-er'),mail=$('l-mail').value.trim(),pw=$('l-pw').value;if(b.disabled)return;
