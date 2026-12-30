@@ -141,19 +141,22 @@ main{position:relative}main p a,main .row a{color:var(--leaf);font-weight:500;di
 </section>
 
 <style>
-.ask{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));border:0;padding:0;margin:0}.ask legend{font-weight:500;padding:0 0 8px}
+.flow{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:10px}.flow b{display:block}
+.ask{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);border:0;padding:0;margin:0}.ask legend{font-weight:500;padding:0 0 8px}
 .ask label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--ink)}
-.ask label:last-child{grid-column:1/-1}.ask small{display:block;font-size:14px;color:var(--ink2)}.ask label>*{margin-top:0}
+.ask small{display:block;font-size:14px;color:var(--ink2)}.ask label>*{margin-top:0}
 .ask label:has(:checked){background:#e3ecd9;border-color:var(--leaf)}.ask input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--leaf)}
 </style>
 <section class="tab" id="t-svc" hidden>
-  <div class="panel" style="display:grid;gap:16px">
-    <div><h2>沒時間經營？讓小編幫你</h2><p style="margin-top:6px">店家和職人專心做拿手的事，社群、邀約和對外聯繫交給專人。</p></div>
-    <fieldset class="ask" id="ask"><legend>想請小編幫什麼忙</legend></fieldset>
-    <label>想補充的話（選填）<textarea id="v-note" rows="3" maxlength="200" placeholder="例如 目前 IG 很久沒更新"></textarea></label>
+  <div class="panel" style="display:grid;gap:18px">
+    <div><h2>進階專人服務</h2><p style="margin-top:6px">沒時間經營社群、不知道怎麼開口談合作？由 SUNSEE STUDIO 微光共創的專人小編協助你。</p></div>
+    <p class="note" style="margin:0"><b>這是付費服務，和免費的公益參與分開。</b>不使用也不影響你的會員、微光店家或發光職人資格，找店、範本和自己送出邀約都維持免費。</p>
+    <fieldset class="ask" id="ask"><legend>想請專人幫什麼忙（可複選）</legend></fieldset>
+    <label>想補充的話（選填）<textarea id="v-note" rows="3" maxlength="200" placeholder="例如 目前 IG 很久沒更新，希望下個月開始"></textarea></label>
     <div><p class="dim" style="margin-bottom:6px">會帶到 LINE 的訊息</p><div class="mail" id="v-pv"></div></div>
-    <div class="steps"><a class="go" id="v-line" target="_blank" rel="noopener">用 LINE 聯絡專人</a><button id="v-copy">複製訊息</button>
-    <p class="dim">LINE 官方帳號：@072vxstn。服務內容、時間與費用，會在 LINE 上跟你確認後才開始。</p></div>
+    <div class="steps"><a class="go" id="v-line" target="_blank" rel="noopener">用 LINE 詢問專人服務</a><button id="v-copy">複製訊息</button><p class="dim">SUNSEE 的 LINE：@072vxstn。詢問不收費，也不代表一定要使用。</p></div>
+    <div><h3>怎麼開始</h3><ol class="flow"><li><b>說明需求</b>用 LINE 告訴我們店名、目前的社群和想改善的事。</li><li><b>確認內容與報價</b>一起決定項目、數量、時間和費用，並用文字留下紀錄。</li><li><b>同意後才開始</b>你確認前不會動工，也不會產生費用。</li><li><b>看過再發布</b>文案、圖片和影片先給你確認，再對外公開。</li></ol></div>
+    <div><h3>請放心</h3><ul class="flow"><li><b>決定權在你</b>價格、折扣、檔期和是否合作，都由你決定。</li><li><b>不用給密碼</b>請用社群平台的權限功能新增小編，隨時可以移除。</li><li><b>對外會說清楚</b>擔任窗口時，會表明是受你委託聯繫，不會假裝成你本人。</li><li><b>不保證成果</b>無法保證追蹤數、業績或一定談成合作。</li></ul></div>
     <button data-tab="pick" id="v-back">回到店家登入</button>
   </div>
 </section>
@@ -196,7 +199,7 @@ const TPL=[
 {name:'互相介紹客人',sub:'想和{對方店名}互相介紹客人｜{我的名字}',body:HI+'想問問有沒有機會互放名片，互相介紹客人。\n'+ME2+END},
 {name:'推出聯名組合',sub:'想和{對方店名}推出聯名組合｜{我的名字}',body:HI+'想問問有沒有機會一起推出聯名組合，先少量試賣看看。\n'+ME2+END},
 {name:'合作辦活動',sub:'想和{對方店名}合作辦活動｜{我的名字}',body:HI+'想問問平日較空的時段，有沒有機會合作辦一場小活動。\n'+ME2+END}];
-const HELP=['寫貼文文案','拍攝或剪影片','設計圖片','規劃貼文時間','回覆粉絲訊息','代寫合作邀約','擔任合作窗口'],LINE='@072vxstn';
+const HELPS={寫貼文文案:'依店家的語氣寫 IG、Facebook、脆的貼文',拍攝或剪影片:'短影音拍攝或剪輯，加上字幕和封面',設計圖片:'貼文圖、活動圖、菜單或宣傳圖',規劃貼文時間:'安排每月主題和發文時間，避免忘記更新',回覆粉絲訊息:'依你確認過的說法回覆常見問題，特殊狀況轉給你',代寫合作邀約:'依對方的特色，寫好 Email 或 LINE 邀約',擔任合作窗口:'代為聯繫合作對象、整理需求並回報進度'},HELP=Object.keys(HELPS),LINE='@072vxstn';
 const HOLD=['對方店名','對方特色','我的名字','我的地區','我能提供','我想找的合作','我的連結'];
 const ST=['已聯絡','有興趣','合作中','婉拒'];
 let mem=null,want='',S={me:'',help:[],note:'',tab:'pick',all:{},q:'',city:'',kind:''},open=null,ti=0,pi=0,last='p-body',back=null,msg='',sub='',to='',ln='',ch='mail',via='',copied=false;
@@ -267,7 +270,7 @@ function log(){
 function card(){const c=P().card;for(const k in c)$('c-'+k).value=c[k];$('acc2').innerHTML=OPTS();$('acc2').value=S.me}
 const OPTS=()=>[...ME,{id:'custom',name:'不在名單上，自己填'}].map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
 const pick=()=>{},whoami=()=>{$('acc').innerHTML='<option value="">請選擇</option>'+OPTS();$('acc').value=want};
-const ask=()=>`您好，我是${(S.me&&P().card.name.trim())||'＿＿＿'}，想了解小編服務。`+(S.help.length?`\n想請您幫忙：${S.help.join('、')}`:'')+(S.note.trim()?`\n補充：${S.note.trim()}`:'');
+const ask=()=>`您好，我是${(S.me&&P().card.name.trim())||'＿＿＿'}，想了解進階專人服務。`+(S.help.length?`\n想請您幫忙：${S.help.join('、')}`:'')+(S.note.trim()?`\n補充：${S.note.trim()}`:'');
 function svc(){$('ask').querySelectorAll('input').forEach(i=>i.checked=S.help.includes(i.value));if($('v-note').value!==S.note)$('v-note').value=S.note;$('v-pv').textContent=ask();$('v-line').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE)}/?${encodeURIComponent(ask())}`;$('v-back').hidden=!!mem}
 const VIEWS=['pick','who','find','card','tpl','log','svc'];
 function go(t){if(t!=='svc'){if(!mem)t='pick';else if(!S.me)t='who';else if(t==='pick'||t==='who')t='find'}S.tab=t;if($('dlg').open)$('dlg').close();for(const x of VIEWS)$('t-'+x).hidden=x!==t;
@@ -335,7 +338,7 @@ $('addF').addEventListener('submit',ev=>{ev.preventDefault();const v=k=>$('a-'+k
 const opt=(l,a)=>`<option value="">${l}</option>`+[...new Set(a)].map(x=>`<option>${esc(x)}</option>`).join('');
 $('chips').innerHTML=HOLD.map(k=>`<button data-hold="${k}">${k}</button>`).join('');
 for(const i of['p-sub','p-body'])$(i).addEventListener('focus',()=>last=i);
-$('ask').insertAdjacentHTML('beforeend',HELP.map((h,i)=>`<label><input type="checkbox" name="help" id="h${i}" value="${h}"><span>${h}${h==='擔任合作窗口'?'<small>代為聯繫合作對象、整理需求並回報進度。報價和是否合作，仍由你決定。</small>':''}</span></label>`).join(''));
+$('ask').insertAdjacentHTML('beforeend',HELP.map((h,i)=>`<label><input type="checkbox" name="help" id="h${i}" value="${h}"><span>${h}<small>${HELPS[h]}</small></span></label>`).join(''));
 $('a-kind').innerHTML=Object.keys(COL).map(k=>`<option>${k}</option>`).join('');
 $('lights').innerHTML='<defs><radialGradient id="g"><stop stop-color="#fff6d6"/><stop offset=".3" stop-color="#ffe3a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs><path d="M330 0C420 38 520 26 610 44S740 30 800 62V0z" fill="#20382c"/>'+Array.from({length:15},(_,i)=>{const x=380+i*29,h=18+(i*37)%64;return `<path d="M${x} 20q${i%2?6:-6} ${h/2} 0 ${h}" stroke="#7f9a7c" stroke-width="1.4" fill="none"/><circle cx="${x}" cy="${h+20}" r="${10+i%4*4}" fill="url(#g)"/>`}).join('');
 
