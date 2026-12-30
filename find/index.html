@@ -120,9 +120,9 @@ main{position:relative}main p a,main .row a{color:var(--leaf);font-weight:500;di
       <label>所在地區<input id="c-place" maxlength="30" placeholder="例如 桃園中壢"></label>
       <label class="w">我能提供什麼<input id="c-offer" maxlength="60"></label>
       <label class="w">我想找什麼合作<input id="c-want" maxlength="60" placeholder="例如 想找下午茶組合的夥伴"></label>
-      <label class="w">我的介紹連結（選填）<input id="c-link" type="url" maxlength="200" placeholder="sunsee.tw 頁面或自己的 IG"></label>
+      <label class="w">我的介紹連結（選填）<input id="c-link" type="url" maxlength="200" placeholder="自己的 IG、FB 或網站"></label>
     </div>
-    <p class="note">請用自己的店名或稱呼聯絡，不要寫成代表 SUNSEE。</p>
+    <p class="note">邀約完全用你自己的名義。信裡不要提到 SUNSEE，也不要放 sunsee.tw 的連結；有寫到會提醒你刪掉才能送出。</p>
     <button class="go" data-tab="find" style="margin-top:14px;width:100%">用這張名片找店</button>
   </div>
 </section>
@@ -203,13 +203,18 @@ nav button{font-size:15px;white-space:nowrap;padding:8px 0;border:0;background:n
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DAY=864e5,API=window.SUNSEE_API||'https://script.google.com/macros/s/AKfycbwwHkS56LWd0hS3GAgu2IDzcQZdpr0KCYYKG0waOt7En9xOUU2JWqFtmxSJkmLsYuPmUQ/exec',CARD='sunsee_card',WEB='https://sunsee.tw';
+const DAY=864e5,API=window.SUNSEE_API||'https://script.google.com/macros/s/AKfycbwwHkS56LWd0hS3GAgu2IDzcQZdpr0KCYYKG0waOt7En9xOUU2JWqFtmxSJkmLsYuPmUQ/exec',CARD='sunsee_card';
 const COL={咖啡:'#8a5a3b',甜點:'#c9788a',餐食:'#c0762f',蔬食:'#6d8f4e',茶飲:'#5c8a5e',花藝:'#9a6fa3',選物:'#4d7f8f',空間:'#7a7f4a',寵物:'#a87440',身心:'#7d79a8',芳療SPA:'#b0798f',美甲美容:'#c0708a',書店:'#5f7a94',企業社團:'#55705f',旅宿:'#8b6f4e',其他:'#6f6757'};
 // 寄信的人：微光店家與發光職人（取自官網公開資料）
+// 邀約信只放本人自己的連結，不放 SUNSEE 頁面（使用者 2026-12-30）；菲菲沒有公開帳號，先留空
+const IGS={maho:'mahottjp',marche:'marche_patisserie_taichung',pindouhua:'br39.ed',slowcafe:'slowcafe2026',shenming:'fozu_loves_eggcakes',niangniang:'b_0511014',ibogoodmorning:'ibogoodmorning','toast-neihu':'eason800830','suoyi-taichung':'soigibin0925',shenxuanguo:'shen_xuan_guo',jingliang:'jingliang_no.1',mika:'gae.card',luting:'goodlife_and_lucky',ali:'delq0307',vica:'vca.tarot',luminous:'soulful_.v._tarot'};
+const OWN={...Object.fromEntries(Object.entries(IGS).map(([k,v])=>[k,`https://www.instagram.com/${v}/`])),fadai:'https://www.facebook.com/p/%E7%99%BC%E5%91%86%E4%B9%BE%E9%BA%B5%E6%96%97%E5%85%AD%E5%BA%97-100057058976200/'};
+// 信裡不能出現的平台名稱
+const BRAND=/sun\s*see|善行(微光|夥伴|公益)|微光(店家|找店|共創|計畫|同行)|發光職人|遇光計[畫劃]/i;
 const ME=[
 ['maho','MAHO糖','新北板橋','日本與香港代購、生活雜物','選物'],['marche','Marché Pâtisserie','台中北屯','法式甜點、咖啡','甜點'],['pindouhua','品豆花','新北中和','豆花、甜品','甜點'],['slowcafe','左岸慢活咖啡店','桃園中壢','咖啡、餐飲、甜點','咖啡'],['shenming','神明神明雞蛋糕','桃園桃園區','神明圖案雞蛋糕','甜點'],['niangniang','娘娘御食堂','宜蘭羅東','餐食','餐食'],['ibogoodmorning','紅橘子精緻早午餐 基隆信二店','基隆信義','早午餐','餐食'],['toast-neihu','吐司炒坊 內湖','台北內湖','炒吐司、早餐','餐食'],['suoyi-taichung','所以吃飯','台中北區','日常料理','餐食'],['shenxuanguo','神選鍋','台中西屯','鍋物','餐食'],['jingliang','靜涼茶坊','台南東區','茶飲','茶飲'],['fadai','發呆乾麵','雲林斗六','乾麵','餐食'],
 ['mika','GA·E Mika','','直覺占卜、品牌策略與設計'],['luting','楊嵂婷・嵂野仙蹤','','動物溝通、紓壓牌卡講座、命盤解讀'],['fifik','天使惡魔塔羅占卜室・菲菲克老師','','塔羅占卜、奧修禪卡、靈氣陪伴'],['ali','林佳立・阿立','','商業模式規劃、創業諮詢、AI 落地教學'],['vica','V卡塔羅晶織','','塔羅占卜、生命靈數、客製水晶手串'],['luminous','思靈塔羅','','塔羅占卜、靈氣陪伴、能量水晶客製'],['jyunjyue','駿珏｜珏醒靈境','','龜卦、象卦、元辰宮、流年卦象',undefined,'https://www.instagram.com/jyunjyue_277827/'],['seya','宇光謙亞・Unistarseya','','深度覺察占卜、水晶靈氣、天賦圖騰植物彩繪',undefined,'https://www.instagram.com/seya_137isfsb/']
-].map(([id,name,place='',offer='',kind,url])=>({id,name,place,offer,kind,link:url?url:id==='shenxuanguo'?WEB+'/':`${WEB}/${kind?'shops':'people'}/${id}/`}));
+].map(([id,name,place='',offer='',kind,url])=>({id,name,place,offer,kind,link:url||OWN[id]||''}));
 const EX={name:'小麥與奶油',feat:'常溫蛋糕'};
 const END='有興趣的話直接回覆我就好，不方便也沒關係，我不會再打擾。',HI='您好，我是{我的名字}。\n\n看到{對方店名}的介紹，很想認識您。\n特別喜歡您的「{對方特色}」。\n\n',ME2='我這邊可以提供：{我能提供}。\n這是我的介紹：{我的連結}\n\n';
 const TPL=[
@@ -248,7 +253,8 @@ let BUSY=new Set(),LEADS=[],shown=[],queue=[],mem=null,want='',S={me:'',help:[],
 const maker=()=>S.role==='發光職人',DEF=()=>maker()?TPLP:TPL;
 const T=()=>P().tpl??=DEF().map(t=>({...t}));
 const who=()=>ME.find(m=>m.id===S.me);
-const P=()=>S.all[S.me]??=(m=>({card:{name:m?.name||'',place:m?.place||'',offer:m?.offer||'',want:'',link:m?.link||''},log:[],added:[]}))(who());
+const P=()=>{const m=who(),p=mine0(m);if(BRAND.test(p.card.link))p.card.link=m?.link||'';return p};
+const mine0=w=>S.all[S.me]??=(m=>({card:{name:m?.name||'',place:m?.place||'',offer:m?.offer||'',want:'',link:m?.link||''},log:[],added:[]}))(w);
 const SHOPS=()=>{if(!S.me)return[];const p=P();return [...p.added,...LEADS.filter(l=>!p.hide?.includes(l.id))]};
 const WAY={mail:'Email',line:'LINE',fb:'FB',ig:'IG',tel:'電話'};
 const soc=(s,k)=>(s.web||[]).find(u=>(k==='fb'?/^https?:\/\/([\w-]+\.)?(facebook\.com|fb\.com|m\.me)\//i:/^https?:\/\/(www\.)?instagram\.com\//i).test(u));
@@ -288,7 +294,7 @@ function list(){
   $('list').innerHTML=r.map(s=>`<button class="shop" data-shop="${s.id}">${pic(s.kind)}<span><b>${esc(s.name)}</b><span class="dim">${esc(s.city+s.area)} ${esc(s.kind)}</span>${s.feat?'<br>'+esc(s.feat):''}<br>${badge(s)}${fits(s)?'<span class="tag w">適合你</span> ':''}${entry(s.id)?'':`${Object.keys(WAY).filter(k=>has(s,k)).map(k=>`<span class="tag">${WAY[k]}</span>`).join(' ')}<br><span class="write${can(s)||soc(s,'fb')||soc(s,'ig')?'':' alt'}">${can(s)||soc(s,'fb')||soc(s,'ig')?'寫邀約':'看聯絡方式'}</span>`}</span></button>`).join('')||(all.length?'<div class="empty panel"><p>沒有符合的店，換個地區或關鍵字試試。</p><button data-clear style="margin-top:12px">清除條件</button></div>':'<div class="empty panel"><h3>先加入第一家想合作的店</h3><p style="margin:8px 0 14px">填店名和對方公開的 Email 或 LINE，就會幫你寫好邀約。</p><button class="go" data-add>新增店家</button></div>');
 }
 function fill(t,s,oneLine){
-  const c=P().card,v={對方店名:s.name,對方特色:(s.feat||'').split('、')[0],我的名字:c.name.trim(),我的地區:c.place.trim(),我能提供:c.offer.trim(),我想找的合作:c.want.trim(),我的連結:c.link.trim()};
+  const c=P().card,v={對方店名:s.name,對方特色:(s.feat||'').split('、')[0],我的名字:c.name.trim(),我的地區:c.place.trim(),我能提供:c.offer.trim(),我想找的合作:c.want.trim(),我的連結:BRAND.test(c.link)?'':c.link.trim()};
   const sub=l=>l.replace(/\{([^{}]+)\}/g,(m,k)=>k in v?v[k]:m);
   if(oneLine)return sub(t).trim();
   return t.split('\n').filter(l=>!HOLD.some(k=>l.includes(`{${k}}`)&&!v[k])).map(sub).join('\n').replace(/\n{3,}/g,'\n\n').trim();
@@ -325,10 +331,10 @@ const lineTo=v=>{v=(v||'').trim();const E=encodeURIComponent;
   if(/^https:\/\/(lin\.ee|line\.me|page\.line\.me)\/\S+$/i.test(v))return{h:v,fill:0};
   if(/^@[\w.-]{3,30}$/.test(v))return{h:`https://line.me/R/oaMessage/${E(v)}/?${E(msg)}`,fill:1};
   if(/^[\w.-]{4,20}$/.test(v))return{h:`https://line.me/R/ti/p/~${E(v)}`,fill:0}};
-function check(){const bad=/代表\s*(SUNSEE|善行)/i.test(msg+(ch==='mail'?sub:'')),m=to.trim(),L=lineTo(ln),L1=ch==='line',SO=ch==='fb'||ch==='ig',good=SO||(L1?!!L:okMail(m)),ok=!bad&&msg.trim()&&good,E=encodeURIComponent,crlf=msg.replace(/\r?\n/g,'\r\n');
+function check(){const bad=BRAND.test(msg+'\n'+(ch==='mail'?sub:'')),m=to.trim(),L=lineTo(ln),L1=ch==='line',SO=ch==='fb'||ch==='ig',good=SO||(L1?!!L:okMail(m)),ok=!bad&&msg.trim()&&good,E=encodeURIComponent,crlf=msg.replace(/\r?\n/g,'\r\n');
   $('d').querySelectorAll('[data-m]').forEach(e=>e.hidden=ch!=='mail');$('d').querySelectorAll('[data-s]').forEach(e=>e.hidden=!SO);$('d').querySelectorAll('[data-l]').forEach(e=>e.hidden=!L1);
   $('ch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===ch));
-  $('warn').textContent=bad?'內容寫了代表 SUNSEE，請改用自己的名義。':good?'':L1?'請填入對方的 LINE，例如 @帳號。':'請填入對方正確的 Email。';
+  $('warn').textContent=bad?'內容提到了 SUNSEE 或微光的名稱、連結，請刪掉，改用自己的名義。':good?'':L1?'請填入對方的 LINE，例如 @帳號。':'請填入對方正確的 Email。';
   $('lhint').textContent=L?.fill?'會打開對方的 LINE 官方帳號並填好內容，由你按下傳送。':'這種 LINE 無法自動填入文字。按下後會先複製內容，請加好友後貼上傳送。';
   const set=(id,h)=>{const a=$(id);if(ok&&h){a.href=h;a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}};
   if(SO){set('so',soc(open,ch));$('so').textContent=`複製內容並打開對方的 ${ch==='fb'?'Facebook':'Instagram'}`}
