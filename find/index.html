@@ -75,8 +75,9 @@ main{position:relative}main p a,main .row a{color:var(--leaf);font-weight:500;di
   </form>
 </section>
 <section class="tab" id="t-who" hidden>
-  <div class="panel" style="display:grid;gap:14px"><div><h2>你是哪一家？</h2><p class="dim" style="margin-top:6px">請選自己的店家或職人名稱，不要冒用別人的名義。之後可以在「名片」更換。</p></div>
-  <label>店家或職人<select id="acc"></select></label><button class="go" data-who>進入我的頁面</button></div>
+  <div class="panel" style="display:grid;gap:14px"><div><h2>還沒開通店家身分</h2><p style="margin-top:6px">你已經登入了。為了避免冒用店名，要先由 SUNSEE 核對你是哪一家店或哪位職人，才能使用找店功能。</p></div>
+  <p class="note" style="margin:0">你的會員編號：<b id="w-no"></b></p>
+  <a class="go" id="w-line" target="_blank" rel="noopener">用 LINE 申請開通</a><button data-again>我已開通，重新確認</button></div>
 </section>
 <section class="tab" id="t-find" hidden>
   <div class="panel search">
@@ -97,9 +98,8 @@ main{position:relative}main p a,main .row a{color:var(--leaf);font-weight:500;di
   <div class="panel">
     <h2>我的名片</h2>
     <p class="dim" style="margin:6px 0 14px">邀約信會自動帶入這些內容，請先確認對不對。名片、名單、範本和紀錄都只存在這台裝置，SUNSEE 看不到。</p>
-    <label style="margin-bottom:14px">我的店家或職人名稱<select id="acc2"></select></label>
     <div class="form">
-      <label><span id="nameL">店名</span><input id="c-name" maxlength="30"></label>
+      <label><span id="nameL">店名</span><input id="c-name" maxlength="40" readonly aria-describedby="c-nh"><small class="dim" id="c-nh">由 SUNSEE 核對後設定，要更改請聯絡客服</small></label>
       <label>所在地區<input id="c-place" maxlength="30" placeholder="例如 桃園中壢"></label>
       <label class="w">我能提供什麼<input id="c-offer" maxlength="60"></label>
       <label class="w">我想找什麼合作<input id="c-want" maxlength="60" placeholder="例如 想找下午茶組合的夥伴"></label>
@@ -154,7 +154,7 @@ main{position:relative}main p a,main .row a{color:var(--leaf);font-weight:500;di
     <fieldset class="ask" id="ask"><legend>想請專人幫什麼忙（可複選）</legend></fieldset>
     <label>想補充的話（選填）<textarea id="v-note" rows="3" maxlength="200" placeholder="例如 目前 IG 很久沒更新，希望下個月開始"></textarea></label>
     <div><p class="dim" style="margin-bottom:6px">會帶到 LINE 的訊息</p><div class="mail" id="v-pv"></div></div>
-    <div class="steps"><a class="go" id="v-line" target="_blank" rel="noopener">用 LINE 詢問專人服務</a><button id="v-copy">複製訊息</button><p class="dim">SUNSEE 的 LINE：@072vxstn。詢問不收費，也不代表一定要使用。</p></div>
+    <div class="steps"><a class="go" id="v-line" target="_blank" rel="noopener">用 LINE 詢問專人服務</a><button id="v-copy">複製訊息</button><p class="dim">SUNSEE STUDIO 微光共創的 LINE：@356oweup。詢問不收費，也不代表一定要使用。</p></div>
     <div><h3>怎麼開始</h3><ol class="flow"><li><b>說明需求</b>用 LINE 告訴我們店名、目前的社群和想改善的事。</li><li><b>確認內容與報價</b>一起決定項目、數量、時間和費用，並用文字留下紀錄。</li><li><b>同意後才開始</b>你確認前不會動工，也不會產生費用。</li><li><b>看過再發布</b>文案、圖片和影片先給你確認，再對外公開。</li></ol></div>
     <div><h3>請放心</h3><ul class="flow"><li><b>決定權在你</b>價格、折扣、檔期和是否合作，都由你決定。</li><li><b>不用給密碼</b>請用社群平台的權限功能新增小編，隨時可以移除。</li><li><b>對外會說清楚</b>擔任窗口時，會表明是受你委託聯繫，不會假裝成你本人。</li><li><b>不保證成果</b>無法保證追蹤數、業績或一定談成合作。</li></ul></div>
     <button data-tab="pick" id="v-back">回到店家登入</button>
@@ -199,7 +199,7 @@ const TPL=[
 {name:'互相介紹客人',sub:'想和{對方店名}互相介紹客人｜{我的名字}',body:HI+'想問問有沒有機會互放名片，互相介紹客人。\n'+ME2+END},
 {name:'推出聯名組合',sub:'想和{對方店名}推出聯名組合｜{我的名字}',body:HI+'想問問有沒有機會一起推出聯名組合，先少量試賣看看。\n'+ME2+END},
 {name:'合作辦活動',sub:'想和{對方店名}合作辦活動｜{我的名字}',body:HI+'想問問平日較空的時段，有沒有機會合作辦一場小活動。\n'+ME2+END}];
-const HELPS={寫貼文文案:'依店家的語氣寫 IG、Facebook、脆的貼文',拍攝或剪影片:'短影音拍攝或剪輯，加上字幕和封面',設計圖片:'貼文圖、活動圖、菜單或宣傳圖',規劃貼文時間:'安排每月主題和發文時間，避免忘記更新',回覆粉絲訊息:'依你確認過的說法回覆常見問題，特殊狀況轉給你',代寫合作邀約:'依對方的特色，寫好 Email 或 LINE 邀約',擔任合作窗口:'代為聯繫合作對象、整理需求並回報進度'},HELP=Object.keys(HELPS),LINE='@072vxstn';
+const HELPS={寫貼文文案:'依店家的語氣寫 IG、Facebook、脆的貼文',拍攝或剪影片:'短影音拍攝或剪輯，加上字幕和封面',設計圖片:'貼文圖、活動圖、菜單或宣傳圖',規劃貼文時間:'安排每月主題和發文時間，避免忘記更新',回覆粉絲訊息:'依你確認過的說法回覆常見問題，特殊狀況轉給你',代寫合作邀約:'依對方的特色，寫好 Email 或 LINE 邀約',擔任合作窗口:'代為聯繫合作對象、整理需求並回報進度'},HELP=Object.keys(HELPS),LINE='@356oweup',HELPLINE='@072vxstn';
 const HOLD=['對方店名','對方特色','我的名字','我的地區','我能提供','我想找的合作','我的連結'];
 const ST=['已聯絡','有興趣','合作中','婉拒'];
 let mem=null,want='',S={me:'',help:[],note:'',tab:'pick',all:{},q:'',city:'',kind:''},open=null,ti=0,pi=0,last='p-body',back=null,msg='',sub='',to='',ln='',ch='mail',via='',copied=false;
@@ -267,9 +267,8 @@ function log(){
   $('log').innerHTML=P().log.map(l=>{const s=SHOPS().find(x=>x.id===l.id);if(!s)return'';const n=Math.round((new Date(day(Date.now()))-new Date(day(l.at)))/DAY);
   return `<article><div class="row" style="justify-content:space-between"><div><h3>${esc(s.name)}</h3><span class="dim">${n?n+' 天前':'今天'}用 ${l.via==='line'?'LINE':'Email'} 送出</span></div><select id="st-${l.id}" data-st="${l.id}" aria-label="${esc(s.name)}的進度">${ST.map(t=>`<option${t===l.st?' selected':''}>${t}</option>`).join('')}</select></div><label>備註<input id="nt-${l.id}" data-nt="${l.id}" maxlength="100" value="${esc(l.note)}" placeholder="例如 下週三再聊"></label>${l.st==='婉拒'?'<p class="dim">已列入不再聯絡，搜尋時不會再出現。</p>':''}<div><button data-del="${l.id}">刪除這筆</button></div></article>`}).join('')||'<div class="empty panel"><p>還沒有紀錄。聯絡第一家店後，會出現在這裡。</p><button class="go" data-tab="find" style="margin-top:12px">去找店</button></div>';
 }
-function card(){const c=P().card;for(const k in c)$('c-'+k).value=c[k];$('acc2').innerHTML=OPTS();$('acc2').value=S.me}
-const OPTS=()=>[...ME,{id:'custom',name:'不在名單上，自己填'}].map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
-const pick=()=>{},whoami=()=>{$('acc').innerHTML='<option value="">請選擇</option>'+OPTS();$('acc').value=want};
+function card(){const c=P().card;for(const k in c)$('c-'+k).value=c[k];}
+const pick=()=>{},whoami=()=>{$('w-no').textContent=mem.number;$('w-line').href=`https://line.me/R/oaMessage/${encodeURIComponent(HELPLINE)}/?${encodeURIComponent('您好，我想開通微光找店的店家／職人身分。\n會員編號：'+mem.number+'\n店名或職人名稱：'+(ME.find(m=>m.id===want)?.name||''))}`};
 const ask=()=>`您好，我是${(S.me&&P().card.name.trim())||'＿＿＿'}，想了解進階專人服務。`+(S.help.length?`\n想請您幫忙：${S.help.join('、')}`:'')+(S.note.trim()?`\n補充：${S.note.trim()}`:'');
 function svc(){$('ask').querySelectorAll('input').forEach(i=>i.checked=S.help.includes(i.value));if($('v-note').value!==S.note)$('v-note').value=S.note;$('v-pv').textContent=ask();$('v-line').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE)}/?${encodeURIComponent(ask())}`;$('v-back').hidden=!!mem}
 const VIEWS=['pick','who','find','card','tpl','log','svc'];
@@ -277,7 +276,6 @@ function go(t){if(t!=='svc'){if(!mem)t='pick';else if(!S.me)t='who';else if(t===
   document.querySelector('nav').hidden=!(mem&&S.me);$('switch').hidden=!mem;
   $('sub0').textContent=!(mem&&S.me)?'找到想合作的店，用自己的 Email 或 LINE 送出邀約。':`${P().card.name||'我'}的找店頁`;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));({pick,who:whoami,find:list,card,tpl,log,svc})[t]();save()}
-function enter(id){S.me=id;S.q=S.city=S.kind='';$('q').value='';P();try{history.replaceState(null,'',id==='custom'?location.pathname:'#'+id)}catch{}go(P().card.name?'find':'card');scrollTo(0,0)}
 /* 會員登入：與會員卡、交友區共用同一組帳號。密碼只在這台裝置轉換，不會送出原本的密碼 */
 const getCard=()=>{try{const c=localStorage.getItem(CARD)||'';return /^[0-9a-f]{32}$/.test(c)?c:''}catch{return''}};
 const setCard=c=>{try{c?localStorage.setItem(CARD,c):localStorage.removeItem(CARD)}catch{}};
@@ -285,6 +283,8 @@ async function derive(mail,pw){const t=new TextEncoder(),k=await crypto.subtle.i
 async function open_(c){const j=await(await fetch(`${API}?card=${c}`)).json();if(!j.ok||!j.number)return 'none';if(!j.active)return 'off';
   mem={number:String(j.number)};S={me:'',tab:'find',all:{},help:S.help,note:S.note,q:'',city:'',kind:''};
   try{const o=JSON.parse(localStorage.getItem(KEY()));if(o?.all)S={...S,...o}}catch{}
+  /* 店家身分只看後台核對的結果，不能自己選 */
+  S.me=j.role&&j.org?(ME.some(m=>m.id===j.slug)?j.slug:'custom'):'';if(S.me){P().card.name=j.org;save()}
   $('q').value=S.q;return ''}
 $('login').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector('.go'),er=$('l-er'),mail=$('l-mail').value.trim(),pw=$('l-pw').value;if(b.disabled)return;
   if(!okMail(mail)||!pw){er.textContent='請填會員 Email 和密碼。';return}
@@ -300,7 +300,7 @@ document.addEventListener('click',ev=>{
   else if(d.shop){open=SHOPS().find(s=>s.id===d.shop);to=open.mail||'';ln=open.line||'';ch=to||!ln?'mail':'line';fresh();detail();$('dlg').showModal();$('d-name').focus()}
   else if('close' in d)$('dlg').close();
   else if('clear' in d){S.q=S.city=S.kind='';$('q').value=$('city').value=$('kind').value='';list();save()}
-  else if('who' in d){if($('acc').value)enter($('acc').value);else toast('請先選擇店家或職人')}
+  else if('again' in d){b.disabled=true;open_(getCard()).then(x=>{if(!x&&S.me){go('find');scrollTo(0,0)}else toast('還沒開通，請稍後再試')}).catch(()=>toast('目前連不上，請稍後再試')).finally(()=>b.disabled=false)}
   else if('out' in d){save();mem=null;open=null;want=S.me;S={me:'',tab:'pick',all:{},help:[],note:'',q:'',city:'',kind:''};setCard('');go('pick');scrollTo(0,0)}
   else if(b.id==='v-copy')navigator.clipboard?.writeText(ask()).then(()=>toast('已複製'),()=>toast('無法自動複製，請長按上方訊息複製'));
   else if(d.use){ti=+d.use;fresh();$('use').innerHTML=useBtns();$('msg').value=msg;$('sub').value=sub;check();$('use').children[ti].focus()}
@@ -318,11 +318,10 @@ document.addEventListener('click',ev=>{
   else if(b.id==='sent'){P().log.unshift({id:open.id,at:Date.now(),st:'已聯絡',note:'',via:via||ch});save();list();detail();toast('已記錄')}
 });
 document.addEventListener('input',ev=>{const e=ev.target,d=e.dataset;
-  if(e.id==='acc2')return enter(e.value),go('card');
   if(e.id==='v-note'){S.note=e.value;svc()}
   else if(e.name==='help'){S.help=HELP.filter(h=>h===e.value?e.checked:S.help.includes(h));svc()}
   else if(['q','city','kind'].includes(e.id)){S[e.id]=e.value;list()}
-  else if(/^(l-|acc)/.test(e.id))return;
+  else if(/^l-/.test(e.id))return;
   else if(e.id.startsWith('c-'))P().card[e.id.slice(2)]=e.value;
   else if(e.id==='msg'){msg=e.value;check()}
   else if(e.id==='sub'){sub=e.value;check()}
