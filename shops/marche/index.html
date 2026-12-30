@@ -253,7 +253,7 @@ textarea{min-height:100px;resize:vertical}
   gtag('js',new Date());gtag('config','G-X5X213H07P');
 })();
 </script>
-</head>
+<link rel="canonical" href="https://sunsee.tw/shops/marche/index.html"></head>
 <body>
 <div class="topbar">
   <div class="container">
@@ -291,7 +291,7 @@ textarea{min-height:100px;resize:vertical}
       <div class="ig-copy">
         <div class="eyebrow">LATEST FROM INSTAGRAM</div>
         <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,46px);font-weight:500;margin:8px 0 10px;">從店家 Instagram 看見最新甜點與日常</h2>
-        <p>保留原本店家頁的 Instagram 內嵌區塊。新品、活動、營業時間與當期商品資訊，仍以 Marché Pâtisserie 官方 Instagram 公告為準。</p>
+        <p>新品、活動、營業時間與當期商品資訊，仍以 Marché Pâtisserie 官方 Instagram 公告為準。</p>
         <div class="actions">
           <a class="btn primary" href="https://www.instagram.com/marche_patisserie_taichung/" target="_blank" rel="noopener">前往店家 Instagram</a>
         </div>
@@ -314,18 +314,12 @@ textarea{min-height:100px;resize:vertical}
      <div class="eyebrow">SHOP INFORMATION</div>
      <h2>店家資訊</h2>
    </div>
-   <div class="shop-info">
+   <div>
      <div class="card info-list">
        <div class="info-row"><b>店家</b><span>Marché Pâtisserie</span></div>
        <div class="info-row"><b>地址</b><span>台中市北屯區山西路三段99號3F</span></div>
        <div class="info-row"><b>電話</b><span>04-2422-0467</span></div>
-       <div class="info-row"><b>Instagram</b><span>@marche_patisserie_taichung</span></div>
-     </div>
-     <div class="card">
-       <div class="eyebrow">LATEST FROM INSTAGRAM</div>
-       <h3>從店家 Instagram 看見最新甜點與日常</h3>
-       <p class="small">新品、活動、營業時間與當期商品資訊，請以店家官方 Instagram 公告為準。</p>
-       <a class="btn primary" href="https://www.instagram.com/marche_patisserie_taichung/" target="_blank" rel="noopener">前往 Instagram</a>
+       <div class="info-row"><b>Instagram</b><span><a href="https://www.instagram.com/marche_patisserie_taichung/" target="_blank" rel="noopener">@marche_patisserie_taichung ↗</a></span></div>
      </div>
    </div>
  </div>
@@ -604,7 +598,7 @@ textarea{min-height:100px;resize:vertical}
 (function(){
  const U='https://uszidbjavvxymgferssw.supabase.co',K='sb_publishable_CX2vRUSqJRXnV9qY1mVxVg_eV-vNDvW',S='marche',D='sunsee_supported_'+S;
  const c=document.getElementById('sgsCount'),b=document.getElementById('sgsLikeBtn'),m=document.getElementById('sgsMsg');
- async function load(){try{const r=await fetch(U+'/rest/v1/microglow_support?shop_slug=eq.'+encodeURIComponent(S)+'&select=support_count',{headers:{apikey:K,Authorization:'Bearer '+K}});const d=await r.json();c.textContent=(d&&d[0]&&d[0].support_count!=null)?d[0].support_count:0;}catch(e){m.textContent='支持數字稍後重新整理即可再試。';}}
+ async function load(){try{const r=await fetch(U+'/rest/v1/microglow_support?shop_slug=eq.'+encodeURIComponent(S)+'&select=support_count',{headers:{apikey:K,Authorization:'Bearer '+K}});const d=await r.json();c.textContent=(d&&d[0]&&d[0].support_count!=null)?d[0].support_count:0;}catch(e){b.closest('.sgs,.support-strip').style.display='none';}}
  function paint(x){b.classList.toggle('is-liked',x);b.querySelector('.sgs-h').textContent=x?'♥':'♡';b.querySelector('.sgs-l').textContent=x?'已支持這束微光':'我也支持這束微光';b.disabled=x;}
  let liked=false;try{liked=localStorage.getItem(D)==='1';}catch(e){}paint(liked);load();
  if(!liked)b.addEventListener('click',async()=>{b.disabled=true;m.textContent='正在送出你的支持…';try{const r=await fetch(U+'/rest/v1/rpc/increment_microglow_support',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({p_shop_slug:S})});if(!r.ok)throw new Error();c.textContent=await r.json();try{localStorage.setItem(D,'1');}catch(e){}paint(true);m.textContent='謝謝你。這一點支持，也會讓善意更容易被看見。';}catch(e){b.disabled=false;m.textContent='目前送出失敗，請稍後再試。';}});
@@ -617,7 +611,6 @@ textarea{min-height:100px;resize:vertical}
  <div class="container">
    <div class="card social-card">
      <div><div class="eyebrow">LATEST FROM FACEBOOK</div><h3>來自店家 Facebook 的近期分享</h3><p class="small">從店家官方 Facebook 看見近期活動、甜點與空間日常。</p></div>
-     <a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener">前往店家 Facebook</a>
    </div>
  </div>
 </section>

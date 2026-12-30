@@ -1,6 +1,23 @@
 /* SUNSEE 2.0｜微光店家資料（來源：2026-11 最新首頁）。新增店家只需修改此檔。 */
 window.SUNSEE_SHOPS=[
  {
+  "city": "台中市",
+  "name": "予甜日常｜台中大雅",
+  "type": "現烤花鬆餅・愛心鬆餅",
+  "desc": "大雅學府路上的暖心鬆餅小攤，外酥內軟、現點現烤，闆娘每天準備 10 份愛心鬆餅，留給需要的人。",
+  "status": "每日 10 份愛心鬆餅，不限資格，加店家 LINE 登記領取；實際供應以店家回覆為準",
+  "address": "台中市大雅區學府路269號",
+  "contact": "官方 LINE 預訂：lin.ee/UkaSRan｜15:00–20:00，售完提早收攤",
+  "ig": "https://www.instagram.com/yutian0906/",
+  "fb": "",
+  "img": "assets/img/shop-yutian.webp",
+  "coverAlt": "予甜日常 四種口味的現烤花鬆餅",
+  "embedUrl": "https://www.instagram.com/reel/DhNWDvZibUj/",
+  "slug": "yutian",
+  "embed": true,
+  "detailPage": "/shops/yutian/"
+ },
+ {
   "city": "新北市",
   "name": "MAHO糖",
   "type": "日本・香港代購｜迪士尼・生活雜物",
@@ -139,12 +156,12 @@ window.SUNSEE_SHOPS=[
  },
  {
   "city": "台中市",
-  "name": "所以吃飯｜台中",
-  "type": "餐食・日常料理",
-  "desc": "把好好吃飯這件日常小事，也變成可以分享出去的一點支持。最新合作內容與方式請直接向店家確認。",
+  "name": "所以，吃飯｜台中",
+  "type": "豬腳飯・滷味・深夜食堂",
+  "desc": "豬腳飯、樹豆湯、一盤滷味。每個走進來的人都有他的故事，這裡給他一頓值得記住的飯。",
   "status": "愛心餐／愛心份量與合作方式請直接與店家聯繫確認",
-  "address": "台中市北區榮華街199號",
-  "contact": "聯絡方式：請洽店家",
+  "address": "台中市北區榮華街199號（榮華富櫃市集）",
+  "contact": "IG 私訊 @soigibin0925｜每天 18:00–01:00",
   "ig": "https://www.instagram.com/soigibin0925/",
   "fb": "",
   "img": "assets/img/shop-suoyi-taichung.webp",
@@ -158,17 +175,18 @@ window.SUNSEE_SHOPS=[
   "city": "台中市",
   "name": "神選鍋｜台中",
   "type": "鍋物・餐食",
-  "desc": "從一鍋熱騰騰的料理開始，讓日常的一餐也能成為分享出去的溫暖。最新微光合作內容與方式請直接向店家確認。",
+  "desc": "現熬湯頭、每日現滷鴨血，連虎爺也愛的一鍋。小火鍋、鍋燒麵、小卷米粉，內用火鍋附白飯飲料吃到飽。",
   "status": "愛心餐／愛心份量與合作方式請直接與店家聯繫確認",
   "address": "台中市西屯區福雅路320-2號",
-  "contact": "電話：04-2460-8168",
+  "contact": "電話：04-2460-8168｜LINE：@312imfqm｜週一至週六 11:00–14:00、16:30–21:30",
   "ig": "https://www.instagram.com/shen_xuan_guo/",
   "fb": "",
   "img": "assets/img/shop-shenxuanguo.webp",
   "coverAlt": "神選鍋｜台中 餐點實拍",
   "embedUrl": "",
   "slug": "shenxuanguo",
-  "embed": false
+  "embed": false,
+  "detailPage": "/shops/shenxuanguo/"
  },
  {
   "city": "台南市",
@@ -212,8 +230,8 @@ window.SUNSEE_SHOPS=[
   [['台北市','台北吳興總店','台北市信義區吳興街163號'],['新北市','台北樂華店','新北市永和區永平路81巷1號'],['宜蘭縣','宜蘭舊城店','宜蘭縣宜蘭市舊城東路30號'],['宜蘭縣','羅東中正店','宜蘭縣羅東鎮中正南路146號'],['台中市','台中中美店','台中市西區中美街223號'],['台中市','台中一中店','台中市北區三民路三段112之1號'],['台中市','台中東海店','台中市龍井區台灣大道五段3巷76-3號'],['台中市','台中大慶店','台中市南區建國南路一段208號'],['彰化縣','彰化員林店','彰化縣員林市中正路242號'],['高雄市','高雄武廟店','高雄市苓雅區武廟路42號']]
   .forEach(([city,branch,address])=>window.SUNSEE_SHOPS.push({city,name:'神攻沙威瑪｜'+branch,brand:'神攻沙威瑪',type:'特色咖哩沙威瑪・暖心公益',
     desc:'以美味與助人的初心傳遞溫暖；各門市實際公益方式請先向店家確認。',status:'支持方式、供餐與營業資訊依該門市最新公告為準',address,
-    contact:'請由品牌官方網站查詢門市聯絡方式',website:'https://www.godassists.com/paper/other_page.php?id=12638',img:cover,coverAlt:'神攻沙威瑪招牌沙威瑪商品照片'}));
-  window.SUNSEE_SHOPS.push({city:'嘉義縣',name:'雞禽食舍',type:'現炸雞品・在地美食',
+    contact:'請由品牌官方網站查詢門市聯絡方式',website:'https://www.godassists.com/paper/other_page.php?id=12638',ig:'https://www.instagram.com/godassists_223',detailPage:'/shops/godassists/',img:cover,coverAlt:'神攻沙威瑪招牌沙威瑪商品照片'}));
+  window.SUNSEE_SHOPS.push({city:'嘉義縣',name:'雞禽食舍',detailPage:'/shops/jiqin/',type:'現炸雞品・在地美食',
     desc:'主打現炸香酥雞肉，讓日常的一份美味也成為支持在地店家的方式。',status:'公益合作與供餐方式請直接向店家確認',
     address:'嘉義縣太保市祥和一路東段90號',contact:'05-3620757',
     fb:'https://www.facebook.com/p/%E9%9B%9E%E7%A6%BD%E9%A3%9F%E8%88%8D%E7%82%B8%E9%9B%9E%E5%BA%97-61573238289881/',
@@ -229,7 +247,7 @@ window.SUNSEE_SHOPS.push(
    ig:'https://www.instagram.com/luminous_crystal_2025/',website:'https://tw.shp.ee/TTsMJkx',websiteLabel:'線上賣場',
    detailPage:'/people/luminous/#luminous',
    img:'assets/img/shop-luminous-crystal.webp',coverAlt:'琉謐之光 黑色水晶手環商品照片'},
-  {city:'線上店家',online:true,name:'朵森VS惠享購',type:'線上購物・生活用品',
+  {city:'線上店家',online:true,name:'朵森VS惠享購',detailPage:'/shops/dosen/',type:'線上購物・生活用品',
    desc:'惠享購生活網（緯祥國際有限公司）線上商店，商品包含天絲蜂巢乳膠枕等生活用品。',
    status:'公益合作與支持方式請直接向店家確認',address:'',
    contact:'客服電話 0960341015｜LINE @gft8436h｜週一至週五 11:00–20:00（不含國定假日）',
