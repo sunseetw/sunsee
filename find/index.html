@@ -229,7 +229,7 @@ const FIT={
 植物彩繪:[['市集與選物店','人潮願意嘗試新鮮體驗，適合單日擺攤','選物店','選物'],['花店與花藝教室','同樣喜歡植物與手作，適合合辦體驗','花藝教室','花藝'],['美甲與美容工作室','客人喜歡為自己做點變化','美甲工作室','身心']],
 蔬食分享:[['蔬食餐廳與咖啡店','理念相近，適合蔬食聚會搭配體驗','蔬食餐廳','餐食'],['蔬食烘焙與食品店','可以談蔬食點心的合作','蔬食烘焙','甜點'],['有機與無毒商店','客人重視生活理念，適合小型分享','有機商店','選物']],
 動物溝通:[['寵物美容與寵物用品店','飼主固定來訪，適合預約體驗日','寵物美容','寵物'],['寵物友善餐廳','飼主會帶毛孩同行，適合主題聚會','寵物友善餐廳','餐食'],['寵物旅館','飼主關心毛孩的適應狀況','寵物旅館','寵物']],
-講座帶領:[['企業與福委會','需要員工紓壓或成長講座','企業 總公司','企業社團'],['社區大學與活動中心','固定招募講師與課程','社區大學','企業社團'],['獨立書店','常辦小型講座與分享會','獨立書店','書店']],
+講座帶領:[['瑜伽與身心空間','學員重視放鬆，適合合辦紓壓牌卡或講座','瑜伽教室','身心'],['企業與福委會','需要員工紓壓或成長講座','企業 總公司','企業社團'],['社區大學與活動中心','固定招募講師與課程','社區大學','企業社團'],['獨立書店','常辦小型講座與分享會','獨立書店','書店']],
 商業顧問:[['共同工作空間','聚集創業者與接案者','共同工作空間','空間'],['正在成長的小店','店主常需要整理經營方向與工具','小店 工作室','其他'],['商圈與創業社團','可以一次接觸多位店主','創業協會 商圈發展協會','企業社團']],
 品牌設計:[['新開幕的店家','正需要招牌、菜單和視覺','新開幕 餐廳','餐食'],['甜點與伴手禮店','節慶禮盒需要包裝設計','伴手禮 甜點店','甜點'],['個人工作室','常需要建立一致的形象','工作室','其他']]};
 const SKILL={mika:['占卜解讀','品牌設計'],luting:['動物溝通','講座帶領'],fifik:['占卜解讀','靈氣陪伴'],ali:['商業顧問','講座帶領'],vica:['占卜解讀','水晶手作'],luminous:['占卜解讀','靈氣陪伴','水晶手作'],jyunjyue:['占卜解讀','蔬食分享'],seya:['占卜解讀','靈氣陪伴','植物彩繪']};
@@ -237,7 +237,7 @@ const AREA='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗�
 const HELPS={寫貼文文案:'依店家的語氣寫 IG、Facebook、脆的貼文',拍攝或剪影片:'短影音拍攝或剪輯，加上字幕和封面',設計圖片:'貼文圖、活動圖、菜單或宣傳圖',規劃貼文時間:'安排每月主題和發文時間，避免忘記更新',回覆粉絲訊息:'依你確認過的說法回覆常見問題，特殊狀況轉給你',代寫合作邀約:'依對方的特色，寫好 Email 或 LINE 邀約',擔任合作窗口:'代為聯繫合作對象、整理需求並回報進度'},HELP=Object.keys(HELPS),LINE='@356oweup',HELPLINE='@072vxstn';
 const HOLD=['對方店名','對方特色','我的名字','我的地區','我能提供','我想找的合作','我的連結'];
 const ST=['已聯絡','有興趣','合作中','婉拒'];
-let LEADS=[],mem=null,want='',S={me:'',help:[],note:'',tab:'pick',all:{},q:'',city:'',kind:''},open=null,ti=0,pi=0,last='p-body',back=null,msg='',sub='',to='',ln='',ch='mail',via='',copied=false;
+let LEADS=[],shown=[],queue=[],mem=null,want='',S={me:'',help:[],note:'',tab:'pick',all:{},q:'',city:'',kind:''},open=null,ti=0,pi=0,last='p-body',back=null,msg='',sub='',to='',ln='',ch='mail',via='',copied=false;
 const maker=()=>S.role==='發光職人',DEF=()=>maker()?TPLP:TPL;
 const T=()=>P().tpl??=DEF().map(t=>({...t}));
 const who=()=>ME.find(m=>m.id===S.me);
@@ -277,6 +277,7 @@ function list(){
   const rank=s=>(entry(s.id)?0:8)+(s.own?0:4)+(can(s)?2:soc(s,'fb')||soc(s,'ig')?1.5:0)+(fits(s)?1:0);r.sort((a,b)=>rank(b)-rank(a));
   $('lead-n').hidden=!LEADS.length;
   $('count').textContent=`符合條件的有 ${r.length} 家`;
+  shown=r.map(s=>s.id);
   $('list').innerHTML=r.map(s=>`<button class="shop" data-shop="${s.id}">${pic(s.kind)}<span><b>${esc(s.name)}</b><span class="dim">${esc(s.city+s.area)} ${esc(s.kind)}</span>${s.feat?'<br>'+esc(s.feat):''}<br>${badge(s)}${fits(s)?'<span class="tag w">適合你</span> ':''}${entry(s.id)?'':`${Object.keys(WAY).filter(k=>has(s,k)).map(k=>`<span class="tag">${WAY[k]}</span>`).join(' ')}<br><span class="write${can(s)||soc(s,'fb')||soc(s,'ig')?'':' alt'}">${can(s)||soc(s,'fb')||soc(s,'ig')?'寫邀約':'看聯絡方式'}</span>`}</span></button>`).join('')||(all.length?'<div class="empty panel"><p>沒有符合的店，換個地區或關鍵字試試。</p><button data-clear style="margin-top:12px">清除條件</button></div>':'<div class="empty panel"><h3>先加入第一家想合作的店</h3><p style="margin:8px 0 14px">填店名和對方公開的 Email 或 LINE，就會幫你寫好邀約。</p><button class="go" data-add>新增店家</button></div>');
 }
 function fill(t,s,oneLine){
@@ -287,16 +288,21 @@ function fill(t,s,oneLine){
 }
 // 把信裡的真實內容換回欄位，存成範本後才能用在別家店
 function unfill(t){const c=P().card,f=(open.feat||'').split('、')[0];for(const [a,k] of [[c.link,'我的連結'],[c.offer,'我能提供'],[c.want,'我想找的合作'],[open.name,'對方店名'],[c.name,'我的名字'],[f,'對方特色']]){const x=(a||'').trim();if(x.length>1)t=t.split(/(\{[^{}]+\})/).map((p,i)=>i%2?p:p.split(x).join(`{${k}}`)).join('')}return t}
+// 連續寫：照目前篩選的順序，跳到下一家還沒聯絡、可以傳訊息的店
+const reach=s=>can(s)||soc(s,'fb')||soc(s,'ig');
+const rest=()=>{const i=queue.indexOf(open.id),all=SHOPS();return queue.slice(i+1).map(id=>all.find(s=>s.id===id)).filter(s=>s&&!entry(s.id)&&reach(s))};
+function show(s){open=s;to=s.mail||'';ln=s.line||'';ch=S.how&&S.how!=='tel'&&has(s,S.how)?S.how:to?'mail':ln?'line':soc(s,'fb')?'fb':soc(s,'ig')?'ig':'mail';via='';fresh();detail();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;$('d-name').focus()}
+function nav(){const n=rest().length;return n?`<div class="note" style="margin:0"><button id="${entry(open.id)?'next':'sentNext'}" class="go" style="width:100%"${entry(open.id)||copied?'':' disabled'}>${entry(open.id)?'寫下一家':'已送出，寫下一家'}</button><div class="row" style="justify-content:space-between;margin-top:6px"><span class="dim">後面還有 ${n} 家</span>${entry(open.id)?'':'<button id="skip">先跳過</button>'}</div></div>`:''}
 function detail(){
   const s=open,e=entry(s.id),c=P().card;let body;
-  if(e)body=`<p>你在 ${new Date(e.at).toLocaleDateString('zh-TW')} 聯絡過這家店，目前是「${esc(e.st)}」。</p><button class="go" data-tab="log">看聯絡紀錄</button>`;
+  if(e)body=`<p>你在 ${new Date(e.at).toLocaleDateString('zh-TW')} 聯絡過這家店，目前是「${esc(e.st)}」。</p><button class="go" data-tab="log">看聯絡紀錄</button>${nav()}`;
   else if(!c.name.trim())body='<p>先填好名片，才能產生邀約信。</p><button class="go" data-tab="card">填寫我的名片</button>';
   else body=`<div><p class="dim" style="margin-bottom:6px">套用範本</p><div class="three" id="use">${useBtns()}</div></div>
   <div><p class="dim" style="margin-bottom:6px">傳送方式</p><div class="chs" id="ch" role="group">${['mail','line','fb','ig'].filter(k=>k==='mail'||k==='line'||soc(s,k)).map(k=>`<button data-ch="${k}">${WAY[k]}</button>`).join('')}</div></div>
   <label data-m>收件人<input id="to" type="email" maxlength="120"></label><label data-m>主旨<input id="sub" maxlength="80"></label>
   <label data-l>對方 LINE<input id="ln" maxlength="120" placeholder="@帳號、ID 或加好友連結"></label>
   <label>信件內容（可以直接修改）<textarea id="msg" rows="11"></textarea></label><p class="dim" id="warn" role="status"></p>
-  <div class="steps"><a class="go" id="li" data-l target="_blank" rel="noopener">用我的 LINE 傳送</a><a class="go" id="gm" data-m target="_blank" rel="noopener">用我的 Gmail 寄出</a><a class="go alt" id="ma" data-m>用手機的郵件 App 寄出</a><a class="go" id="so" data-s target="_blank" rel="noopener noreferrer"></a><button id="copy">複製內容</button><button data-keep>把這封存成範本</button><div id="keep" class="note" style="margin:0" hidden></div><button id="sent"${copied?'':' disabled'}>我已經送出了，記錄下來</button><p class="dim" data-m>會打開你自己的信箱並填好內容，由你按下寄出。對方的回信會直接寄給你。</p><p class="dim" data-l id="lhint"></p><p class="dim" data-s>按下後會先複製內容，並打開對方的頁面。請按對方頁面的「發送訊息」，貼上後由你送出。</p></div>`;
+  <div class="steps"><a class="go" id="li" data-l target="_blank" rel="noopener">用我的 LINE 傳送</a><a class="go" id="gm" data-m target="_blank" rel="noopener">用我的 Gmail 寄出</a><a class="go alt" id="ma" data-m>用手機的郵件 App 寄出</a><a class="go" id="so" data-s target="_blank" rel="noopener noreferrer"></a><button id="copy">複製內容</button>${nav()}<button data-keep>把這封存成範本</button><div id="keep" class="note" style="margin:0" hidden></div><button id="sent"${copied?'':' disabled'}>我已經送出了，記錄下來</button><p class="dim" data-m>會打開你自己的信箱並填好內容，由你按下寄出。對方的回信會直接寄給你。</p><p class="dim" data-l id="lhint"></p><p class="dim" data-s>按下後會先複製內容，並打開對方的頁面。請按對方頁面的「發送訊息」，貼上後由你送出。</p></div>`;
   const links=[...(s.tel?s.tel.split('／').map(t=>[`tel:${t.replace(/[^\d+]/g,'')}`,'打電話 '+t]):[]),...(s.web||[]).map(u=>[u,/facebook\.com/.test(u)?'看 Facebook':/instagram\.com/.test(u)?'看 Instagram':/threads\./.test(u)?'看脆':'看官網'])];
   if(links.length)body=`<div class="row">${links.map(([u,t])=>`<a class="lk" href="${esc(u)}"${u[0]==='h'?' target="_blank" rel="noopener noreferrer"':''}>${esc(t)}</a>`).join('')}</div>`+(can(s)||soc(s,'fb')||soc(s,'ig')||e?'':'<p class="note" style="margin:0">這家沒有公開 Email 或 LINE。可以打電話或到網站聯絡，再把下面的內容複製貼上。</p>')+body;
   $('d').innerHTML=`<div class="top">${pic(s.kind)}<div><h2 id="d-name" tabindex="-1">${esc(s.name)}</h2><p class="dim">${esc(s.city+s.area)} ${esc(s.kind)}</p><p>${esc(s.feat)}</p></div><button class="x" data-close aria-label="關閉">×</button></div><div class="in">${body}${e?'':`<button data-drop="${s.id}">從名單移除這家店</button>`}</div>`;
@@ -319,7 +325,7 @@ function check(){const bad=/代表\s*(SUNSEE|善行)/i.test(msg+(ch==='mail'?sub
   const set=(id,h)=>{const a=$(id);if(ok&&h){a.href=h;a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}};
   if(SO){set('so',soc(open,ch));$('so').textContent=`複製內容並打開對方的 ${ch==='fb'?'Facebook':'Instagram'}`}
   set('li',L?.h);set('gm',`https://mail.google.com/mail/?view=cm&fs=1&to=${E(m)}&su=${E(sub)}&body=${E(crlf)}`);set('ma',`mailto:${E(m).replace('%40','@')}?subject=${E(sub)}&body=${E(crlf)}`);
-  $('copy').disabled=bad||!msg.trim();$('sent').disabled=bad||!copied}
+  $('copy').disabled=bad||!msg.trim();$('sent').disabled=bad||!copied;if($('sentNext'))$('sentNext').disabled=bad||!copied}
 function log(){
   $('stat').innerHTML=ST.map(t=>`<div><b>${P().log.filter(l=>l.st===t).length}</b><span>${t}</span></div>`).join('');
   $('log').innerHTML=P().log.map(l=>{const s=SHOPS().find(x=>x.id===l.id)||(l.name&&{name:l.name});if(!s)return'';const n=Math.round((new Date(day(Date.now()))-new Date(day(l.at)))/DAY);
@@ -359,9 +365,9 @@ const again=quiet=>{if(busy||!mem)return;busy=true;const b=document.querySelecto
   open_(getCard()).then(x=>{if(!x&&S.me){if(S.tab==='who'||t==='who'){go('find');scrollTo(0,0)}toast('已開通，歡迎使用')}else if(!quiet)toast('還沒開通，請稍後再試')}).catch(()=>{if(!quiet)toast('目前連不上，請稍後再試')}).finally(()=>{busy=false;b.disabled=false;b.textContent='我已開通，重新確認'})};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mem&&!S.me&&!$('t-who').hidden)again(true)});
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest('button');if(ev.target===$('dlg'))return $('dlg').close();if(ev.target.closest('#gm,#ma,#li,#so')){copied=true;via=ch;if(ch==='fb'||ch==='ig'||ch==='line'&&!lineTo(ln)?.fill)navigator.clipboard?.writeText(msg).then(()=>toast(ch==='line'?'內容已複製，加好友後貼上':'內容已複製，到對方頁面貼上'),()=>toast('無法自動複製，請按「複製內容」'));$('sent').disabled=false;return}if(!b)return;const d=b.dataset;
+  const b=ev.target.closest('button');if(ev.target===$('dlg'))return $('dlg').close();if(ev.target.closest('#gm,#ma,#li,#so')){copied=true;via=ch;if(ch==='fb'||ch==='ig'||ch==='line'&&!lineTo(ln)?.fill)navigator.clipboard?.writeText(msg).then(()=>toast(ch==='line'?'內容已複製，加好友後貼上':'內容已複製，到對方頁面貼上'),()=>toast('無法自動複製，請按「複製內容」'));$('sent').disabled=false;if($('sentNext'))$('sentNext').disabled=false;return}if(!b)return;const d=b.dataset;
   if(d.tab){go(d.tab);scrollTo(0,0)}
-  else if(d.shop){open=SHOPS().find(s=>s.id===d.shop);to=open.mail||'';ln=open.line||'';ch=S.how&&S.how!=='tel'&&has(open,S.how)?S.how:to?'mail':ln?'line':soc(open,'fb')?'fb':soc(open,'ig')?'ig':'mail';fresh();detail();$('dlg').showModal();$('d-name').focus()}
+  else if(d.shop){queue=[...shown];show(SHOPS().find(s=>s.id===d.shop))}
   else if('close' in d)$('dlg').close();
   else if('clear' in d){S.q=S.city=S.kind='';S.area=S.how='';$('q').value=$('city').value=$('kind').value='';list();save()}
   else if('again' in d)again()
@@ -381,8 +387,9 @@ document.addEventListener('click',ev=>{
   else if('add' in d){$('addF').hidden=!$('addF').hidden;if(!$('addF').hidden)$('a-name').focus()}
   else if(d.drop){if(LEADS.some(l=>l.id===d.drop))(P().hide??=[]).push(d.drop);P().added=P().added.filter(s=>s.id!==d.drop);$('dlg').close();list();save();toast('已從名單移除')}
   else if(d.del){const i=P().log.findIndex(l=>l.id===d.del);if(i<0)return;P().log.splice(i,1);log();save();toast('已刪除這筆紀錄')}
-  else if(b.id==='copy'){const done=ok=>{copied=true;$('sent').disabled=false;if(!ok){$('msg').focus();$('msg').select()}toast(ok?'已複製':'無法自動複製，文字已選取，請手動複製')};try{navigator.clipboard.writeText(msg).then(()=>done(true),()=>done(false))}catch{done(false)}}
-  else if(b.id==='sent'){P().log.unshift({id:open.id,name:open.name,at:Date.now(),st:'已聯絡',note:'',via:via||ch});save();list();detail();toast('已記錄')}
+  else if(b.id==='copy'){const done=ok=>{copied=true;$('sent').disabled=false;if($('sentNext'))$('sentNext').disabled=false;if(!ok){$('msg').focus();$('msg').select()}toast(ok?'已複製':'無法自動複製，文字已選取，請手動複製')};try{navigator.clipboard.writeText(msg).then(()=>done(true),()=>done(false))}catch{done(false)}}
+  else if(b.id==='next'||b.id==='skip'){const n=rest()[0];if(n)show(n)}
+  else if(b.id==='sent'||b.id==='sentNext'){const n=b.id==='sentNext'&&rest()[0];P().log.unshift({id:open.id,name:open.name,at:Date.now(),st:'已聯絡',note:'',via:via||ch});save();list();if(n)show(n);else detail();toast('已記錄')}
 });
 document.addEventListener('input',ev=>{const e=ev.target,d=e.dataset;
   if(e.id==='v-note'){S.note=e.value;svc()}
