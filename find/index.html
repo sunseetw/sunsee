@@ -335,13 +335,18 @@ $('login').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.t
     else er.textContent=j.error==='bad'?'Email 或密碼不正確。還沒設定過密碼，請按下面的「忘記密碼，或還沒設定密碼」。':j.error==='wait'?'錯誤次數太多，請 15 分鐘後再試。':'目前無法登入，請稍後再試。'
   }catch{er.textContent='目前連不上，請稍後再試。'}finally{b.disabled=false;b.textContent='登入'}});
 
+// 未開通時：按鈕確認，或切回這一頁時自動確認
+let busy=false;
+const again=quiet=>{if(busy||!mem)return;busy=true;const b=document.querySelector('[data-again]'),t=S.tab;b.disabled=true;b.textContent='確認中…';
+  open_(getCard()).then(x=>{if(!x&&S.me){if(S.tab==='who'||t==='who'){go('find');scrollTo(0,0)}toast('已開通，歡迎使用')}else if(!quiet)toast('還沒開通，請稍後再試')}).catch(()=>{if(!quiet)toast('目前連不上，請稍後再試')}).finally(()=>{busy=false;b.disabled=false;b.textContent='我已開通，重新確認'})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mem&&!S.me&&!$('t-who').hidden)again(true)});
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(ev.target===$('dlg'))return $('dlg').close();if(ev.target.closest('#gm,#ma,#li')){copied=true;via=ch;if(ch==='line'&&!lineTo(ln)?.fill)navigator.clipboard?.writeText(msg).then(()=>toast('內容已複製，加好友後貼上'),()=>toast('無法自動複製，請按「複製內容」'));$('sent').disabled=false;return}if(!b)return;const d=b.dataset;
   if(d.tab){go(d.tab);scrollTo(0,0)}
   else if(d.shop){open=SHOPS().find(s=>s.id===d.shop);to=open.mail||'';ln=open.line||'';ch=to||!ln?'mail':'line';fresh();detail();$('dlg').showModal();$('d-name').focus()}
   else if('close' in d)$('dlg').close();
   else if('clear' in d){S.q=S.city=S.kind='';$('q').value=$('city').value=$('kind').value='';list();save()}
-  else if('again' in d){b.disabled=true;open_(getCard()).then(x=>{if(!x&&S.me){go('find');scrollTo(0,0)}else toast('還沒開通，請稍後再試')}).catch(()=>toast('目前連不上，請稍後再試')).finally(()=>b.disabled=false)}
+  else if('again' in d)again()
   else if('out' in d){save();mem=null;open=null;want=S.me;S={me:'',tab:'pick',all:{},help:[],note:'',q:'',city:'',kind:''};setCard('');go('pick');scrollTo(0,0)}
   else if(b.id==='v-copy')navigator.clipboard?.writeText(ask()).then(()=>toast('已複製'),()=>toast('無法自動複製，請長按上方訊息複製'));
   else if(d.use){ti=+d.use;fresh();$('use').innerHTML=useBtns();$('msg').value=msg;$('sub').value=sub;check();$('use').children[ti].focus()}
