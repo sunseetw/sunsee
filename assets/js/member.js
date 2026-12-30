@@ -127,7 +127,7 @@
         $('mvVerify').classList.toggle('off', !j.active); $('vNo').textContent = j.number; show('mvVerify'); return;
       }
       $('cName').textContent = j.name; $('cNo').textContent = j.number; $('cSince').textContent = j.since + ' 加入';
-      $('cFounder').hidden = !j.founder; $('cRole').hidden = !(j.active && j.role); $('cRole').textContent = j.role ? j.role + '｜' + j.org : ''; $('mvCard').classList.toggle('off', !j.active); $('cOff').hidden = j.active; $('cQr').hidden = !j.active;
+      $('cFounder').hidden = !j.founder; $('cRole').hidden = !(j.active && j.role); $('cRole').textContent = j.role ? j.role + '｜' + j.org : ''; $('mTools').hidden = !(j.active && j.role); $('tTitle').textContent = j.role === '發光職人' ? '職人專區' : '店家專區'; $('mvCard').classList.toggle('off', !j.active); $('cOff').hidden = j.active; $('cQr').hidden = !j.active;
       if (j.active) { const q = qrcode(0,'M'); q.addData(location.origin + '/member/#v=' + j.verify); q.make(); $('cQr').innerHTML = q.createSvgTag({cellSize:4, margin:16, scalable:true}); }
       keep(m[2]); $('mForget').hidden = !saved(); password(m[2], j); profile(m[2], j); if (!j.haspw) $('pBox').open = false; show('mvCard');
     } catch(_) { $('mvNoneText').textContent = '目前無法讀取會員卡，請稍後重新整理。'; show('mvNone'); }
