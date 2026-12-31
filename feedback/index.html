@@ -46,7 +46,7 @@
 <main id="main">
 <section class="gl-hero small"><div class="container"><h1>意見反映與申訴</h1></div></section>
 <div class="container gl-page gl-body"><p>歡迎提出疑問、建議、申訴或退出申請。內容不會公開顯示於網站。提出意見或申訴，不會影響你的參與權利。</p>
-<form action="https://formsubmit.co/sunseeus@gmail.com" class="sunsee-form" id="feedbackForm" method="POST">
+<form action="mailto:sunseeus@gmail.com" enctype="text/plain" class="sunsee-form" id="feedbackForm" method="POST">
 <input name="_subject" type="hidden" value="SUNSEE 官網｜意見反映與申訴"><input name="_template" type="hidden" value="table"><input name="_url" type="hidden" value="https://sunsee.tw/feedback/"><input name="_honey" style="display:none" type="text" tabindex="-1" autocomplete="off">
 <label><span>姓名或暱稱 *</span><input name="姓名或暱稱" type="text" required></label>
 <label><span>反映類型 *</span><select name="反映類型" id="fbType" required><option value="">請選擇</option><option>規範疑問</option><option>活動問題</option><option>合作爭議</option><option>管理建議</option><option>管理措施申訴</option><option>退出申請</option><option>隱私問題</option><option>其他</option></select></label>
@@ -55,7 +55,7 @@
 <label><span>建議改善方式</span><textarea name="建議改善方式" rows="3"></textarea></label>
 <fieldset><legend>是否需要回覆 *</legend><div class="radios"><label><input type="radio" name="是否需要回覆" value="需要" required><span>需要</span></label><label><input type="radio" name="是否需要回覆" value="不需要"><span>不需要</span></label></div></fieldset>
 <label><span id="fbContactLabel">聯絡方式（需要回覆時必填）</span><input name="聯絡方式" id="fbContact" type="text" placeholder="Email、LINE 或電話"></label>
-<p class="form-note">個資告知：SUNSEE 蒐集你在本表填寫的資料，只用於處理與回覆本次反映。資料經第三方服務 FormSubmit 寄送至 sunseeus@gmail.com，可能涉及境外傳輸及儲存。你可以來信要求查詢、更正、停止使用或刪除。請避免填寫與事件無關的他人個人資料。詳見<a href="/privacy/">隱私權政策</a>。</p>
+<p class="form-note">個資告知：SUNSEE 蒐集你在本表填寫的資料，只用於處理與回覆本次反映。資料存放於 SUNSEE 的 Google 試算表，並寄送至 sunseeus@gmail.com，可能涉及境外傳輸及儲存。你可以來信要求查詢、更正、停止使用或刪除。請避免填寫與事件無關的他人個人資料。詳見<a href="/privacy/">隱私權政策</a>。</p>
 <label class="form-agree"><input name="個資告知確認" value="已閱讀並同意" type="checkbox" required><span>我已閱讀並同意上述個資告知</span></label>
 <button class="btn primary" type="submit" id="fbSubmit">送出</button><div class="sunsee-ajax-status" id="fbStatus" role="status" aria-live="polite"></div></form></div>
 </main>
@@ -101,6 +101,7 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
 
 })();
 </script>
+<script src="/assets/js/form.js?v=20261231"></script>
 <script>
 (function(){
   const f=document.getElementById('feedbackForm'),b=document.getElementById('fbSubmit'),s=document.getElementById('fbStatus'),c=document.getElementById('fbContact'),t=document.getElementById('fbType');
@@ -111,8 +112,7 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
     const d=Object.fromEntries(new FormData(f));if(d._honey)return;
     b.disabled=true;b.textContent='送出中…';s.className='sunsee-ajax-status';s.textContent='';
     try{
-      const r=await fetch('https://formsubmit.co/ajax/sunseeus@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
-      const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0;
+      await window.SUNSEE_SEND('feedback',d);
       f.reset();c.required=false;s.classList.add('is-success');s.textContent='已成功送出，謝謝你告訴我們。';
     }catch(_){s.classList.add('is-error');s.textContent='目前無法確認送出成功，你填寫的內容仍保留在表單。請稍後再試，或寄信至 sunseeus@gmail.com。';}
     finally{b.disabled=false;b.textContent='送出';}

@@ -321,7 +321,7 @@ nearbyBtn.addEventListener('click', () => {
 render('全部');
 
 /* ======================================================
-   合作申請表單（既有 FormSubmit AJAX 流程，邏輯未變更）
+   合作申請表單（送到 SUNSEE 後台，見 form.js）
    ====================================================== */
 (function(){
   const form = document.getElementById('sunseeContactForm');
@@ -343,15 +343,12 @@ render('全部');
         if (k === '_honey' && v) throw new Error('spam');
         if (Object.prototype.hasOwnProperty.call(payload,k)) { if (!Array.isArray(payload[k])) payload[k] = [payload[k]]; payload[k].push(v); } else payload[k] = v;
       }
-      payload._url = 'https://sunsee.tw/'; payload._subject = 'SUNSEE 官網｜新的合作申請'; payload._template = 'table';
-      const res = await fetch('https://formsubmit.co/ajax/sunseeus@gmail.com', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(payload)});
-      let data = {}; try { data = await res.json(); } catch(_){}
-      if (!res.ok) throw new Error((data && data.message) || 'submit_failed');
+      await window.SUNSEE_SEND('home', payload);
       form.reset(); setStatus('已成功送出。','is-success');
       success.classList.add('is-show'); success.setAttribute('aria-hidden','false');
       setTimeout(() => { success.classList.remove('is-show'); success.setAttribute('aria-hidden','true'); window.scrollTo({top:0,behavior:'smooth'}); try { history.replaceState({}, document.title, location.pathname || '/'); } catch(_){} }, 2200);
     } catch(err) {
-      setStatus(err && err.message === 'spam' ? '無法送出表單，請重新整理後再試。' : '目前送出失敗，請稍後再試；若持續失敗，可直接聯繫 SUNSEE。', 'is-error');
+      setStatus(err && err.message === 'spam' ? '無法送出表單，請重新整理後再試。' : '目前送出失敗，你填寫的內容仍保留在表單。請稍後再試，或寄信至 sunseeus@gmail.com。', 'is-error');
     } finally { submitBtn.disabled = false; submitBtn.innerHTML = original; }
   });
 })();

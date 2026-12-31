@@ -248,7 +248,7 @@
         <p>留下你的專長與聯絡方式，送出後資料會寄到 SUNSEE 聯絡信箱，我們會再與你聯繫。</p>
         <ul><li>老師／心靈陪伴</li><li>課程與講座講師</li><li>手作與創作者</li><li>專業工作者</li></ul>
       </div>
-      <form action="https://formsubmit.co/sunseeus@gmail.com" class="sunsee-form" id="sunseeContactForm" method="POST">
+      <form action="mailto:sunseeus@gmail.com" enctype="text/plain" class="sunsee-form" id="sunseeContactForm" method="POST">
         <input name="_url" type="hidden" value="https://sunsee.tw/people/">
         <input name="_subject" type="hidden" value="SUNSEE 官網｜發光職人申請">
         <input name="_template" type="hidden" value="table">
@@ -269,7 +269,7 @@
         <label class="form-agree"><input required type="checkbox"><span>我同意 SUNSEE 使用以上資料與我聯繫本次合作事宜。</span></label>
         <label class="form-agree"><input name="平台公約確認" value="已閱讀並了解（V1.0）" required type="checkbox"><span>我已閱讀並了解 <a href="/guidelines/" target="_blank" rel="noopener">SUNSEE 平台公約</a>與適用的合作規範</span></label>
         <label class="form-agree"><input name="權利義務確認" value="已了解" required type="checkbox"><span>我已了解自身權利、義務及自主退出機制</span></label>
-        <p class="form-note">個資告知：SUNSEE 蒐集你在本表填寫的資料，只用於合作申請審核與聯繫。資料經第三方服務 FormSubmit 寄送至 sunseeus@gmail.com，可能涉及境外傳輸及儲存。你可以來信要求查詢、更正、停止使用或刪除。未提供必填資料，將無法受理申請。詳見<a href="/privacy/" target="_blank" rel="noopener">隱私權政策</a>。</p>
+        <p class="form-note">個資告知：SUNSEE 蒐集你在本表填寫的資料，只用於合作申請審核與聯繫。資料存放於 SUNSEE 的 Google 試算表，並寄送至 sunseeus@gmail.com，可能涉及境外傳輸及儲存。你可以來信要求查詢、更正、停止使用或刪除。未提供必填資料，將無法受理申請。詳見<a href="/privacy/" target="_blank" rel="noopener">隱私權政策</a>。</p>
         <button class="btn primary form-submit" id="sunseeFormSubmit" type="submit">送出申請</button>
         <div aria-live="polite" class="sunsee-ajax-status" id="sunseeAjaxStatus" role="status"></div>
         <p class="form-note">表單會在本頁直接送出，不會跳離網站。</p>
@@ -299,6 +299,7 @@
 <div class="overlay" id="sunseeSubmitSuccess" aria-hidden="true" role="status"><div class="overlay-card"><div class="mark">✓</div><div><strong>已送出申請</strong><span>SUNSEE 會再與你聯繫</span><small>謝謝你願意一起發光</small></div></div></div>
 <div class="overlay" id="sunseeLocalFormWarning" aria-hidden="true"><div class="overlay-card"><div class="mark">!</div><div><strong>本機 HTML 無法直接送出表單</strong><p>請在 <b>https://sunsee.tw/people/</b> 測試送出。</p><button class="btn" id="closeLocalFormWarning" type="button">我知道了</button></div></div></div>
 
+<script src="/assets/js/form.js?v=20261231"></script>
 <script>
 (function(){
 'use strict';
@@ -323,7 +324,7 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !on){ on = true; tick(); } else if (!e.isIntersecting && on){ on = false; cancelAnimationFrame(raf); } }).observe(canvas);
 })(document.querySelector('.glow-canvas'));
 
-/* 申請表單（沿用 SUNSEE 既有 FormSubmit AJAX 流程） */
+/* 申請表單（送到 SUNSEE 後台，見 form.js） */
 (function(){
   const form = document.getElementById('sunseeContactForm'), btn = document.getElementById('sunseeFormSubmit'), st = document.getElementById('sunseeAjaxStatus');
   const ok = document.getElementById('sunseeSubmitSuccess'), warn = document.getElementById('sunseeLocalFormWarning');
@@ -337,12 +338,10 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
     try {
       const payload = {};
       for (const [k,v] of new FormData(form).entries()){ if (k === '_honey' && v) throw new Error('spam'); payload[k] = v; }
-      const res = await fetch('https://formsubmit.co/ajax/sunseeus@gmail.com', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(payload)});
-      let data = {}; try { data = await res.json(); } catch(_){}
-      if (!res.ok) throw new Error((data && data.message) || 'submit_failed');
+      await window.SUNSEE_SEND('people', payload);
       form.reset(); set('已成功送出。','is-success'); ok.classList.add('is-show'); ok.setAttribute('aria-hidden','false');
       setTimeout(() => { ok.classList.remove('is-show'); ok.setAttribute('aria-hidden','true'); }, 2600);
-    } catch(err){ set(err && err.message === 'spam' ? '無法送出表單，請重新整理後再試。' : '目前送出失敗，請稍後再試；若持續失敗，可直接聯繫 SUNSEE。', 'is-error'); }
+    } catch(err){ set(err && err.message === 'spam' ? '無法送出表單，請重新整理後再試。' : '目前送出失敗，你填寫的內容仍保留在表單。請稍後再試，或寄信至 sunseeus@gmail.com。', 'is-error'); }
     finally { btn.disabled = false; btn.innerHTML = orig; }
   });
 })();
