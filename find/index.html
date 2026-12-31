@@ -36,13 +36,14 @@ header{background:var(--leaf);color:#fff;position:relative;overflow:hidden}
 header svg{position:absolute;inset:0;width:100%;height:100%}
 header .wrap{position:relative;padding-block:14px 78px}
 header h1{font-size:clamp(34px,6vw,48px);text-shadow:0 0 24px #ffe3a366}
+header .sides{display:flex;flex-wrap:wrap;gap:8px}.sides a{margin-top:10px;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #ffffff66;border-radius:12px;background:#ffffff1f;color:#fff;text-decoration:none}.sides [hidden]{display:none}
 header button{margin-top:10px;background:#ffffff1f;border-color:#ffffff66;color:#fff}header p{margin-top:8px;max-width:22em;color:#eef1df}
 @media(max-width:620px){header .wrap{padding-top:14px}header h1{margin-top:62px}}
 .home{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:15px}
 </style>
 <header>
 <svg id="lights" aria-hidden="true" preserveAspectRatio="xMaxYMin slice" viewBox="0 0 800 240"></svg>
-<div class="wrap"><a class="home" href="/">SUNSEE 善行微光</a><h1>微光找店</h1><p id="sub0">找到想合作的店，用自己的 Email 或 LINE 送出邀約。</p><button id="switch" data-out hidden>登出</button></div>
+<div class="wrap"><a class="home" href="/">SUNSEE 善行微光</a><h1>微光找店</h1><p id="sub0">找到想合作的店，用自己的 Email 或 LINE 送出邀約。</p><div class="sides"><a id="toCard" href="/member/" hidden>會員卡</a><button id="toSide" data-side hidden></button><button id="switch" data-out hidden>登出</button></div></div>
 </header>
 
 <main class="wrap">
@@ -101,7 +102,7 @@ main{position:relative}main p a,main .row a{color:var(--leaf);font-weight:500;di
     <label>類型<select id="kind"></select></label>
     <div class="how"><p class="dim" id="how-l">聯絡方式</p><div class="chips" id="how" role="group" aria-labelledby="how-l"></div></div>
   </div>
-  <p class="dim" id="lead-n" style="margin:12px 2px 0" hidden>名單由 SUNSEE 整理各店公開的聯絡方式，只有開通的職人看得到。請一家一家寫，不要大量群發。</p>
+  <p class="dim" id="lead-n" style="margin:12px 2px 0" hidden>名單由 SUNSEE 整理各店公開的聯絡方式，只有登入後的店家或職人看得到。請一家一家寫，不要大量群發。</p>
   <div class="bar"><span id="count" role="status"></span><button id="addBtn" data-add>新增店家</button></div>
   <form class="panel form" id="addF" hidden style="margin-bottom:14px"><label>店名<input id="a-name" maxlength="30" required></label><label>對方 Email<input id="a-mail" type="email" maxlength="120"></label><label>對方 LINE<input id="a-line" maxlength="120" placeholder="@帳號、ID 或加好友連結"></label><label>對方 FB 或 IG 連結<input id="a-web" type="url" maxlength="200" placeholder="https://"></label><label>地區<input id="a-city" maxlength="10" placeholder="例如 台中"></label><label>類型<select id="a-kind"></select></label><label class="w">他們的特色<input id="a-feat" maxlength="40" placeholder="例如 手工餅乾，會寫進信裡"></label><p class="dim w">Email、LINE、FB 或 IG 至少填一個。</p><div class="row w"><button class="go">加入名單</button><button type="button" data-add>取消</button></div></form>
   <div class="list" id="list"></div>
@@ -245,12 +246,13 @@ const TOWN={seya:'內湖'};
 const near=()=>maker()&&NEAR[S.me]||[];
 // 後台「開發名單」的「職人」欄：這家店分給誰
 const WHO={mika:'Mika',luting:'嵂婷',fifik:'菲菲',vica:'V卡',luminous:'思靈',jyunjyue:'駿珏',seya:'雅雅',ali:'阿立'};
-const mine=s=>maker()&&!!s.who&&s.who===WHO[S.me];
+const mine=s=>!!s.who&&(maker()?s.who===WHO[S.me]:s.who.startsWith('店家｜'));
 const AREA='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗縣 臺中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 臺南市 高雄市 屏東縣 宜蘭縣 花蓮縣 臺東縣 澎湖縣 金門縣 連江縣'.split(' ');
 const HELPS={寫貼文文案:'依店家的語氣寫 IG、Facebook、脆的貼文',拍攝或剪影片:'短影音拍攝或剪輯，加上字幕和封面',設計圖片:'貼文圖、活動圖、菜單或宣傳圖',規劃貼文時間:'安排每月主題和發文時間，避免忘記更新',回覆粉絲訊息:'依你確認過的說法回覆常見問題，特殊狀況轉給你',代寫合作邀約:'依對方的特色，寫好 Email 或 LINE 邀約',擔任合作窗口:'代為聯繫合作對象、整理需求並回報進度'},HELP=Object.keys(HELPS),LINE='@356oweup',HELPLINE='@072vxstn';
 const HOLD=['對方店名','對方特色','我的名字','我的地區','我能提供','我想找的合作','我的連結'];
 const ST=['已聯絡','有興趣','合作中','婉拒'];
-let BUSY=new Set(),LEADS=[],shown=[],queue=[],mem=null,want='',S={me:'',help:[],note:'',tab:'pick',all:{},q:'',city:'',kind:''},open=null,ti=0,pi=0,last='p-body',back=null,msg='',sub='',to='',ln='',ch='mail',via='',copied=false;
+// side：同一組帳號可以有店家與職人兩個後台，網址 ?side=shop 或 maker 決定先開哪一個
+let side=(new URLSearchParams(location.search).get('side')||'').replace(/^(?!shop$|maker$).*$/,''),ROLES=[],BUSY=new Set(),LEADS=[],shown=[],queue=[],mem=null,want='',S={me:'',help:[],note:'',tab:'pick',all:{},q:'',city:'',kind:''},open=null,ti=0,pi=0,last='p-body',back=null,msg='',sub='',to='',ln='',ch='mail',via='',copied=false;
 const maker=()=>S.role==='發光職人',DEF=()=>maker()?TPLP:TPL;
 const T=()=>P().tpl??=DEF().map(t=>({...t}));
 const who=()=>ME.find(m=>m.id===S.me);
@@ -359,8 +361,8 @@ const ask=()=>`您好，我是${(S.me&&P().card.name.trim())||'＿＿＿'}，想
 function svc(){$('ask').querySelectorAll('input').forEach(i=>i.checked=S.help.includes(i.value));if($('v-note').value!==S.note)$('v-note').value=S.note;$('v-pv').textContent=ask();$('v-line').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE)}/?${encodeURIComponent(ask())}`;$('v-back').hidden=!!mem}
 const VIEWS=['pick','who','find','card','tpl','log','svc'];
 function go(t){if(t!=='svc'){if(!mem)t='pick';else if(!S.me)t='who';else if(t==='pick'||t==='who')t='find'}S.tab=t;if($('dlg').open)$('dlg').close();for(const x of VIEWS)$('t-'+x).hidden=x!==t;
-  document.querySelector('nav').hidden=!(mem&&S.me);$('switch').hidden=!mem;
-  $('sub0').textContent=!(mem&&S.me)?'找到想合作的店，用自己的 Email 或 LINE 送出邀約。':`${P().card.name||'我'}的找店頁`;
+  document.querySelector('nav').hidden=!(mem&&S.me);$('switch').hidden=$('toCard').hidden=!mem;$('toSide').hidden=!(mem&&ROLES.length>1);$('toSide').textContent=maker()?'換到店家後台':'換到職人後台';
+  $('sub0').textContent=!(mem&&S.me)?'找到想合作的店，用自己的 Email 或 LINE 送出邀約。':`${P().card.name||'我'}的${maker()?'職人':'店家'}後台`;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));({pick,who:whoami,find:list,card,tpl,log,svc})[t]();save()}
 /* 會員登入：與會員卡、交友區共用同一組帳號。密碼只在這台裝置轉換，不會送出原本的密碼 */
 const getCard=()=>{try{const c=localStorage.getItem(CARD)||'';return /^[0-9a-f]{32}$/.test(c)?c:''}catch{return''}};
@@ -375,13 +377,14 @@ function merge(rows){const p=P(),gone=p.gone||[];for(const x of rows){const l=p.
 let sending=false,later;
 async function sync(){const c=getCard();if(sending||!mem||!S.me||!c)return;const p=P(),gone=(p.gone||[]).slice(0,20),up=p.log.filter(l=>l.sync===0).slice(0,30);if(!gone.length&&!up.length)return;
   const all=SHOPS(),stamp=up.map(l=>l.st),items=[...gone.map(id=>({id,del:1})),...up.map(l=>{const s=all.find(x=>x.id===l.id)||l;return{id:l.id,name:s.name||l.name,city:s.city||'',area:s.area||'',via:l.via,at:l.at,st:l.st}})];
-  sending=true;let ok=false;try{ok=(await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({track:c,items})})).json()).ok===true}catch{}
+  sending=true;let ok=false;try{ok=(await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({track:c,side,items})})).json()).ok===true}catch{}
   sending=false;if(!mem)return;if(ok){p.gone=(p.gone||[]).filter(id=>!gone.includes(id));up.forEach((l,i)=>{if(l.st===stamp[i])l.sync=1});save();if(S.tab==='log'&&!$('log').contains(document.activeElement))log();sync()}else{clearTimeout(later);later=setTimeout(sync,30000)}}
-async function open_(c){const j=await(await fetch(`${API}?card=${c}&leads=1`)).json();if(!j.ok||!j.number)return 'none';if(!j.active)return 'off';
+async function open_(c){const j=await(await fetch(`${API}?card=${c}&leads=1&side=${side}`)).json();if(!j.ok||!j.number)return 'none';if(!j.active)return 'off';
   mem={number:String(j.number)};S={me:'',tab:'find',all:{},help:S.help,note:S.note,q:'',city:'',kind:''};
   try{const o=JSON.parse(localStorage.getItem(KEY()));if(o?.all)S={...S,...o}}catch{}
   /* 店家身分只看後台核對的結果，不能自己選 */
-  S.me=j.role&&j.org?(ME.some(m=>m.id===j.slug)?j.slug:'custom'):'';S.role=j.role||'';LEADS=(j.leads||[]).filter(x=>x.name).map(lead);BUSY=new Set(j.busy||[]);if(S.me&&j.log)merge(j.log);if(S.me){P().card.name=j.org;if(maker()&&!P().zone)P().zone=AREA.includes(j.city)?j.city:near()[0]||'';save()}
+  side=j.role==='發光職人'?'maker':'shop';ROLES=j.roles||[];
+  S.me=j.role&&j.org?(ME.some(m=>m.id===j.slug)?j.slug:side==='maker'?'customM':'custom'):'';S.role=j.role||'';LEADS=(j.leads||[]).filter(x=>x.name).map(lead);BUSY=new Set(j.busy||[]);if(S.me&&j.log)merge(j.log);if(S.me){P().card.name=j.org;if(maker()&&!P().zone)P().zone=AREA.includes(j.city)?j.city:near()[0]||'';save()}
   $('fit').open=!SHOPS().length;
   $('q').value=S.q;return ''}
 $('login').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector('.go'),er=$('l-er'),mail=$('l-mail').value.trim(),pw=$('l-pw').value;if(b.disabled)return;
@@ -404,6 +407,7 @@ document.addEventListener('click',ev=>{
   else if('close' in d)$('dlg').close();
   else if('duty' in d){msg=msg.trim()+'\n\n'+DUTY;$('msg').value=msg;check();$('msg').focus()}
   else if('clear' in d){S.q=S.city=S.kind='';S.area=S.how='';$('q').value=$('city').value=$('kind').value='';list();save()}
+  else if('side' in d){S.city='mine';S.q=S.kind=S.area=S.how='';save();b.disabled=true;const was=side;side=maker()?'shop':'maker';open_(getCard()).then(x=>{if(x)throw 0;history.replaceState(null,'','/find/?side='+side);go('find');scrollTo(0,0);toast(maker()?'已換到職人後台':'已換到店家後台')}).catch(()=>{side=was;toast('目前連不上，請稍後再試')}).finally(()=>b.disabled=false)}
   else if('again' in d)again()
   else if('out' in d){save();mem=null;LEADS=[];BUSY=new Set();open=null;want=S.me;S={me:'',tab:'pick',all:{},help:[],note:'',q:'',city:'',kind:''};setCard('');go('pick');scrollTo(0,0)}
   else if(b.id==='v-copy')navigator.clipboard?.writeText(ask()).then(()=>toast('已複製'),()=>toast('無法自動複製，請長按上方訊息複製'));
@@ -452,7 +456,7 @@ $('f-area').innerHTML=opt('請選擇',AREA);
 $('a-kind').innerHTML=Object.keys(COL).map(k=>`<option>${k}</option>`).join('');
 $('lights').innerHTML='<defs><radialGradient id="g"><stop stop-color="#fff6d6"/><stop offset=".3" stop-color="#ffe3a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs><path d="M330 0C420 38 520 26 610 44S740 30 800 62V0z" fill="#20382c"/>'+Array.from({length:15},(_,i)=>{const x=380+i*29,h=18+(i*37)%64;return `<path d="M${x} 20q${i%2?6:-6} ${h/2} 0 ${h}" stroke="#7f9a7c" stroke-width="1.4" fill="none"/><circle cx="${x}" cy="${h+20}" r="${10+i%4*4}" fill="url(#g)"/>`}).join('');
 
-want=(id=>ME.some(m=>m.id===id)?id:'')(location.hash.slice(1));const toSvc=location.hash==='#svc';if(want&&!toSvc)$('l-h').textContent=ME.find(m=>m.id===want).kind?'店家登入':'職人登入';
+want=(id=>ME.some(m=>m.id===id)?id:'')(location.hash.slice(1));if(want&&!side)side=ME.find(m=>m.id===want).kind?'shop':'maker';const toSvc=location.hash==='#svc';if(want&&!toSvc)$('l-h').textContent=ME.find(m=>m.id===want).kind?'店家登入':'職人登入';
 const boot=async()=>{const c=getCard();if(!c)return go(toSvc?'svc':'pick');const b=$('login').querySelector('.go');b.disabled=true;b.textContent='確認登入中…';go('pick');
   try{const x=await open_(c);if(x==='none')setCard('');if(x==='off')$('l-er').textContent='這個會員帳號目前停用，請寫信到 sunseeus@gmail.com。'}catch{$('l-er').textContent='目前連不上，請重新整理或再登入一次。'}
   b.disabled=false;b.textContent='登入';go(toSvc||S.tab==='svc'?'svc':mem?S.tab:'pick')};

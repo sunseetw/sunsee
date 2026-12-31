@@ -9,6 +9,7 @@ input{width:100%;min-height:46px;padding:0 14px;border:1px solid #d8c194;border-
 article{background:#fffdf9;border:1px solid #e3d6bf;border-radius:16px;padding:16px;margin-bottom:12px}
 .t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.t b{font-size:19px;overflow-wrap:anywhere}.s{padding:1px 10px;border-radius:99px;background:#efe2c6;font-size:14px}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:10px 0;font-size:15px}dt{color:#6b5344}dd{margin:0;overflow-wrap:anywhere}.a{display:flex;flex-wrap:wrap;gap:8px}
+.rf{margin:12px 0;padding:8px 14px 12px;border:1px solid #d8c194;border-radius:14px}.rf legend{padding:0 6px;font-size:15px;color:#6b5344}.ck{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}.ck input{width:24px;height:24px;min-height:0;margin:0;accent-color:#3f2c21;flex:none}.pickb{padding:0 0 8px 36px}.pickb select{width:100%;min-height:46px;padding:0 10px;border:1px solid #b89663;border-radius:12px;background:#fffdf9;font:inherit;color:inherit}.pickb div{margin-top:8px}.pickb input{margin:0 0 8px}
 #msg{min-height:1.6em;margin:0 0 8px}#msg:not(:empty){position:sticky;top:8px;z-index:5;padding:12px 16px;border-radius:12px;background:#3f2c21;color:#faf6ef;box-shadow:0 6px 18px #3f2c2140}#msg.e:not(:empty){background:#a3341f;color:#fff}
 </style></head><body><main id="in"><h1>會員管理</h1><p id="im">登入連結會寄到 SUNSEE 的管理信箱</p><button class="p" id="lg">寄登入連結</button><p><a href="/member/" style="color:inherit">回會員卡頁</a></p></main>
 <main id="ap" hidden><header><h1>會員管理</h1><div class="a"><button id="re">重新整理</button><a class="b" id="sh" target="_blank" rel="noopener">開啟試算表</a><button id="lo">登出</button></div></header>
@@ -20,7 +21,7 @@ function msg(x,e){$('msg').textContent=x;$('msg').className=e?'e':''}
 function got(r){data=r.items;$('sh').href=r.sheet;if(first){first=false;if(!data.some(function(x){return x.status==='待審核'}))tab='通過'}draw()}
 function fail(e){msg('無法完成：'+e.message,true);draw()}
 var URL_='https://script.google.com/macros/s/AKfycbwwHkS56LWd0hS3GAgu2IDzcQZdpr0KCYYKG0waOt7En9xOUU2JWqFtmxSJkmLsYuPmUQ/exec',K='sunsee_admin',key='';try{key=localStorage.getItem(K)||''}catch(_){}
-function call(o){o.key=o.key||key;return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(j.ok)return j;if(j.error==='login'){out('登入已過期，請重新寄登入連結');throw {quiet:1}}throw new Error(j.error==='changed'?'名單已變動，請重新整理':'請稍後再試')})}
+function call(o){o.key=o.key||key;return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(j.ok)return j;if(j.error==='login'){out('登入已過期，請重新寄登入連結');throw {quiet:1}}throw new Error(j.error==='full'?'創始會員已滿 100 名，請先取消其他人':j.error==='changed'?'名單已變動，請重新整理':'請稍後再試')})}
 function keep(v){key=v;try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(_){}}
 function out(t){keep('');data=[];$('list').textContent='';$('ap').hidden=true;$('in').hidden=false;$('lg').hidden=false;$('im').textContent=t}
 function err(e){if(!e.quiet)fail(e)}
@@ -30,25 +31,31 @@ $('lo').onclick=function(){call({admin:'logout'}).catch(function(){}).then(funct
 function act(x,st,ask){return function(ev){var b=ev.target;if(b.dataset.ok!=='1'&&ask){b.dataset.ok='1';b.textContent=ask;setTimeout(function(){if(b.isConnected&&!b.disabled){b.dataset.ok='';b.textContent=b.dataset.t}},5000);return}
 document.querySelectorAll('#list button').forEach(function(n){n.disabled=true});msg('處理中…');call({admin:'set',row:x.row,email:x.email,status:st}).then(function(r){var n=r.items.filter(function(y){return y.row===x.row})[0];got(r);if(n&&n.note)msg(x.name+'：'+n.note,true);else msg(x.name+'：'+(st==='重寄會員卡'?'會員卡已重寄':'已改為「'+st+'」'))}).catch(err)}}
 function btn(t,x,st,p,ask){var b=el('button',t,p?'p':'');b.dataset.t=t;b.onclick=act(x,st,ask);return b}
-function draw(){var T=$('tabs');T.textContent='';['待審核','通過','退件','停用','全部'].forEach(function(t){var n=t==='全部'?data.length:data.filter(function(x){return x.status===t}).length,b=el('button',(t==='通過'?'會員':t)+' '+n);b.setAttribute('aria-pressed',t===tab);b.onclick=function(){tab=t;draw()};T.appendChild(b)});var mb=el('button','交友區'+(meet?' '+meet.length:''));mb.setAttribute('aria-pressed',tab==='交友區');mb.onclick=function(){tab='交友區';draw();loadMeet({})};T.appendChild(mb);if(tab==='交友區')return drawMeet();
-var k=$('q').value.trim().toLowerCase(),L=$('list');L.textContent='';var v=data.filter(function(x){return(tab==='全部'||x.status===tab)&&(!k||(x.name+x.email+x.no).toLowerCase().indexOf(k)>=0)});
+var TABS=['待審核','通過','創始會員','一般會員','店家','職人','退件','停用'];
+function inTab(x,t){if(['創始會員','一般會員','店家','職人'].indexOf(t)<0)return x.status===t;if(x.status!=='通過')return false;var r=rolesOf(x).map(function(y){return y.role});return t==='創始會員'?!!x.founder:t==='一般會員'?!x.founder&&!r.length:r.indexOf(t==='店家'?'微光店家':'發光職人')>=0}
+function draw(){var T=$('tabs');T.textContent='';TABS.forEach(function(t){var n=data.filter(function(x){return inTab(x,t)}).length,b=el('button',(t==='通過'?'全部會員':t)+' '+n);b.setAttribute('aria-pressed',t===tab);b.onclick=function(){tab=t;draw()};T.appendChild(b)});var mb=el('button','交友區'+(meet?' '+meet.length:''));mb.setAttribute('aria-pressed',tab==='交友區');mb.onclick=function(){tab='交友區';draw();loadMeet({})};T.appendChild(mb);if(tab==='交友區')return drawMeet();
+var k=$('q').value.trim().toLowerCase(),L=$('list');L.textContent='';var v=data.filter(function(x){return inTab(x,tab)&&(!k||(x.name+x.email+x.no).toLowerCase().indexOf(k)>=0)});
 if(!v.length)L.appendChild(el('p',k?'找不到符合的會員':'目前沒有資料'));
-v.forEach(function(x){var a=el('article'),t=el('div',null,'t');t.appendChild(el('b',x.name));t.appendChild(el('span',x.status==='通過'?'會員':x.status,'s'));if(x.founder)t.appendChild(el('span','創始夥伴','s'));if(x.role)t.appendChild(el('span',x.role+'｜'+x.org,'s'));a.appendChild(t);
+v.forEach(function(x){var a=el('article'),t=el('div',null,'t');t.appendChild(el('b',x.name));if(x.status!=='通過')t.appendChild(el('span',x.status,'s'));if(x.founder)t.appendChild(el('span','創始會員','s'));rolesOf(x).forEach(function(r){t.appendChild(el('span',r.role+'｜'+r.org,'s'))});if(x.status==='通過'&&!x.founder&&!rolesOf(x).length)t.appendChild(el('span','一般會員','s'));a.appendChild(t);
 var d=el('dl');[['會員編號',x.no],['Email',x.email],['申請時間',x.applied],['加入時間',x.approved],['縣市',x.city],['專業或興趣',x.skill],['參與方式',x.wish],['微光信',x.news],['會員資料',x.no?(x.filled?x.filled+' 完成':'還沒填'):''],['會員卡寄出',x.mailed],['備註',x.note]].forEach(function(p){if(p[1]){d.appendChild(el('dt',p[0]));d.appendChild(el('dd',p[1]))}});a.appendChild(d);
 var g=el('div',null,'a');if(x.status==='待審核'){g.appendChild(btn('通過並寄會員卡',x,'通過',true,'再按一次確認'));g.appendChild(btn('退件',x,'退件',false,'再按一次退件'))}
 else if(x.status==='通過'){g.appendChild(btn('重寄會員卡',x,'重寄會員卡',false,'再按一次寄出'));g.appendChild(btn('停用',x,'停用',false,'再按一次停用'))}
 if(x.status==='通過')a.appendChild(roleForm(x));if(x.status==='停用')g.appendChild(btn('恢復會員',x,'通過',true,'再按一次恢復'));else if(x.status==='退件')g.appendChild(btn('改回待審核',x,'待審核'));a.appendChild(g);L.appendChild(a)})}
-/* 標注店家或職人：核對身分後才設定，會員卡與微光找店會依這裡顯示 */
+/* 店家與職人名單：核對身分後才勾選，會員卡與找店後台會依這裡顯示 */
 var ORG=[["maho","MAHO糖","微光店家"],["marche","Marché Pâtisserie","微光店家"],["pindouhua","品豆花","微光店家"],["slowcafe","左岸慢活咖啡店","微光店家"],["shenming","神明神明雞蛋糕","微光店家"],["niangniang","娘娘御食堂","微光店家"],["ibogoodmorning","紅橘子精緻早午餐 基隆信二店","微光店家"],["toast-neihu","吐司炒坊 內湖","微光店家"],["suoyi-taichung","所以吃飯","微光店家"],["shenxuanguo","神選鍋","微光店家"],["jingliang","靜涼茶坊","微光店家"],["fadai","發呆乾麵","微光店家"],["yutian","予甜日常","微光店家"],["godassists","神攻沙威瑪","微光店家"],["jiqin","雞禽食舍","微光店家"],["dosen","朵森VS惠享購","微光店家"],["mika","GA·E Mika","發光職人"],["luting","楊嵂婷・嵂野仙蹤","發光職人"],["fifik","天使惡魔塔羅占卜室・菲菲克老師","發光職人"],["ali","林佳立・阿立","發光職人"],["vica","V卡塔羅晶織","發光職人"],["luminous","思靈塔羅","發光職人"],["jyunjyue","駿珏｜珏醒靈境","發光職人"],["seya","宇光謙亞・Unistarseya","發光職人"]];
-function roleForm(x){var w=el('details'),s=el('summary',x.role?'修改店家或職人標注':'標注為店家或職人'),l=el('label','是哪一家'),c=el('select'),r=el('select'),n=el('input'),b=el('button','儲存標注','p'),box=el('div');
-w.style.cssText='margin-top:12px;border-top:1px solid #e3d9c6;padding-top:8px';s.style.cssText='cursor:pointer;min-height:44px;line-height:44px';[c,r,n,b].forEach(function(e){e.style.cssText+=';width:100%;min-height:46px;margin:4px 0 10px;font-size:16px'});
-[['','一般會員（不標注）']].concat(ORG.map(function(o){return[o[0],o[2]+'｜'+o[1]]}),[['*','其他，自己填名稱']]).forEach(function(o){var p=el('option',o[1]);p.value=o[0];c.appendChild(p)});
-['微光店家','發光職人'].forEach(function(t){r.appendChild(el('option',t))});n.maxLength=40;n.placeholder='店名或職人名稱';n.setAttribute('aria-label','店名或職人名稱');r.setAttribute('aria-label','身分');
-c.value=x.role?(ORG.some(function(o){return o[0]===x.slug})?x.slug:'*'):'';if(c.value==='*'){r.value=x.role;n.value=x.org}
-function sync(){box.hidden=c.value!=='*'}c.onchange=sync;sync();l.appendChild(c);box.appendChild(r);box.appendChild(n);
-b.onclick=function(){var o=ORG.filter(function(y){return y[0]===c.value})[0],q=c.value==='*'?{role:r.value,org:n.value.trim(),slug:''}:o?{role:o[2],org:o[1],slug:o[0]}:{role:'',org:'',slug:''};if(c.value==='*'&&!q.org){msg('請填店名或職人名稱',true);n.focus();return}
-document.querySelectorAll('#list button').forEach(function(z){z.disabled=true});msg('儲存中…');q.admin='role';q.row=x.row;q.email=x.email;call(q).then(function(j){got(j);msg(x.name+'：'+(q.role?'已標注為「'+q.role+'｜'+q.org+'」':'已改為一般會員'))}).catch(err)};
-w.appendChild(s);w.appendChild(l);w.appendChild(box);w.appendChild(b);return w}
+/* 直接勾選身分：勾創始會員、取消勾選或選好名稱，就立刻儲存；都不勾就是一般會員 */
+function rolesOf(x){return x.roles||(x.role?[{role:x.role,org:x.org,slug:x.slug}]:[])}
+function saveRoles(x,rs,f,t){document.querySelectorAll('#list button,#list input,#list select').forEach(function(z){z.disabled=true});msg('儲存中…');call({admin:'role',row:x.row,email:x.email,roles:rs,founder:f}).then(function(j){got(j);msg(x.name+'：'+t)}).catch(err)}
+function roleForm(x){var w=el('fieldset',null,'rf'),rs=rolesOf(x),R=['微光店家','發光職人'];w.appendChild(el('legend','身分（可複選，都不勾就是一般會員）'));
+function tick(t,on,fn){var l=el('label',null,'ck'),i=el('input');i.type='checkbox';i.checked=on;i.onchange=function(){fn(i.checked)};l.appendChild(i);l.appendChild(el('span',t));w.appendChild(l);return i}
+tick('創始會員（前 100 名，會員卡顯示「創始夥伴」）',!!x.founder,function(v){saveRoles(x,rs,v,v?'已設為創始會員':'已取消創始會員')});
+R.forEach(function(t){var me=rs.filter(function(r){return r.role===t})[0],rest=rs.filter(function(r){return r.role!==t}),k=t.slice(2),box=el('div',null,'pickb'),c=el('select'),o=el('div'),n=el('input'),b=el('button','儲存名稱','p');
+tick(t,!!me,function(v){if(!v&&me)return saveRoles(x,rest,undefined,'已取消「'+t+'」');box.hidden=!v;if(v)c.focus()});
+function save(org,slug){saveRoles(x,[{role:t,org:org,slug:slug}].concat(rest).sort(function(a,z){return R.indexOf(a.role)-R.indexOf(z.role)}),undefined,'已設為「'+t+'｜'+org+'」')}
+[['',k==='店家'?'請選擇是哪一家店':'請選擇是哪一位職人']].concat(ORG.filter(function(y){return y[2]===t}).map(function(y){return[y[0],y[1]]}),[['*','其他，自己填名稱']]).forEach(function(y){var p=el('option',y[1]);p.value=y[0];c.appendChild(p)});
+c.setAttribute('aria-label',k+'名稱');n.maxLength=40;n.placeholder=k+'名稱';n.setAttribute('aria-label',k+'名稱（自己填）');if(me){c.value=ORG.some(function(y){return y[0]===me.slug})?me.slug:'*';n.value=c.value==='*'?me.org:''}
+o.hidden=c.value!=='*';box.hidden=!me;c.onchange=function(){o.hidden=c.value!=='*';if(c.value==='*')return n.focus();var y=ORG.filter(function(z){return z[0]===c.value})[0];if(y)save(y[1],y[0])};
+b.onclick=function(){if(!n.value.trim()){msg('請填'+k+'名稱',true);n.focus();return}save(n.value.trim(),'')};o.appendChild(n);o.appendChild(b);box.appendChild(c);box.appendChild(o);w.appendChild(box)});return w}
 var meet=null;
 function loadMeet(o,t){msg('讀取中…');o.admin='meet';call(o).then(function(j){meet=j.items;msg(t||'');draw()}).catch(function(e){if(!e.quiet)msg('無法完成：'+e.message,true)})}
 function drawMeet(){var L=$('list'),k=$('q').value.trim().toLowerCase();L.textContent='';if(!meet)return;var v=meet.filter(function(x){return !k||(x.name+x.no).toLowerCase().indexOf(k)>=0});if(!v.length)L.appendChild(el('p',k?'找不到符合的交友卡':'還沒有人做交友卡'));

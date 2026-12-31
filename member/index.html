@@ -17,7 +17,7 @@
 
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="/assets/css/member.css?v=20261230b">
+<link rel="stylesheet" href="/assets/css/member.css?v=20261231">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -40,9 +40,10 @@
 <main id="main">
 <section class="m-view" id="memberView"><div class="container">
 <p id="mvLoading">讀取中…</p>
-<div id="mvCard" hidden><article class="m-card"><img src="/assets/img/logo.webp" alt="SUNSEE 善行" width="60" height="60"><p>SUNSEE 善行夥伴</p><p class="m-founder" id="cFounder" hidden>創始夥伴</p><h1 id="cName"></h1><p class="m-role" id="cRole" hidden></p><strong id="cNo"></strong><div class="m-qr" id="cQr" role="img" aria-label="會員 QR Code"></div><p class="m-off" id="cOff" hidden>這張會員卡目前無效</p><small id="cSince"></small></article>
+<div class="m-verify off" id="mvPick" hidden><h1 id="kName"></h1><p>你想打開哪一個？</p><div class="m-pick" id="kList"></div></div>
+<div id="mvCard" hidden><nav class="m-sw" id="mSw" aria-label="切換會員卡或後台" hidden></nav><article class="m-card"><img src="/assets/img/logo.webp" alt="SUNSEE 善行" width="60" height="60"><p>SUNSEE 善行夥伴</p><p class="m-founder" id="cFounder" hidden>創始夥伴</p><h1 id="cName"></h1><p class="m-role" id="cRole" hidden></p><strong id="cNo"></strong><div class="m-qr" id="cQr" role="img" aria-label="會員 QR Code"></div><p class="m-off" id="cOff" hidden>這張會員卡目前無效</p><small id="cSince"></small></article>
 <p class="m-tip">讓對方掃描 QR Code，只會看到會員編號與是否有效。</p>
-<section class="m-tools" id="mTools" hidden><h2 id="tTitle"></h2><p>用自己的名義送出邀約，找店和範本都免費。</p><a class="btn primary" href="/find/">找合作對象</a><a class="btn" href="/find/#svc">進階專人服務（付費）</a></section>
+<section class="m-tools" id="mTools" hidden><h2>進階專人服務</h2><p>需要有人幫忙做小編或聯繫合作，可以找我們（付費）。</p><a class="btn" href="/find/#svc">了解進階專人服務</a></section>
 <section class="m-prof" id="mPw"><p class="m-saved" id="wSaved" role="status" tabindex="-1" hidden>密碼設定好了，下次用 Email 和密碼就能登入</p>
 <details id="wBox"><summary id="wTitle">設定登入密碼</summary>
 <form class="sunsee-form" id="pwForm"><label><span>加入時填的 Email</span><input name="email" type="email" maxlength="120" required autocomplete="username"></label><label><span>新密碼（至少 8 個字）</span><input name="pw" type="password" minlength="8" maxlength="100" required autocomplete="new-password"></label><label><span>再輸入一次密碼</span><input name="pw2" type="password" minlength="8" maxlength="100" required autocomplete="new-password"></label>
@@ -111,7 +112,7 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
 })();
 </script>
 <script src="/assets/js/qrcode.js"></script>
-<script src="/assets/js/member.js?v=20261230b"></script>
+<script src="/assets/js/member.js?v=20261231"></script>
 <script src="/assets/js/mcard.js?v=20261228b"></script>
 </body>
 </html>

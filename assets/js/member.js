@@ -25,7 +25,7 @@
 
   /* 會員卡與驗證：代碼放在網址 # 後面，不會送到網站伺服器 */
   const view = $('memberView'); if (!view) return;
-  const show = id => ['mvLoading','mvCard','mvVerify','mvUnsub','mvFind','mvNone'].forEach(x => { $(x).hidden = x !== id; });
+  const show = id => ['mvLoading','mvPick','mvCard','mvVerify','mvUnsub','mvFind','mvNone'].forEach(x => { $(x).hidden = x !== id; });
   /* 會員資料：只有本人的會員卡連結才能填寫 */
   function profile(code, j){
     const p = $('profForm'), b = p.querySelector('[type=submit]'), s = $('pStatus');
@@ -65,7 +65,7 @@
     b.disabled = true; b.textContent = '登入中…'; s.className = 'sunsee-ajax-status'; s.textContent = '';
     try {
       const j = await post({login:p.email.value, key:await derive(p.email.value, p.pw.value)});
-      if (j.ok) { keep(j.card); p.reset(); history.replaceState(null, '', '/member/'); await load(); }
+      if (j.ok) { keep(j.card); p.reset(); history.replaceState(null, '', '/member/'); await load(true); }
       else {
         s.classList.add('is-error');
         s.textContent = j.error === 'bad' ? 'Email 或密碼不正確。還沒設定過密碼的話，請按下面的「忘記密碼，或還沒設定密碼」。' : j.error === 'wait' ? '錯誤次數太多，請 15 分鐘後再試，或用下面的 Email 方式打開會員卡。' : '目前無法登入，請稍後再試。';
@@ -101,7 +101,20 @@
     } catch(_) { s.classList.add('is-error'); s.textContent = '目前無法寄送，請稍後再試，或寄信至 sunseeus@gmail.com。'; }
     finally { b.disabled = false; b.textContent = '寄會員卡給我'; }
   };
-  async function load(){
+  /* 同一組帳號：會員卡、店家後台、職人後台。後台依管理者勾選的身分開放 */
+  const SIDE = {微光店家:['shop','店家後台','看店家的名單，用店名送出邀約'], 發光職人:['maker','職人後台','看職人的名單，用職人名義送出邀約']};
+  const sides = j => !j.active ? [] : (j.roles || (j.role ? [{role:j.role, org:j.org}] : [])).filter(r => SIDE[r.role]);
+  function item(tag, cls, t, sub, href){ const e = document.createElement(tag), b = document.createElement('b'); e.className = cls; b.textContent = t; e.append(b); if (sub) { const s = document.createElement('small'); s.textContent = sub; e.append(s); } if (href) e.href = href; else if (tag === 'button') e.type = 'button'; return e; }
+  function choose(j){
+    const rs = sides(j), go = r => '/find/?side=' + SIDE[r.role][0];
+    const sw = $('mSw'); sw.replaceChildren(); sw.hidden = !rs.length;
+    const now = item('span', 'on', '會員卡'); now.setAttribute('aria-current', 'page'); sw.append(now, ...rs.map(r => item('a', '', SIDE[r.role][1], '', go(r))));
+    const card = item('button', 'btn', '會員卡', '會員編號、QR Code 與個人資料'); card.onclick = () => { show('mvCard'); scrollTo(0, 0); };
+    $('kName').textContent = j.name + '，歡迎回來';
+    $('kList').replaceChildren(card, ...rs.map(r => item('a', 'btn primary', SIDE[r.role][1], r.org, go(r))));
+    return rs.length > 0;
+  }
+  async function load(fresh){
     $('fBox').open = false;
     let m = location.hash.match(/^#(c|v|u)=([0-9a-f]{32})$/);
     if (!m && !location.hash) { const c = saved(); if (!c) { show('mvFind'); return; } m = ['', 'c', c]; }
@@ -127,10 +140,10 @@
         $('mvVerify').classList.toggle('off', !j.active); $('vNo').textContent = j.number; show('mvVerify'); return;
       }
       $('cName').textContent = j.name; $('cNo').textContent = j.number; $('cSince').textContent = j.since + ' 加入';
-      $('cFounder').hidden = !j.founder; $('cRole').hidden = !(j.active && j.role); $('cRole').textContent = j.role ? j.role + '｜' + j.org : ''; $('mTools').hidden = !(j.active && j.role); $('tTitle').textContent = j.role === '發光職人' ? '職人專區' : '店家專區'; $('mvCard').classList.toggle('off', !j.active); $('cOff').hidden = j.active; $('cQr').hidden = !j.active;
+      $('cFounder').hidden = !j.founder; const rs = sides(j), pick = choose(j); $('cRole').hidden = !rs.length; $('cRole').textContent = rs.map(r => r.role + '｜' + r.org).join('\n'); $('mTools').hidden = !rs.length; $('mvCard').classList.toggle('off', !j.active); $('cOff').hidden = j.active; $('cQr').hidden = !j.active;
       if (j.active) { const q = qrcode(0,'M'); q.addData(location.origin + '/member/#v=' + j.verify); q.make(); $('cQr').innerHTML = q.createSvgTag({cellSize:4, margin:16, scalable:true}); }
-      keep(m[2]); $('mForget').hidden = !saved(); password(m[2], j); profile(m[2], j); if (!j.haspw) $('pBox').open = false; show('mvCard');
+      keep(m[2]); $('mForget').hidden = !saved(); password(m[2], j); profile(m[2], j); if (!j.haspw) $('pBox').open = false; show(fresh === true && pick ? 'mvPick' : 'mvCard');
     } catch(_) { $('mvNoneText').textContent = '目前無法讀取會員卡，請稍後重新整理。'; show('mvNone'); }
   }
-  window.addEventListener('hashchange', load); load();
+  window.addEventListener('hashchange', () => load()); load();
 })();
