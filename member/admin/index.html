@@ -11,21 +11,21 @@ article{background:#fffdf9;border:1px solid #e3d6bf;border-radius:16px;padding:1
 dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:10px 0;font-size:15px}dt{color:#6b5344}dd{margin:0;overflow-wrap:anywhere}.a{display:flex;flex-wrap:wrap;gap:8px}
 .rf{margin:12px 0;padding:8px 14px 12px;border:1px solid #d8c194;border-radius:14px}.rf legend{padding:0 6px;font-size:15px;color:#6b5344}.ck{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}.ck input{width:24px;height:24px;min-height:0;margin:0;accent-color:#3f2c21;flex:none}.pickb{padding:0 0 8px 36px}.pickb select{width:100%;min-height:46px;padding:0 10px;border:1px solid #b89663;border-radius:12px;background:#fffdf9;font:inherit;color:inherit}.pickb div{margin-top:8px}.pickb input{margin:0 0 8px}
 #msg{min-height:1.6em;margin:0 0 8px}#msg:not(:empty){position:sticky;top:8px;z-index:5;padding:12px 16px;border-radius:12px;background:#3f2c21;color:#faf6ef;box-shadow:0 6px 18px #3f2c2140}#msg.e:not(:empty){background:#a3341f;color:#fff}
-</style></head><body><main id="in"><h1>會員管理</h1><p id="im">登入連結會寄到 SUNSEE 的管理信箱</p><button class="p" id="lg">寄登入連結</button><p><a href="/member/" style="color:inherit">回會員卡頁</a></p></main>
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sub button{border-radius:99px;min-height:40px;font-size:15px}.sub button[aria-pressed=true]{background:#efe2c6}.sub select,.ib select,.ib textarea{min-height:46px;width:100%;padding:8px 12px;border:1px solid #b89663;border-radius:12px;background:#fffdf9;font:inherit;color:inherit}.ib dl{grid-template-columns:1fr;gap:0}.ib dd{white-space:pre-wrap;margin-bottom:8px}.ib label{display:block;font-size:15px;color:#6b5344;margin-bottom:10px}</style></head><body><main id="in"><h1>會員管理</h1><p id="im">登入連結會寄到 SUNSEE 的管理信箱</p><button class="p" id="lg">寄登入連結</button><p><a href="/member/" style="color:inherit">回會員卡頁</a></p></main>
 <main id="ap" hidden><header><h1>會員管理</h1><div class="a"><button id="re">重新整理</button><a class="b" id="sh" target="_blank" rel="noopener">開啟試算表</a><button id="lo">登出</button></div></header>
-<nav id="tabs"></nav><input id="q" type="search" placeholder="搜尋稱呼、Email、會員編號" aria-label="搜尋會員"><p id="msg" role="status"></p><div id="list"></div></main>
+<nav id="tabs"></nav><input id="q" type="search" placeholder="搜尋稱呼、Email、會員編號" aria-label="搜尋會員"><div id="sub" class="sub" hidden></div><p id="msg" role="status"></p><div id="list"></div></main>
 <script>
 var data=[],tab='待審核',first=true,$=function(i){return document.getElementById(i)};
 function el(t,x,c){var n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n}
 function msg(x,e){$('msg').textContent=x;$('msg').className=e?'e':''}
-function got(r){data=r.items;$('sh').href=r.sheet;if(first){first=false;if(!data.some(function(x){return x.status==='待審核'}))tab='通過'}draw()}
+function got(r){data=r.items;$('sh').href=r.sheet;if(first){first=false;if(tab!=='表單來信'&&!data.some(function(x){return x.status==='待審核'}))tab='通過'}draw()}
 function fail(e){msg('無法完成：'+e.message,true);draw()}
 var URL_='https://script.google.com/macros/s/AKfycbwwHkS56LWd0hS3GAgu2IDzcQZdpr0KCYYKG0waOt7En9xOUU2JWqFtmxSJkmLsYuPmUQ/exec',K='sunsee_admin',key='';try{key=localStorage.getItem(K)||''}catch(_){}
 function call(o){o.key=o.key||key;return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(j.ok)return j;if(j.error==='login'){out('登入已過期，請重新寄登入連結');throw {quiet:1}}throw new Error(j.error==='full'?'創始會員已滿 100 名，請先取消其他人':j.error==='changed'?'名單已變動，請重新整理':'請稍後再試')})}
 function keep(v){key=v;try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(_){}}
 function out(t){keep('');data=[];$('list').textContent='';$('ap').hidden=true;$('in').hidden=false;$('lg').hidden=false;$('im').textContent=t}
 function err(e){if(!e.quiet)fail(e)}
-function load(){$('in').hidden=true;$('ap').hidden=false;msg('讀取中…');call({admin:'list'}).then(function(r){msg('');got(r)}).catch(err)}
+function load(){$('in').hidden=true;$('ap').hidden=false;msg('讀取中…');call({admin:'list'}).then(function(r){msg('');got(r);loadInbox({},null,true)}).catch(err)}
 $('lg').onclick=function(){var b=this;b.disabled=true;$('im').textContent='寄送中…';call({admin:'login',key:'x'}).then(function(){$('im').textContent='已寄到管理信箱，請打開信裡的連結（15 分鐘內有效）';setTimeout(function(){b.disabled=false},60000)}).catch(function(){b.disabled=false;$('im').textContent='目前無法寄送，請稍後再試'})};
 $('lo').onclick=function(){call({admin:'logout'}).catch(function(){}).then(function(){out('已登出所有裝置')})};
 function act(x,st,ask){return function(ev){var b=ev.target;if(b.dataset.ok!=='1'&&ask){b.dataset.ok='1';b.textContent=ask;setTimeout(function(){if(b.isConnected&&!b.disabled){b.dataset.ok='';b.textContent=b.dataset.t}},5000);return}
@@ -33,7 +33,7 @@ document.querySelectorAll('#list button').forEach(function(n){n.disabled=true});
 function btn(t,x,st,p,ask){var b=el('button',t,p?'p':'');b.dataset.t=t;b.onclick=act(x,st,ask);return b}
 var TABS=['待審核','通過','創始會員','一般會員','店家','職人','退件','停用'];
 function inTab(x,t){if(['創始會員','一般會員','店家','職人'].indexOf(t)<0)return x.status===t;if(x.status!=='通過')return false;var r=rolesOf(x).map(function(y){return y.role});return t==='創始會員'?!!x.founder:t==='一般會員'?!x.founder&&!r.length:r.indexOf(t==='店家'?'微光店家':'發光職人')>=0}
-function draw(){var T=$('tabs');T.textContent='';TABS.forEach(function(t){var n=data.filter(function(x){return inTab(x,t)}).length,b=el('button',(t==='通過'?'全部會員':t)+' '+n);b.setAttribute('aria-pressed',t===tab);b.onclick=function(){tab=t;draw()};T.appendChild(b)});var mb=el('button','交友區'+(meet?' '+meet.length:''));mb.setAttribute('aria-pressed',tab==='交友區');mb.onclick=function(){tab='交友區';draw();loadMeet({})};T.appendChild(mb);if(tab==='交友區')return drawMeet();
+function draw(){var T=$('tabs');T.textContent='';TABS.forEach(function(t){var n=data.filter(function(x){return inTab(x,t)}).length,b=el('button',(t==='通過'?'全部會員':t)+' '+n);b.setAttribute('aria-pressed',t===tab);b.onclick=function(){tab=t;draw()};T.appendChild(b)});var mb=el('button','交友區'+(meet?' '+meet.length:''));mb.setAttribute('aria-pressed',tab==='交友區');mb.onclick=function(){tab='交友區';draw();loadMeet({})};T.appendChild(mb);var ib=el('button','表單來信 '+(inbox?inbox.filter(function(x){return x.state==='未處理'}).length:'…'));ib.setAttribute('aria-pressed',tab==='表單來信');ib.onclick=function(){tab='表單來信';draw();if(!inbox)loadInbox({})};T.insertBefore(ib,T.firstChild);$('sub').hidden=tab!=='表單來信';$('q').placeholder=tab==='表單來信'?'搜尋名稱、Email、內容':'搜尋稱呼、Email、會員編號';if(tab==='表單來信')return drawInbox();if(tab==='交友區')return drawMeet();
 var k=$('q').value.trim().toLowerCase(),L=$('list');L.textContent='';var v=data.filter(function(x){return inTab(x,tab)&&(!k||(x.name+x.email+x.no).toLowerCase().indexOf(k)>=0)});
 if(!v.length)L.appendChild(el('p',k?'找不到符合的會員':'目前沒有資料'));
 v.forEach(function(x){var a=el('article'),t=el('div',null,'t');t.appendChild(el('b',x.name));if(x.status!=='通過')t.appendChild(el('span',x.status,'s'));if(x.founder)t.appendChild(el('span','創始會員','s'));rolesOf(x).forEach(function(r){t.appendChild(el('span',r.role+'｜'+r.org,'s'))});if(x.status==='通過'&&!x.founder&&!rolesOf(x).length)t.appendChild(el('span','一般會員','s'));a.appendChild(t);
@@ -61,7 +61,26 @@ function loadMeet(o,t){msg('讀取中…');o.admin='meet';call(o).then(function(
 function drawMeet(){var L=$('list'),k=$('q').value.trim().toLowerCase();L.textContent='';if(!meet)return;var v=meet.filter(function(x){return !k||(x.name+x.no).toLowerCase().indexOf(k)>=0});if(!v.length)L.appendChild(el('p',k?'找不到符合的交友卡':'還沒有人做交友卡'));
 v.forEach(function(x){var a=el('article'),t=el('div',null,'t');t.appendChild(el('b',x.name));t.appendChild(el('span',x.status,'s'));if(x.reports.length)t.appendChild(el('span','被檢舉 '+x.reports.length+' 次','s'));a.appendChild(t);var d=el('dl');[['會員編號',x.no],['縣市年齡',x.city+'・'+x.age],['一句話',x.say]].concat(x.reports.map(function(q){return[q.at,q.by+'檢舉：'+q.why]})).forEach(function(p){if(p[1]){d.appendChild(el('dt',p[0]));d.appendChild(el('dd',p[1]))}});a.appendChild(d);
 var off=x.status==='停用',b=el('button',off?'恢復交友卡':'停用交友卡'),g=el('div',null,'a');b.onclick=function(){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=off?'再按一次恢復':'再按一次停用';return}b.disabled=true;loadMeet({id:x.id,status:off?'公開':'停用'},x.name+(off?'：已恢復':'：已停用'))};g.appendChild(b);a.appendChild(g);L.appendChild(a)})}
-$('q').oninput=draw;$('re').onclick=function(){tab==='交友區'?loadMeet({}):load()};
+/* 表單來信：官網 7 個表單的申請與洽詢 */
+var inbox=null,ibSt='未處理',ibForm='',IST=['未處理','聯絡中','已完成','不處理'];
+function loadInbox(o,t,quiet){if(!quiet)msg('讀取中…');o.admin='inbox';return call(o).then(function(j){inbox=j.items;if(!quiet)msg(t||'');if(!quiet||tab==='表單來信'||!document.activeElement||!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))draw()}).catch(function(e){if(!e.quiet&&(!quiet||tab==='表單來信'))msg('無法完成：'+e.message,true)})}
+function fieldsOf(b){var out=[];String(b).split('\n').forEach(function(l){var m=l.match(/^([^：\n]{1,40})：([\s\S]*)$/);if(m)out.push([m[1],m[2]]);else if(out.length)out[out.length-1][1]+='\n'+l;else out.push(['內容',l])});return out.filter(function(p){return !/(確認|同意)$/.test(p[0])})}
+function drawInbox(){var L=$('list'),S=$('sub'),k=$('q').value.trim().toLowerCase();L.textContent='';S.textContent='';if(!inbox)return;
+IST.concat('全部').forEach(function(t){var b=el('button',t+' '+inbox.filter(function(x){return (t==='全部'||x.state===t)&&(!ibForm||x.form===ibForm)}).length);b.setAttribute('aria-pressed',t===ibSt);b.onclick=function(){ibSt=t;draw()};S.appendChild(b)});
+var c=el('select');c.setAttribute('aria-label','表單種類');['','合作申請','發光職人申請','遇光計畫申請','知福惜福同行報名','企業合作洽詢','品牌服務洽詢','意見反映與申訴'].forEach(function(t){var p=el('option',t||'全部表單');p.value=t;c.appendChild(p)});c.value=ibForm;c.onchange=function(){ibForm=c.value;draw()};S.appendChild(c);
+var v=inbox.filter(function(x){return (ibSt==='全部'||x.state===ibSt)&&(!ibForm||x.form===ibForm)&&(!k||(x.name+x.email+x.body+x.note).toLowerCase().indexOf(k)>=0)});
+if(!v.length)L.appendChild(el('p',k?'找不到符合的來信':inbox.length?'這裡目前沒有來信':'還沒有來信。有人送出官網表單後，會出現在這裡'));
+v.forEach(function(x){var a=el('article',null,'ib'),t=el('div',null,'t');t.appendChild(el('b',x.name||'未填名稱'));t.appendChild(el('span',x.form,'s'));t.appendChild(el('span',x.at));a.appendChild(t);
+if(x.sent&&x.sent!=='已寄出')a.appendChild(el('p','這筆沒有寄到信箱，請以這裡的內容為準'));
+var d=el('dl');fieldsOf(x.body).forEach(function(p){d.appendChild(el('dt',p[0]));d.appendChild(el('dd',p[1]))});a.appendChild(d);
+var l=el('label','處理進度'),s=el('select');IST.forEach(function(q){s.appendChild(el('option',q))});s.value=x.state;l.appendChild(s);a.appendChild(l);
+var l2=el('label','備註（只有管理者看得到）'),n=el('textarea');n.rows=2;n.maxLength=500;n.value=x.note;l2.appendChild(n);a.appendChild(l2);
+function save(t){a.querySelectorAll('button,select,textarea').forEach(function(z){z.disabled=true});loadInbox({row:x.row,id:x.id,state:s.value,note:n.value},(x.name||'這筆')+'：'+t).then(function(){a.querySelectorAll('button,select,textarea').forEach(function(z){z.disabled=false})})}
+s.onchange=function(){save('已改為「'+s.value+'」')};
+var g=el('div',null,'a');if(x.email){var r=el('a','回信','b');r.href='mailto:'+encodeURIComponent(x.email).replace('%40','@')+'?subject='+encodeURIComponent('SUNSEE 善行微光｜回覆你的'+x.form)+'&body='+encodeURIComponent((x.name?x.name+' 你好：':'你好：')+'\n\n謝謝你與 SUNSEE 聯繫。\n\n');g.appendChild(r)}
+var b=el('button','儲存備註');b.onclick=function(){save('備註已儲存')};g.appendChild(b);a.appendChild(g);L.appendChild(a)})}
+$('q').oninput=draw;$('re').onclick=function(){tab==='交友區'?loadMeet({}):tab==='表單來信'?loadInbox({}):load()};
+if(location.hash==='#inbox')tab='表單來信';
 var m=location.hash.match(/^#a=([0-9a-f]{32})$/);if(location.hash)history.replaceState(null,'',location.pathname);
 if(m){$('lg').hidden=true;$('im').textContent='登入中…';call({admin:'open',key:m[1]}).then(function(j){keep(j.key);load()}).catch(function(e){out('這個連結已過期或用過了，請重新寄一次')})}else if(key)load();
 </script></body></html>
