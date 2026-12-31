@@ -208,14 +208,14 @@ const DAY=864e5,API=window.SUNSEE_API||'https://script.google.com/macros/s/AKfyc
 const COL={咖啡:'#8a5a3b',甜點:'#c9788a',餐食:'#c0762f',蔬食:'#6d8f4e',茶飲:'#5c8a5e',花藝:'#9a6fa3',選物:'#4d7f8f',空間:'#7a7f4a',寵物:'#a87440',身心:'#7d79a8',芳療SPA:'#b0798f',美甲美容:'#c0708a',書店:'#5f7a94',企業社團:'#55705f',旅宿:'#8b6f4e',其他:'#6f6757'};
 // 寄信的人：微光店家與發光職人（取自官網公開資料）
 // 邀約信預設放本人自己的連結（使用者 2026-12-30）；要用善行頁面也可以，信末會附上責任聲明。菲菲沒有公開帳號，先留空
-const IGS={yutian:'yutian0906',godassists:'godassists_223',maho:'mahottjp',marche:'marche_patisserie_taichung',pindouhua:'br39.ed',slowcafe:'slowcafe2026',shenming:'fozu_loves_eggcakes',niangniang:'b_0511014',ibogoodmorning:'ibogoodmorning','toast-neihu':'eason800830','suoyi-taichung':'soigibin0925',shenxuanguo:'shen_xuan_guo',jingliang:'jingliang_no.1',mika:'gae.card',luting:'goodlife_and_lucky',ali:'delq0307',vica:'vca.tarot',luminous:'soulful_.v._tarot'};
+const IGS={yutian:'yutian0906',godassists:'godassists_223',maho:'mahottjp',marche:'marche_patisserie_taichung',pindouhua:'br39.ed',slowcafe:'slowcafe2026',shenming:'fozu_loves_eggcakes',niangniang:'b_0511014',ibogoodmorning:'ibogoodmorning','toast-neihu':'eason800830','suoyi-taichung':'soigibin0925',shenxuanguo:'shen_xuan_guo',jingliang:'jingliang_no.1',mika:'gae.card',luting:'goodlife_and_lucky',ali:'delq0307',vica:'vca.tarot',luminous:'soulful_.v._tarot',josie:'josie_1988_workshop'};
 const OWN={...Object.fromEntries(Object.entries(IGS).map(([k,v])=>[k,`https://www.instagram.com/${v}/`])),fadai:'https://www.facebook.com/p/%E7%99%BC%E5%91%86%E4%B9%BE%E9%BA%B5%E6%96%97%E5%85%AD%E5%BA%97-100057058976200/',jiqin:'https://www.facebook.com/p/%E9%9B%9E%E7%A6%BD%E9%A3%9F%E8%88%8D%E7%82%B8%E9%9B%9E%E5%BA%97-61573238289881/',dosen:'https://www.facebook.com/WeiXiangGO8888/'};
 // 信裡提到平台或放善行頁面時，附上責任聲明
 const DUTY='※ 合作與交易由我方與您自行接洽，並各自承擔相關責任；SUNSEE 平台僅提供資訊展示，不參與交易，也不承擔相關責任。';
 const BRAND=/sun\s*see|善行(微光|夥伴|公益)|微光(店家|找店|共創|計畫|同行)|發光職人|遇光計[畫劃]/i;
 const ME=[
 ['maho','MAHO糖','新北板橋','日本與香港代購、生活雜物','選物'],['marche','Marché Pâtisserie','台中北屯','法式甜點、咖啡','甜點'],['pindouhua','品豆花','新北中和','豆花、甜品','甜點'],['slowcafe','左岸慢活咖啡店','桃園中壢','咖啡、餐飲、甜點','咖啡'],['shenming','神明神明雞蛋糕','桃園桃園區','神明圖案雞蛋糕','甜點'],['niangniang','娘娘御食堂','宜蘭羅東','餐食','餐食'],['ibogoodmorning','紅橘子精緻早午餐 基隆信二店','基隆信義','早午餐','餐食'],['toast-neihu','吐司炒坊 內湖','台北內湖','炒吐司、早餐','餐食'],['suoyi-taichung','所以吃飯','台中北區','日常料理','餐食'],['shenxuanguo','神選鍋','台中西屯','鍋物','餐食'],['jingliang','靜涼茶坊','台南東區','茶飲','茶飲'],['fadai','發呆乾麵','雲林斗六','乾麵','餐食'],['yutian','予甜日常','台中大雅','現烤花鬆餅、下午茶外送','甜點'],['godassists','神攻沙威瑪','','咖哩風味沙威瑪','餐食'],['jiqin','雞禽食舍','嘉義太保','炸雞、厚切雞排','餐食'],['dosen','朵森VS惠享購','線上','寢具、生活家電','選物'],
-['mika','GA·E Mika','','直覺占卜、品牌策略與設計'],['luting','楊嵂婷・嵂野仙蹤','','動物溝通、紓壓牌卡講座、命盤解讀'],['fifik','天使惡魔塔羅占卜室・菲菲克老師','','塔羅占卜、奧修禪卡、靈氣陪伴'],['ali','林佳立・阿立','','商業模式規劃、創業諮詢、AI 落地教學'],['vica','V卡塔羅晶織','','塔羅占卜、生命靈數、客製水晶手串'],['luminous','思靈塔羅','','塔羅占卜、靈氣陪伴、能量水晶客製'],['jyunjyue','駿珏｜珏醒靈境','','龜卦、象卦、元辰宮、流年卦象',undefined,'https://www.instagram.com/jyunjyue_277827/'],['seya','宇光謙亞・Unistarseya','','深度覺察占卜、水晶靈氣、天賦圖騰植物彩繪',undefined,'https://www.instagram.com/seya_137isfsb/']
+['mika','GA·E Mika','','直覺占卜、品牌策略與設計'],['luting','楊嵂婷・嵂野仙蹤','','動物溝通、紓壓牌卡講座、命盤解讀'],['fifik','天使惡魔塔羅占卜室・菲菲克老師','','塔羅占卜、奧修禪卡、靈氣陪伴'],['ali','林佳立・阿立','','商業模式規劃、創業諮詢、AI 落地教學'],['vica','V卡塔羅晶織','','塔羅占卜、生命靈數、客製水晶手串'],['luminous','思靈塔羅','','塔羅占卜、靈氣陪伴、能量水晶客製'],['jyunjyue','駿珏｜珏醒靈境','','龜卦、象卦、元辰宮、流年卦象',undefined,'https://www.instagram.com/jyunjyue_277827/'],['seya','宇光謙亞・Unistarseya','','深度覺察占卜、水晶靈氣、天賦圖騰植物彩繪',undefined,'https://www.instagram.com/seya_137isfsb/'],['josie','J Anything Studio・喬西老師','','壓克力創作體驗、手機攝影教學、商品與空間攝影、居家軟裝']
 ].map(([id,name,place='',offer='',kind,url])=>({id,name,place,offer,kind,link:url||OWN[id]||''}));
 const EX={name:'小麥與奶油',feat:'常溫蛋糕'};
 const END='有興趣的話直接回覆我就好，不方便也沒關係，我不會再打擾。',HI='您好，我是{我的名字}。\n\n看到{對方店名}的介紹，很想認識您。\n特別喜歡您的「{對方特色}」。\n\n',ME2='我這邊可以提供：{我能提供}。\n這是我的介紹：{我的連結}\n\n';
@@ -238,14 +238,17 @@ const FIT={
 動物溝通:[['寵物美容與寵物用品店','飼主固定來訪，適合預約體驗日','寵物美容','寵物'],['寵物友善餐廳','飼主會帶毛孩同行，適合主題聚會','寵物友善餐廳','餐食'],['寵物旅館','飼主關心毛孩的適應狀況','寵物旅館','寵物']],
 講座帶領:[['芳療與 SPA 工作室','客人重視紓壓，適合合辦小型體驗','芳療 SPA','芳療SPA'],['瑜伽與身心空間','學員重視放鬆，適合合辦紓壓牌卡或講座','瑜伽教室','身心'],['企業與福委會','需要員工紓壓或成長講座','企業 總公司','企業社團'],['社區大學與活動中心','固定招募講師與課程','社區大學','企業社團'],['獨立書店','常辦小型講座與分享會','獨立書店','書店']],
 商業顧問:[['共同工作空間','聚集創業者與接案者','共同工作空間','空間'],['正在成長的小店','店主常需要整理經營方向與工具','小店 工作室','其他'],['商圈與創業社團','可以一次接觸多位店主','創業協會 商圈發展協會','企業社團']],
-品牌設計:[['新開幕的店家','正需要招牌、菜單和視覺','新開幕 餐廳','餐食'],['甜點與伴手禮店','節慶禮盒需要包裝設計','伴手禮 甜點店','甜點'],['個人工作室','常需要建立一致的形象','工作室','其他']]};
-const SKILL={mika:['占卜解讀','品牌設計'],luting:['動物溝通','講座帶領'],fifik:['占卜解讀','靈氣陪伴'],ali:['商業顧問','講座帶領'],vica:['占卜解讀','水晶手作'],luminous:['占卜解讀','靈氣陪伴','水晶手作'],jyunjyue:['占卜解讀','蔬食分享'],seya:['占卜解讀','靈氣陪伴','植物彩繪']};
+品牌設計:[['新開幕的店家','正需要招牌、菜單和視覺','新開幕 餐廳','餐食'],['甜點與伴手禮店','節慶禮盒需要包裝設計','伴手禮 甜點店','甜點'],['個人工作室','常需要建立一致的形象','工作室','其他']],
+壓克力創作:[['有座位的咖啡店','適合平日時段的小班體驗課','咖啡廳','咖啡'],['民宿與旅店','住客喜歡能帶走作品的體驗','民宿','旅宿'],['花店與花藝教室','同樣喜歡手作，適合合辦體驗','花藝教室','花藝'],['市集與選物店','適合單日體驗或作品寄賣','選物店','選物']],
+商業攝影:[['餐廳與小吃店','菜單和外送平台需要餐點照片','餐廳','餐食'],['甜點與伴手禮店','新品與節慶禮盒需要商品照片','甜點店','甜點'],['民宿與旅店','訂房頁需要空間照片','民宿','旅宿'],['選物店與飾品店','網路上架需要商品照片','選物店','選物']],
+居家軟裝:[['民宿與旅店','房間換季或更新時需要佈置','民宿','旅宿'],['有座位的咖啡店','想換個角落吸引客人停留','咖啡廳','咖啡'],['可租借的小空間','佈置得好看，更容易被預約','共享空間 場地租借','空間']]};
+const SKILL={mika:['占卜解讀','品牌設計'],luting:['動物溝通','講座帶領'],fifik:['占卜解讀','靈氣陪伴'],ali:['商業顧問','講座帶領'],vica:['占卜解讀','水晶手作'],luminous:['占卜解讀','靈氣陪伴','水晶手作'],jyunjyue:['占卜解讀','蔬食分享'],seya:['占卜解讀','靈氣陪伴','植物彩繪'],josie:['壓克力創作','商業攝影','居家軟裝']};
 // 各職人可以跑的縣市；沒列到的職人預設看全部
 const NEAR={mika:['苗栗縣','新竹市','新竹縣','臺中市'],luting:['彰化縣','臺中市','南投縣','雲林縣'],fifik:['臺北市','新北市','臺中市','高雄市'],vica:['桃園市'],luminous:['桃園市'],jyunjyue:['臺中市'],seya:['臺北市']};
 const TOWN={seya:'內湖'};
 const near=()=>maker()&&NEAR[S.me]||[];
 // 後台「開發名單」的「職人」欄：這家店分給誰
-const WHO={mika:'Mika',luting:'嵂婷',fifik:'菲菲',vica:'V卡',luminous:'思靈',jyunjyue:'駿珏',seya:'雅雅',ali:'阿立'};
+const WHO={mika:'Mika',luting:'嵂婷',fifik:'菲菲',vica:'V卡',luminous:'思靈',jyunjyue:'駿珏',seya:'雅雅',ali:'阿立',josie:'喬西'};
 const mine=s=>!!s.who&&(maker()?s.who===WHO[S.me]:s.who.startsWith('店家｜'));
 const AREA='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗縣 臺中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 臺南市 高雄市 屏東縣 宜蘭縣 花蓮縣 臺東縣 澎湖縣 金門縣 連江縣'.split(' ');
 const HELPS={寫貼文文案:'依店家的語氣寫 IG、Facebook、脆的貼文',拍攝或剪影片:'短影音拍攝或剪輯，加上字幕和封面',設計圖片:'貼文圖、活動圖、菜單或宣傳圖',規劃貼文時間:'安排每月主題和發文時間，避免忘記更新',回覆粉絲訊息:'依你確認過的說法回覆常見問題，特殊狀況轉給你',代寫合作邀約:'依對方的特色，寫好 Email 或 LINE 邀約',擔任合作窗口:'代為聯繫合作對象、整理需求並回報進度'},HELP=Object.keys(HELPS),LINE='@356oweup',HELPLINE='@072vxstn';
