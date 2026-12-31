@@ -220,14 +220,14 @@ const ME=[
 const EX={name:'小麥與奶油',feat:'常溫蛋糕'};
 const END='有興趣的話直接回覆我就好，不方便也沒關係，我不會再打擾。',HI='您好，我是{我的名字}。\n\n看到{對方店名}的介紹，很想認識您。\n特別喜歡您的「{對方特色}」。\n\n',ME2='我這邊可以提供：{我能提供}。\n這是我的介紹：{我的連結}\n\n';
 const TPL=[
+{name:'企業訂購與團購',sub:'{我的名字}｜員工點心、活動與團體訂購',body:'您好，我是{我的名字}，位在{我的地區}。\n\n想請問貴單位的福委會或行政窗口，平常是否有員工點心、會議、活動或節慶的訂購需求。\n我們可以提供：{我能提供}。\n這是我們的介紹：{我的連結}\n\n如果有需要，歡迎直接回覆數量與日期，我們再回覆能不能安排。\n若您不是負責窗口，也麻煩幫忙轉給相關同仁，謝謝您。'},
 {name:'互相介紹客人',sub:'想和{對方店名}互相介紹客人｜{我的名字}',body:HI+'想問問有沒有機會互放名片，互相介紹客人。\n'+ME2+END},
-{name:'推出聯名組合',sub:'想和{對方店名}推出聯名組合｜{我的名字}',body:HI+'想問問有沒有機會一起推出聯名組合，先少量試賣看看。\n'+ME2+END},
 {name:'合作辦活動',sub:'想和{對方店名}合作辦活動｜{我的名字}',body:HI+'想問問平日較空的時段，有沒有機會合作辦一場小活動。\n'+ME2+END}];
 // 職人的預設範本
 const TPLP=[
 {name:'店內體驗活動',sub:'想在{對方店名}辦一場小體驗｜{我的名字}',body:HI+'想問問平日較空的時段，有沒有機會在您的空間辦一場小型體驗活動。\n'+ME2+END},
 {name:'固定時段駐點',sub:'想和{對方店名}談談駐點合作｜{我的名字}',body:HI+'想問問有沒有機會固定一個時段到您那裡服務，先試辦一次，合適再繼續。\n'+ME2+END},
-TPL[0]];
+TPL[1]];
 // 職人專長 → 適合找的對象：[名稱, 原因, 地圖搜尋詞, 類型]
 const FIT={
 占卜解讀:[['民宿與旅店','住客喜歡特別的體驗，適合週末或包棟活動','民宿','旅宿'],['有座位的咖啡店','客人停留久，適合平日下午的體驗桌','咖啡廳','咖啡'],['市集與選物店','人潮願意嘗試新鮮體驗，適合單日擺攤','選物店','選物'],['餐酒館','晚間聚會多，適合主題之夜','餐酒館','餐食']],
@@ -301,7 +301,7 @@ function list(){
   $('list').innerHTML=r.map(s=>`<button class="shop" data-shop="${s.id}">${pic(s.kind)}<span><b>${esc(s.name)}</b><span class="dim">${esc(s.city+s.area)} ${esc(s.kind)}</span>${s.feat?'<br>'+esc(s.feat):''}<br>${badge(s)}${fits(s)?'<span class="tag w">適合你</span> ':''}${entry(s.id)?'':`${Object.keys(WAY).filter(k=>has(s,k)).map(k=>`<span class="tag">${WAY[k]}</span>`).join(' ')||'<span class="tag">只有官網</span>'}<br><span class="write${can(s)||soc(s,'fb')||soc(s,'ig')?'':' alt'}">${can(s)||soc(s,'fb')||soc(s,'ig')?'寫邀約':'看聯絡方式'}</span>`}</span></button>`).join('')||(all.length?'<div class="empty panel"><p>沒有符合的店，換個地區或關鍵字試試。</p><button data-clear style="margin-top:12px">清除條件</button></div>':'<div class="empty panel"><h3>先加入第一家想合作的店</h3><p style="margin:8px 0 14px">填店名和對方公開的 Email 或 LINE，就會幫你寫好邀約。</p><button class="go" data-add>新增店家</button></div>');
 }
 function fill(t,s,oneLine){
-  const c=P().card,v={對方店名:s.name,對方特色:(s.feat||'').split('、')[0],我的名字:c.name.trim(),我的地區:c.place.trim(),我能提供:c.offer.trim(),我想找的合作:c.want.trim(),我的連結:c.link.trim()};
+  const c=P().card,v={對方店名:s.name,對方特色:s.kind==='企業社團'?'':(s.feat||'').split('、')[0],我的名字:c.name.trim(),我的地區:c.place.trim(),我能提供:c.offer.trim(),我想找的合作:c.want.trim(),我的連結:c.link.trim()};
   const sub=l=>l.replace(/\{([^{}]+)\}/g,(m,k)=>k in v?v[k]:m);
   if(oneLine)return sub(t).trim();
   return t.split('\n').filter(l=>!HOLD.some(k=>l.includes(`{${k}}`)&&!v[k])).map(sub).join('\n').replace(/\n{3,}/g,'\n\n').trim().replace(/^[\s\S]*$/,duty);
